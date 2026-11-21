@@ -801,25 +801,135 @@ $$('.ing').forEach(b=>{
   b.addEventListener('pointerleave',()=>{b.style.transform='';});
 });
 
-/* ---------- Gomita 3D ---------- */
-const tex=document.createElement('canvas');tex.width=tex.height=220;const tg=tex.getContext('2d');
-for(let i=0;i<1100;i++){tg.fillStyle=`rgba(255,255,255,${Math.random()*.8+.2})`;const s=Math.random()*2.6+.6;tg.fillRect(Math.random()*220,Math.random()*220,s,s);}
-const cube=$('#cube'), st3=$('#stage3d'), squish=$('#squish'), shadow=$('#shadow3d'), fxC=$('#sugarFx'), fxX=fxC.getContext('2d');
-cube.style.setProperty('--sugar',`url(${tex.toDataURL()})`);
-let rx=-18, ry=32, vx=0, vy=0, dragging=false, moved=0, lx=0, ly=0, idle=0, grains=[];
-st3.addEventListener('pointerdown',e=>{dragging=true;moved=0;lx=e.clientX;ly=e.clientY;try{st3.setPointerCapture(e.pointerId);}catch(_){}});
-st3.addEventListener('pointermove',e=>{ const r=st3.getBoundingClientRect(); cube.style.setProperty('--lx',`${((e.clientX-r.left)/r.width*100).toFixed(0)}%`); cube.style.setProperty('--ly',`${((e.clientY-r.top)/r.height*100).toFixed(0)}%`);
-  if(!dragging)return; vy=(e.clientX-lx)*.5;vx=-(e.clientY-ly)*.5;ry+=vy;rx+=vx;moved+=Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly);lx=e.clientX;ly=e.clientY;idle=0;});
-st3.addEventListener('pointerup',e=>{dragging=false; if(moved<6) poke(e);});
-st3.addEventListener('pointercancel',()=>dragging=false);
-function poke(e){ squish.classList.add('down'); setTimeout(()=>squish.classList.remove('down'),130); try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
-  const r=st3.getBoundingClientRect(); const cx=r.width/2, cy=r.height/2;
-  for(let i=0;i<46;i++){const a=Math.random()*6.28, v=Math.random()*4+2; grains.push({x:cx+Math.cos(a)*40,y:cy+Math.sin(a)*40,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,s:Math.random()*2.4+1});} }
-(function spin(){ if(!dragging){vx*=.94;vy*=.94;rx+=vx;ry+=vy+(reduce?0:(idle++>60?.25:0));}
-  cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`; shadow.style.transform=`scaleX(${1+Math.sin(ry/40)*.08})`;
-  const r=st3.getBoundingClientRect(); if(fxC.width!==Math.round(r.width*DPR)){fxC.width=r.width*DPR;fxC.height=r.height*DPR;fxX.setTransform(DPR,0,0,DPR,0,0);}
-  fxX.clearRect(0,0,r.width,r.height); grains=grains.filter(g=>g.life>0); for(const g of grains){g.x+=g.vx;g.y+=g.vy;g.vy+=.18;g.life-=.02;fxX.globalAlpha=Math.max(0,g.life);fxX.fillStyle='#fff';fxX.fillRect(g.x,g.y,g.s,g.s);}
-  requestAnimationFrame(spin); })();
+/* ---------- Gomita 2.5D táctil interactiva: verde menta y jade ---------- */
+const st3 = $('#stage3d'), squish = $('#squish'), gummyTouch = $('#gummyTouch'), gummyGlare = $('#gummyGlare'), shadow = $('#shadow3d');
+const fxC = $('#sugarFx'), fxX = fxC.getContext('2d');
+
+let targetTiltX = 0, targetTiltY = 0, curTiltX = 0, curTiltY = 0;
+let isDragging = false, lastX = 0, lastY = 0, movedDist = 0;
+let grains = [], stageVisible = false;
+
+function sizeSugarCanvas() {
+  const r = st3.getBoundingClientRect();
+  if (r.width > 0 && r.height > 0) {
+    fxC.width = Math.round(r.width * DPR);
+    fxC.height = Math.round(r.height * DPR);
+    fxX.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+}
+sizeSugarCanvas();
+addEventListener('resize', sizeSugarCanvas, { passive: true });
+
+function updateLightAndTilt(clientX, clientY) {
+  const r = st3.getBoundingClientRect();
+  const relX = clamp((clientX - r.left) / r.width, 0, 1);
+  const relY = clamp((clientY - r.top) / r.height, 0, 1);
+
+  // Luz especular que sigue al dedo/cursor
+  gummyGlare.style.setProperty('--lx', `${(relX * 100).toFixed(1)}%`);
+  gummyGlare.style.setProperty('--ly', `${(relY * 100).toFixed(1)}%`);
+
+  // Inclinación 3D en perspectiva (hasta ±26 grados)
+  targetTiltY = (relX - 0.5) * 52;
+  targetTiltX = -(relY - 0.5) * 48;
+}
+
+st3.addEventListener('pointerdown', e => {
+  isDragging = true;
+  movedDist = 0;
+  lastX = e.clientX;
+  lastY = e.clientY;
+  updateLightAndTilt(e.clientX, e.clientY);
+  try { st3.setPointerCapture(e.pointerId); } catch (_) {}
+});
+
+st3.addEventListener('pointermove', e => {
+  updateLightAndTilt(e.clientX, e.clientY);
+  if (isDragging) {
+    movedDist += Math.abs(e.clientX - lastX) + Math.abs(e.clientY - lastY);
+    lastX = e.clientX;
+    lastY = e.clientY;
+  }
+});
+
+function releaseDrag() {
+  isDragging = false;
+  targetTiltX = 0;
+  targetTiltY = 0;
+}
+st3.addEventListener('pointerup', e => {
+  if (isDragging && movedDist < 8) poke();
+  releaseDrag();
+});
+st3.addEventListener('pointerleave', releaseDrag);
+st3.addEventListener('pointercancel', releaseDrag);
+
+function poke() {
+  squish.classList.add('down');
+  setTimeout(() => squish.classList.remove('down'), 140);
+  try { navigator.vibrate && navigator.vibrate(14); } catch (_) {}
+
+  const r = st3.getBoundingClientRect(), cx = r.width / 2, cy = r.height / 2;
+  const count = reduce ? 0 : 46;
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4.2 + 1.8;
+    grains.push({
+      x: cx + Math.cos(angle) * (r.width * 0.16),
+      y: cy + Math.sin(angle) * (r.width * 0.16),
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2.0,
+      size: Math.random() * 2.6 + 1.2,
+      alpha: 1,
+      decay: Math.random() * 0.022 + 0.014,
+      color: Math.random() < 0.35 ? '#a8e07a' : (Math.random() < 0.65 ? '#6ee7b7' : '#ffffff')
+    });
+  }
+}
+
+new IntersectionObserver(([e]) => stageVisible = e.isIntersecting).observe(st3);
+
+function animGummy(t) {
+  if (stageVisible) {
+    const easeFactor = isDragging ? 0.22 : 0.07;
+    curTiltX += (targetTiltX - curTiltX) * easeFactor;
+    curTiltY += (targetTiltY - curTiltY) * easeFactor;
+
+    const idleY = isDragging ? 0 : Math.sin(t / 1100) * 5;
+    const idleRot = isDragging ? 0 : Math.sin(t / 1800) * 1.6;
+
+    if (!reduce) {
+      gummyTouch.style.transform = `perspective(1000px) translateY(${idleY.toFixed(1)}px) rotateX(${curTiltX.toFixed(2)}deg) rotateY(${curTiltY.toFixed(2)}deg) rotateZ(${idleRot.toFixed(2)}deg)`;
+      const shadowX = -curTiltY * 0.7;
+      const shadowScale = 1 - Math.abs(curTiltX) * 0.005;
+      shadow.style.transform = `translateX(-50%) translate(${shadowX.toFixed(1)}px, ${(-idleY * 0.5).toFixed(1)}px) scale(${shadowScale.toFixed(2)})`;
+      shadow.style.opacity = (0.75 + (idleY > 0 ? 0.08 : -0.08)).toFixed(2);
+    }
+
+    const r = st3.getBoundingClientRect();
+    fxX.clearRect(0, 0, r.width, r.height);
+    if (grains.length > 0) {
+      for (let i = grains.length - 1; i >= 0; i--) {
+        const g = grains[i];
+        g.x += g.vx;
+        g.y += g.vy;
+        g.vy += 0.08;
+        g.vx *= 0.98;
+        g.alpha -= g.decay;
+        if (g.alpha <= 0) { grains.splice(i, 1); continue; }
+        fxX.save();
+        fxX.globalAlpha = Math.max(0, g.alpha);
+        fxX.fillStyle = g.color;
+        fxX.shadowColor = g.color;
+        fxX.shadowBlur = 4;
+        fxX.fillRect(g.x - g.size / 2, g.y - g.size / 2, g.size, g.size);
+        fxX.restore();
+      }
+    }
+  }
+  requestAnimationFrame(animGummy);
+}
+requestAnimationFrame(animGummy);
 
 /* ---------- Carrusel ---------- */
 const track=$('#track'), cards=$$('.card'), dotsBox=$('#dots'), car=$('#carousel'); let cur=0, timer=null, startX=null, dx=0;
