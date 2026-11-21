@@ -1,0 +1,110 @@
+/* ZANTIA · section-nav.css (lo monta section-nav.js)
+   Barra de secciones bajo el header, puntos laterales y "Saltar la historia".
+   Usa las variables de site-shell.css: --zt-header-offset, --zt-glass, --zt-line, --zt-accent. */
+
+.zt-secnav{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:990;
+  transform:translateY(calc(var(--zt-header-offset, 64px) - 100%));opacity:0;pointer-events:none;
+  transition:transform .45s var(--zt-ease,ease),opacity .3s;color:var(--zt-ink,#f5f2ec);font-family:var(--zt-f-body,system-ui)}
+.zt-secnav.is-on{transform:translateY(var(--zt-header-offset, 64px));opacity:1;pointer-events:auto}
+.zt-secnav::before{content:"";position:absolute;inset:0;background:var(--zt-glass,rgba(9,11,22,.74));-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);border-bottom:1px solid var(--zt-line,rgba(255,255,255,.12))}
+.zt-secnav *{box-sizing:border-box}
+.zt-secnav__in{position:relative;max-width:1360px;margin:0 auto;height:48px;display:flex;align-items:center;gap:8px;
+  padding:0 max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px))}
+.zt-secnav__list{list-style:none;margin:0;padding:0 4px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent)}
+.zt-secnav__list::-webkit-scrollbar{display:none}
+@media (min-width:1100px){.zt-secnav__list{justify-content:center;-webkit-mask-image:none;mask-image:none}}
+.zt-chip{position:relative;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;white-space:nowrap;
+  font:600 13px/1 var(--zt-f-body,system-ui);color:var(--zt-ink-soft,rgba(245,242,236,.72));text-decoration:none;
+  border:1px solid transparent;transition:color .25s,background-color .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+.zt-chip::after{content:"";position:absolute;inset:-5px -2px}  /* área táctil de 44 px */
+.zt-chip:hover{color:var(--zt-ink,#f5f2ec);border-color:var(--zt-line,rgba(255,255,255,.12))}
+.zt-chip.is-on{color:#fff;background:color-mix(in srgb,var(--zt-accent,#f4efe6) 26%,transparent);border-color:color-mix(in srgb,var(--zt-accent,#f4efe6) 70%,transparent)}
+.zt-skipstory{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 14px;border-radius:999px;
+  font:700 13px/1 var(--zt-f-body,system-ui);color:#fff;text-decoration:none;white-space:nowrap;background:var(--zt-accent,#f4efe6);
+  box-shadow:0 6px 20px -8px color-mix(in srgb,var(--zt-accent,#f4efe6) 80%,transparent);position:relative;-webkit-tap-highlight-color:transparent}
+.zt-skipstory::after{content:"";position:absolute;inset:-5px -2px}
+.zt-skipstory[hidden]{display:none}
+.zt-secnav__bar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
+.zt-secnav__bar i{position:absolute;inset:0;background:var(--zt-accent,#f4efe6);transform-origin:left;transform:scaleX(0)}
+.zt-secnav :focus-visible,.zt-secdots :focus-visible{outline:2px solid var(--zt-focus,#f4efe6);outline-offset:2px}
+
+/* Puntos laterales estilo GPS / Timeline interactivo (solo computador) */
+.zt-secdots{position:fixed;right:max(22px,env(safe-area-inset-right,0px));top:50%;z-index:980;
+  transform:translate(12px,-50%);opacity:0;pointer-events:none;transition:opacity .35s var(--zt-ease,ease),transform .35s var(--zt-ease,ease);
+  font-family:var(--zt-f-body,system-ui)}
+.zt-secdots.is-on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.zt-secdots ol{position:relative;list-style:none;margin:0;padding:4px 0;display:flex;flex-direction:column;gap:12px}
+
+/* Línea discontinua conectora vertical (estilo ruta GPS) */
+.zt-secdots ol::before{content:"";position:absolute;top:15px;bottom:15px;left:50%;width:2px;transform:translateX(-50%);
+  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.28) 0px,rgba(255,255,255,.28) 4px,transparent 4px,transparent 8px);
+  pointer-events:none;z-index:0}
+
+.zt-secdots li{position:relative;display:flex;align-items:center;justify-content:center}
+.zt-secdots a{position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:30px;
+  text-decoration:none;color:var(--zt-ink,#f5f2ec);z-index:1;-webkit-tap-highlight-color:transparent}
+
+/* Nodo / Punto concéntrico */
+.zt-secdots i{position:relative;width:9px;height:9px;border-radius:999px;
+  background:rgba(9,11,22,.85);border:2px solid rgba(255,255,255,.45);
+  box-shadow:0 0 0 1px rgba(0,0,0,.4);
+  transition:transform .3s var(--zt-ease,ease),background-color .3s,border-color .3s,box-shadow .3s}
+
+/* Halo concéntrico exterior (glow) */
+.zt-secdots i::before{content:"";position:absolute;inset:-8px;border-radius:999px;border:1.5px solid transparent;
+  background:transparent;opacity:0;transform:scale(0.5);
+  transition:opacity .3s var(--zt-ease,ease),transform .3s var(--zt-ease,ease),border-color .3s,background-color .3s,box-shadow .3s;
+  pointer-events:none}
+
+/* Estado pasado (secciones ya recorridas) */
+.zt-secdots a.is-passed i{background:rgba(255,255,255,.75);border-color:rgba(255,255,255,.9);box-shadow:0 0 6px rgba(255,255,255,.4)}
+
+/* Estado activo: Punto central blanco brillante y halo resplandeciente en --zt-accent */
+.zt-secdots a.is-on i{background:#fff;border-color:#fff;box-shadow:0 0 8px #fff,0 0 14px var(--zt-accent,#f4efe6);transform:scale(1.15)}
+.zt-secdots a.is-on i::before{opacity:1;transform:scale(1);
+  border-color:color-mix(in srgb,var(--zt-accent,#f4efe6) 85%,#fff);
+  background:color-mix(in srgb,var(--zt-accent,#f4efe6) 24%,transparent);
+  box-shadow:0 0 16px 1px color-mix(in srgb,var(--zt-accent,#f4efe6) 75%,transparent),
+             inset 0 0 8px color-mix(in srgb,var(--zt-accent,#f4efe6) 30%,transparent);
+  animation:zt-halo-pulse 2.8s infinite ease-in-out}
+
+/* Hover en cualquier nodo */
+.zt-secdots a:hover i{border-color:#fff;box-shadow:0 0 8px rgba(255,255,255,.9);transform:scale(1.22)}
+.zt-secdots a:hover i::before{opacity:1;transform:scale(1);border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.12)}
+.zt-secdots a.is-on:hover i::before{border-color:color-mix(in srgb,var(--zt-accent,#f4efe6) 90%,#fff);
+  box-shadow:0 0 20px 2px color-mix(in srgb,var(--zt-accent,#f4efe6) 90%,transparent),
+             inset 0 0 10px color-mix(in srgb,var(--zt-accent,#f4efe6) 40%,transparent)}
+
+@keyframes zt-halo-pulse{
+  0%,100%{box-shadow:0 0 14px 0px color-mix(in srgb,var(--zt-accent,#f4efe6) 70%,transparent),inset 0 0 6px color-mix(in srgb,var(--zt-accent,#f4efe6) 25%,transparent);transform:scale(1)}
+  50%{box-shadow:0 0 22px 2px color-mix(in srgb,var(--zt-accent,#f4efe6) 90%,transparent),inset 0 0 10px color-mix(in srgb,var(--zt-accent,#f4efe6) 45%,transparent);transform:scale(1.06)}
+}
+
+/* Burbujas (etiquetas) en vidrio claro translúcido */
+.zt-secdots__lbl{position:absolute;right:36px;top:50%;transform:translateY(-50%) translateX(6px);
+  font:600 12px/1.2 var(--zt-f-body,system-ui);letter-spacing:-.01em;padding:6px 12px;border-radius:999px;
+  background:rgba(255,255,255,.92);color:#0d151c;
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 4px 18px -2px rgba(0,0,0,.35),0 1px 3px rgba(0,0,0,.15);
+  opacity:0;pointer-events:none;white-space:nowrap;
+  transition:opacity .25s var(--zt-ease,ease),transform .25s var(--zt-ease,ease);z-index:10}
+.zt-secdots__lbl::after{content:"";position:absolute;right:-4px;top:50%;width:7px;height:7px;
+  background:rgba(255,255,255,.92);transform:translateY(-50%) rotate(45deg);
+  border-top:1px solid rgba(255,255,255,.95);border-right:1px solid rgba(255,255,255,.95);border-radius:1px}
+
+/* Visibilidad de burbujas: en hover, focus o cuando hace peek temporal */
+.zt-secdots a:hover .zt-secdots__lbl,
+.zt-secdots a:focus-visible .zt-secdots__lbl,
+.zt-secdots a.is-peeking .zt-secdots__lbl{opacity:1;transform:translateY(-50%) translateX(0)}
+
+/* Si el usuario pasa el ratón por la lista, no peeka otro punto que no sea el hovered */
+.zt-secdots:hover a.is-peeking:not(:hover) .zt-secdots__lbl{opacity:0;transform:translateY(-50%) translateX(6px)}
+
+@media (max-width:1023.98px){.zt-secdots{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .zt-secnav,.zt-secdots,.zt-chip,.zt-secdots i,.zt-secdots i::before,.zt-secdots__lbl{transition:none!important}
+  .zt-secdots a.is-on i::before{animation:none!important}
+}

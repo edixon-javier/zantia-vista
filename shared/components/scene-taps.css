@@ -1,0 +1,13 @@
+/* ZANTIA · scene-taps.css (lo monta scene-taps.js): barras de progreso por paso arriba y aviso "Toca para seguir" abajo a la derecha.
+   Se pinta dentro del escenario sticky de cada escena. La página define --hh (header + barra de secciones) y --bb (barra de compra). */
+
+.zt-taps{position:absolute;z-index:6;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
+.zt-taps.is-on{opacity:1}
+.zt-taps__bars{position:absolute;left:12px;right:12px;top:calc(var(--hh, 104px) + 6px);display:flex;gap:4px}
+.zt-taps__bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.zt-taps__bars b{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.zt-taps__hint{position:absolute;right:12px;bottom:calc(var(--bb, 72px) + 14px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:4px;padding:7px 10px 7px 12px;border-radius:999px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 12px/1 var(--zt-f-body,system-ui);animation:zt-taps-pulse 2.4s ease-in-out infinite}
+.zt-taps__hint[hidden]{display:none}
+@keyframes zt-taps-pulse{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media (hover:hover) and (min-width:760.02px){.zt-taps{display:none}}
+@media (prefers-reduced-motion:reduce){.zt-taps__hint{animation:none}.zt-taps{transition:none}}

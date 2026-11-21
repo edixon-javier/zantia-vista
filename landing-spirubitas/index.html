@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spirubitas · Tu verde del día | Zantia</title>
+<meta name="description" content="Espirulina, remolacha y cúrcuma en una gomita con azúcar. Tu verde del día, sin licuadora. Envío gratis y pago al recibir.">
+<meta name="theme-color" content="#0b2a1f">
+<!-- Versión corta para anuncios: ?v=corta (hero, batido vs gomita, orígenes, oferta y preguntas). Sin parámetro: versión larga con historia. -->
+<script>if (/[?&]v=corta\b/.test(location.search)) document.documentElement.dataset.version = 'corta';</script>
+<!-- Favicons Oficiales y PWA -->
+<link rel="icon" type="image/x-icon" href="../favicon.ico?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=4">
+<link rel="manifest" href="../site.webmanifest?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../shared/components/site-shell.css">
+<link rel="stylesheet" href="../shared/components/section-nav.css">
+<link rel="stylesheet" href="../shared/components/scene-taps.css">
+<link rel="stylesheet" href="../shared/components/oferta.css">
+<style>
+/* Spirubitas · "Lo verde que no te comes"
+   Una media mañana en verde de espirulina: el fondo es una capa fija que cambia con el scroll,
+   las escenas inmersivas (plato, batido vs gomita) son sticky con bordes en degradado (.edge). */
+:root{
+  --ink:#eefaf2; --ink-soft:#b9d4c3; --ink-dim:#82a490;
+  --deep:#06170f; --spiru:#0b2a1f; --spiru-2:#14532d; --leaf:#7fe0a4;
+  --beet:#e91e8c; --beet-2:#ff5aa9; --gold:#f2b632;
+  --panel:rgba(255,255,255,.055); --line:rgba(255,255,255,.14);
+  --f-display:"Fraunces", Georgia, serif;
+  --f-body:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"DM Mono", ui-monospace, Consolas, monospace;
+  --hh:calc(var(--zt-header-h, 64px) + 48px); /* header + barra de secciones */
+  --bb:76px;                                  /* alto de la barra de compra */
+  color-scheme:dark;
+}
+@media (max-width:760px){:root{--hh:calc(var(--zt-header-h, 56px) + 48px);--bb:72px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 var(--f-body);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+.gutter{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+.mono{font-family:var(--f-mono);letter-spacing:.07em;text-transform:uppercase;font-size:12px;color:var(--ink-dim)}
+.pendiente{font-family:var(--f-mono);font-size:.82em;letter-spacing:.02em;color:#ffd5ea;background:rgba(233,30,140,.16);border:1px dashed rgba(233,30,140,.55);border-radius:6px;padding:1px 6px;white-space:normal}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--beet-2);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* FONDO VIVO */
+#sky{position:fixed;inset:0;z-index:-3;background:var(--spiru)}
+#sun{position:fixed;inset:-20% -20% auto auto;width:90vmax;height:90vmax;z-index:-2;pointer-events:none;background:radial-gradient(closest-side,rgba(242,182,50,.32),rgba(242,182,50,.08) 55%,transparent 72%);opacity:.5}
+#floaters{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--beet);color:#fff;border:0;border-radius:999px;padding:16px 28px;font:700 16px var(--f-body);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .3s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#f02a97;box-shadow:0 12px 40px -8px rgba(233,30,140,.65)}
+.btn.ghost{background:rgba(6,23,15,.35);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn.ghost:hover{background:rgba(255,255,255,.12);box-shadow:none}
+
+/* BORDES SUAVES de las escenas fijas (--ft arriba, --fb abajo, los mueve el JS) */
+.edge{--ft:45%;--fb:0%;-webkit-mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent);mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent)}
+
+/* 1 · HERO: licuadora vacía, gomita, luz de media mañana */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;padding-inline:max(18px,4vw,env(safe-area-inset-left,0px))}
+.hero-media{position:absolute;inset:0;will-change:transform}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,23,15,.82),rgba(6,23,15,.35) 48%,rgba(6,23,15,0) 70%),linear-gradient(rgba(6,23,15,.55),transparent calc(var(--hh) + 80px),transparent 60%,rgba(6,23,15,.9))}
+.hero-copy{position:relative;z-index:2;display:grid;gap:20px;justify-items:start;max-width:640px;padding-top:calc(var(--hh) + 40px);padding-bottom:max(56px,9svh)}
+.hero h1{font-size:clamp(46px,7.4vw,104px);font-weight:350;letter-spacing:-.01em}
+.hero h1 em{display:block;font-style:italic;font-weight:300;color:var(--leaf)}
+.hero .sub{font-size:clamp(16px,1.7vw,19px);color:var(--ink-soft);max-width:38ch}
+.hero .sub b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ask{font-family:var(--f-display);font-style:italic;font-size:clamp(18px,1.9vw,22px);color:var(--ink-soft)}
+.offer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:15px;color:var(--ink-soft)}
+.offer b{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,2.6vw,30px);color:var(--ink);line-height:1}
+.offer span+span::before{content:"·";margin-right:14px;color:var(--ink-dim)}
+@media (max-width:760px){.offer b{flex-basis:100%;margin-bottom:4px}}
+.btn svg{width:20px;height:20px;flex:none}
+.cta-note{font-size:13px;color:var(--ink-dim);margin-top:-6px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink-soft);font-size:13px}
+.trust span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--beet);margin-right:8px;vertical-align:middle}
+.clock-chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(6,23,15,.45);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink)}
+.clock-chip svg{width:18px;height:18px;flex:none}
+/* En celular la foto va arriba, sin texto encima (el producto se ve completo), y el texto debajo */
+@media (orientation:portrait){
+  .hero{display:block;min-height:0;padding:0}
+  .hero-media{position:relative;height:clamp(220px,calc(100svh - 490px),46svh);overflow:hidden}
+  .hero-media img{object-position:50% 72%}
+  .hero::after{background:linear-gradient(rgba(6,23,15,.6),transparent calc(var(--zt-header-h, 56px) + 30px),transparent calc(clamp(220px,calc(100svh - 490px),46svh) - 90px),var(--deep) clamp(220px,calc(100svh - 490px),46svh)) top/100% 100% no-repeat}
+  .hero-copy{gap:12px;padding:14px max(18px,env(safe-area-inset-left,0px)) max(24px,3svh);max-width:none}
+  .hero h1{font-size:clamp(36px,10.4vw,46px)}
+  .hero .ask{font-size:16px}
+  .hero .sub{font-size:15px}
+  .hero-cta .btn{flex:1 1 auto}
+}
+.scroll-hint{position:absolute;z-index:2;right:max(18px,4vw);bottom:28px;display:grid;justify-items:center;gap:6px}
+.scroll-hint i{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:760px){.scroll-hint{display:none}}
+
+/* 2 · EL PLATO QUE NO FUE: fotos reales por capas (la misma toma de Flow editada en cadena, alineada al píxel) */
+.plato{height:340vh;position:relative}
+.plato-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(20px,4vw,64px);padding-top:var(--hh);padding-bottom:var(--bb)}
+.plato-notes{display:grid;gap:14px;align-content:center;max-width:460px;justify-self:end;width:100%}
+.plato-notes .mono{color:var(--leaf)}
+.note{font-family:var(--f-display);font-size:clamp(22px,2.6vw,34px);line-height:1.15;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s,color .5s;color:var(--ink)}
+.note.on{opacity:1;transform:none}
+.note.old{opacity:.32}
+.note em{color:var(--leaf);font-style:italic}
+.plato-photo{position:relative;margin:0;justify-self:start;width:min(100%,calc(100svh - var(--hh) - var(--bb) - 40px),680px);aspect-ratio:1;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.plato-photo .zoom{position:absolute;inset:0;will-change:transform}
+.plato-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.plato-photo img:first-child{opacity:1}
+.plato-mark{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.plato-mark ellipse{fill:none;stroke:var(--leaf);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.plato-mark text{font-family:var(--f-display);font-style:italic;font-size:58px;fill:#fff;paint-order:stroke;stroke:rgba(6,23,15,.75);stroke-width:10px;stroke-linejoin:round;opacity:0}
+@media (orientation:portrait),(max-width:760px){
+  .plato-stage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;align-items:start;gap:16px;padding-top:calc(var(--hh) + 8px)}
+  .plato-notes{min-height:5.5em}
+  .plato-photo{order:1;justify-self:center;width:min(100%,calc(100svh - var(--hh) - var(--bb) - 220px))}
+  .plato-notes{order:2;justify-self:start;align-content:start;gap:8px}
+  .note{font-size:clamp(20px,5.4vw,26px)}
+  .note.old{display:none}
+}
+
+/* OFERTA CORTA dentro de la historia, después de la primera escena */
+.oferta-mini{padding-block:clamp(56px,9vh,96px)}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(22px,3vw,36px);border-radius:28px;background:linear-gradient(135deg,rgba(20,83,45,.55),rgba(6,23,15,.6));border:1px solid var(--line)}
+.mini h2{font-size:clamp(30px,4vw,46px);margin-top:8px}
+.mini h2 em{font-style:italic;color:var(--leaf)}
+.mini p{color:var(--ink-soft);margin-top:10px}
+.mini .note-legal{display:block;margin-top:10px;font-size:13px;color:var(--ink-dim)}
+.mini-packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mp{position:relative;display:grid;gap:4px;justify-items:center;text-align:center;padding:18px 10px 16px;border-radius:20px;border:1px solid var(--line);background:rgba(6,23,15,.55);color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s,background .2s}
+.mp:hover{border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+.mp.top{border-color:var(--beet);background:rgba(233,30,140,.12)}
+.mp .tag{position:absolute;top:-10px;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;background:var(--beet);color:#fff;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.mp b{font-family:var(--f-display);font-weight:400;font-size:22px}
+.mp strong{font-size:17px}
+.mp small{font-family:var(--f-mono);font-size:11px;color:var(--leaf)}
+.mp .go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;color:#fff;background:var(--beet);border-radius:999px;padding:8px 12px}
+.mp:not(.top) .go{background:transparent;border:1px solid var(--line)}
+.mp .go svg{width:15px;height:15px}
+.mini-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;font-size:13px;color:var(--ink-dim)}
+.mini-foot a{color:var(--leaf);text-underline-offset:3px}
+@media (max-width:860px){.mini{grid-template-columns:1fr}}
+@media (max-width:420px){.mp{padding:16px 6px 14px}.mp b{font-size:19px}.mp strong{font-size:15px}.mp .go{padding:7px 9px;font-size:12px}}
+
+/* 3 · BATIDO VS GOMITA: pantalla dividida con dos relojes que avanzan con el scroll */
+.batido{height:300vh;position:relative}
+.bv-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding-top:var(--hh);padding-bottom:var(--bb);background:#03100b}
+.bv-half{position:relative;overflow:hidden;background:#06170f}
+.bv-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .45s,transform 2.4s ease-out}
+.bv-pics img.on{opacity:1;transform:scale(1)}
+.bv-pics video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.bv-pics video.on{opacity:1}
+.bv-half::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(3,16,11,.78),rgba(3,16,11,0) 34%,rgba(3,16,11,0) 58%,rgba(3,16,11,.85))}
+.bv-head{position:absolute;z-index:2;top:clamp(14px,2.4vw,28px);left:clamp(14px,2.4vw,32px);right:clamp(14px,2.4vw,32px);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.bv-who{display:grid;gap:4px}
+.bv-who .mono{color:var(--ink)}
+.bv-who small{font-size:13px;color:var(--ink-soft)}
+.bv-time{font-family:var(--f-mono);font-size:clamp(34px,5.2vw,72px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.bv-b .bv-time{color:var(--leaf)}
+.bv-steps{position:absolute;z-index:2;left:clamp(14px,2.4vw,32px);right:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.4vw,28px);display:flex;flex-wrap:wrap;gap:8px}
+.bv-steps span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink-soft);background:rgba(3,16,11,.55);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:color .3s,background .3s,border-color .3s,opacity .3s}
+.bv-steps span.on{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(3,16,11,.75)}
+.bv-steps span.done{opacity:.55}
+.bv-steps span.done::before{content:"✓";color:var(--leaf)}
+.bv-done{position:absolute;z-index:3;inset:0;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;background:rgba(3,16,11,.62);opacity:0;pointer-events:none}
+.bv-done b{font-family:var(--f-display);font-weight:400;font-size:clamp(40px,5.6vw,76px);line-height:1;color:var(--leaf)}
+.bv-done span{font-family:var(--f-display);font-style:italic;font-size:clamp(19px,2.2vw,28px);color:var(--ink)}
+.bv-vs{position:absolute;z-index:4;left:50%;top:calc((100svh + var(--hh) - var(--bb)) / 2);transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--beet);color:#fff;font-family:var(--f-display);font-style:italic;font-size:24px;box-shadow:0 0 0 5px #03100b,0 10px 30px rgba(0,0,0,.5)}
+.bv-end{position:absolute;z-index:5;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:calc(var(--hh) + 20px) 20px calc(var(--bb) + 20px);background:radial-gradient(ellipse at center,#0a2419,#03100b 75%);opacity:0;visibility:hidden}
+.bv-end .mono{color:var(--leaf)}
+.bv-end h2{font-size:clamp(38px,6.4vw,84px)}
+.bv-end h2 em{font-style:italic;color:var(--leaf)}
+.bv-end p{color:var(--ink-soft);max-width:42ch}
+.bv-score{display:flex;gap:clamp(32px,6vw,64px);align-items:baseline;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.bv-score span{display:grid;gap:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+.bv-score b{font-size:clamp(30px,4vw,48px);font-weight:400;letter-spacing:-.02em;color:#fff}
+.bv-score .g b{color:var(--leaf)}
+@media (orientation:portrait),(max-width:760px){
+  .bv-stage{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  .bv-time{font-size:clamp(30px,9vw,42px)}
+  .bv-steps span{font-size:13px;padding:6px 10px}
+  .bv-steps span:not(.on){display:none}
+  .bv-vs{width:48px;height:48px;font-size:20px}
+}
+
+/* SECCIONES DE LECTURA */
+section.block{padding-block:clamp(80px,14vh,150px)}
+.wrap{max-width:1120px;margin:0 auto}
+.head{display:grid;gap:12px;margin-bottom:40px;max-width:660px}
+.head h2{font-size:clamp(36px,6vw,68px)}
+.head h2 em{font-style:italic;color:var(--leaf)}
+.head p{color:var(--ink-soft)}
+.loop{width:100%;border-radius:24px;object-fit:cover;background:var(--panel);border:1px solid var(--line);display:block}
+
+/* 4 · TRES COLORES, TRES ORÍGENES: un video de origen por ingrediente (en celular se deslizan de lado) */
+.ings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ing{--c:#1f9a62;position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:rgba(6,23,15,.6);display:grid;grid-template-rows:auto 1fr;isolation:isolate}
+.ing-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#06170f}
+.ing-media img,.ing-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ing-media video{opacity:0;transition:opacity .6s}
+.ing-media video.ready{opacity:1}
+.ing-media::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(6,23,15,.85));pointer-events:none}
+.ing-place{position:absolute;z-index:2;left:18px;bottom:16px;display:inline-flex;align-items:center;gap:10px;color:#fff}
+.ing .dot{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent)}
+.ing-body{display:grid;gap:10px;align-content:start;padding:20px 22px 22px}
+.ing h3{font-size:clamp(28px,2.8vw,36px)}
+.ing p{color:var(--ink-soft)}
+.ing .amt{margin-top:6px;font-size:13px;color:var(--ink-dim)}
+.swipe-hint{display:none}
+@media (max-width:900px){
+  .ings{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(82%,340px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-inline:calc(-1 * max(18px,env(safe-area-inset-left,0px)));padding-inline:max(18px,env(safe-area-inset-left,0px));scroll-padding-inline:max(18px,env(safe-area-inset-left,0px))}
+  .ings::-webkit-scrollbar{display:none}
+  .ing{scroll-snap-align:start}
+  .ing-media{aspect-ratio:1}
+  .swipe-hint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+  .swipe-dots{display:flex;gap:6px}
+  .swipe-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.25);transition:width .3s,background .3s}
+  .swipe-dots i.on{width:22px;background:var(--leaf)}
+}
+.ing.espirulina{--c:#1fa36a}
+.ing.remolacha{--c:#e91e8c}
+.ing.curcuma{--c:#f2b632}
+
+/* 5 · LA GOMITA 2.5D INTERACTIVA: verde oscuro con azúcar */
+.gummy-zone{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}
+.stage3d{height:min(460px,92vw);display:grid;place-items:center;perspective:1000px;cursor:grab;touch-action:none;position:relative;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;isolation:isolate}
+.stage3d:active{cursor:grabbing}
+.stage3d::before{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,rgba(31,163,106,.22) 0%,rgba(18,58,39,.12) 45%,transparent 70%);filter:blur(32px);pointer-events:none;z-index:1;animation:glowPulse 6s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+
+#sugarFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* Squish elástico con rebote orgánico */
+.squish{position:relative;display:grid;place-items:center;z-index:3;will-change:transform;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.squish.down{transform:scale(1.24,.76);transition:transform .12s cubic-bezier(.1,.9,.2,1)}
+
+/* Contenedor de la gomita con inclinación 3D y brillo interactivo */
+.gummy-touch{position:relative;width:min(260px,58vw);aspect-ratio:1;display:grid;place-items:center;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 24px 34px rgba(0,0,0,.62)) drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+.gummy-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none}
+
+/* Capa de reflejo especular dinámico que sigue al cursor */
+.gummy-glare{position:absolute;inset:6%;border-radius:26%;pointer-events:none;background:radial-gradient(circle 90px at var(--lx,50%) var(--ly,40%),rgba(255,255,255,.45) 0%,rgba(180,255,215,.18) 40%,transparent 70%);mix-blend-mode:overlay;opacity:.85;transition:opacity .3s ease;will-change:background}
+
+/* Sombra de contacto suave en el suelo */
+.shadow3d{position:absolute;bottom:12%;width:58%;height:28px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.75) 0%,rgba(0,0,0,.25) 50%,transparent 75%);filter:blur(6px);z-index:2;pointer-events:none;transition:transform .2s ease-out,opacity .2s ease-out}
+
+.hint3d{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:4;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);letter-spacing:.12em}
+.facts{display:grid}
+.fact{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.fact:last-child{border-bottom:1px solid var(--line)}
+.fact b{font-family:var(--f-display);font-weight:400;font-size:32px;color:var(--leaf);line-height:1}
+.fact span{color:var(--ink-soft)}
+
+/* 6 · PACKS: días de verde con 1 goma */
+.packs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media (max-width:860px){.packs{grid-template-columns:1fr}}
+.jars{position:relative;height:clamp(200px,24vw,300px)}
+.jars img{position:absolute;left:50%;bottom:6%;width:min(64%,340px);transition:transform .7s cubic-bezier(.3,1.4,.4,1),opacity .4s;filter:drop-shadow(0 26px 30px rgba(0,0,0,.5))}
+.gift{position:absolute;top:2%;right:4%;z-index:12;font-family:var(--f-mono);font-size:12px;background:var(--beet);color:#fff;padding:8px 12px;border-radius:999px;transform:rotate(5deg)}
+.days{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;max-width:330px;margin:14px auto 0}
+.days i{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.08);transition:background .35s,transform .35s}
+.days i.on{background:#1fa36a}
+.days i.gf{background:var(--beet)}
+.days-legend{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:13px;color:var(--ink-soft);flex-wrap:wrap}
+.days-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:#1fa36a}
+.days-legend span.g::before{background:var(--beet)}
+.selector{display:grid;gap:18px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(6,23,15,.5);color:inherit;font:inherit;text-align:left;cursor:pointer;transition:border-color .25s,background .25s}
+.opt:hover{border-color:rgba(255,255,255,.3)}
+.opt[aria-checked="true"]{border-color:var(--beet);background:rgba(233,30,140,.1)}
+.opt .radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink-dim);grid-row:span 2;display:grid;place-items:center}
+.opt[aria-checked="true"] .radio{border-color:var(--beet)}
+.opt[aria-checked="true"] .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--beet)}
+.opt b{font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.1}
+.opt .tag{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:#fff;background:var(--beet);padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:4px}
+.opt .meta{grid-column:2;color:var(--ink-soft);font-size:14px}
+.opt .pr{grid-column:3;grid-row:1/span 2;text-align:right;display:grid;gap:2px}
+.opt .pr strong{font-size:18px}
+.opt .pr small{font-family:var(--f-mono);font-size:11px;color:var(--leaf)}
+.price-row{display:flex;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.price{font-family:var(--f-display);font-size:clamp(46px,7vw,72px);line-height:1}
+.per{font-family:var(--f-mono);color:var(--leaf);font-size:15px}
+.save{font-size:14px;color:var(--ink-soft)}
+.buy-note{font-size:13px;color:var(--ink-dim)}
+
+/* 7 · FAQ */
+details{border-top:1px solid var(--line);padding:10px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;font-family:var(--f-display);font-size:clamp(19px,2.2vw,23px);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--beet-2);transition:transform .3s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-soft);margin-top:10px;max-width:62ch}
+
+/* 8 · REMATE: ciclovía del domingo */
+/* 8 · FINAL CON OFERTA: "Tu verde del día, en la lonchera", con el frasco recortado, el precio y el botón */
+.final{position:relative;padding-bottom:calc(clamp(80px,14vh,150px) + var(--bb))}
+.final .head{margin-bottom:28px}
+.final-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.final-jar{position:relative;display:grid;place-items:center;min-height:260px}
+.final-jar::before{content:"";position:absolute;inset:-10% 0;background:radial-gradient(closest-side,rgba(127,224,164,.18),transparent);pointer-events:none}
+.final-jar img{position:relative;width:min(100%,520px);filter:drop-shadow(0 30px 34px rgba(0,0,0,.55))}
+.final-jar .gift{top:6%;right:10%}
+.final-buy{display:grid;gap:16px;justify-items:start}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(6,23,15,.6);border:1px solid var(--line)}
+.seg button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--ink-soft);font:600 14px var(--f-body);cursor:pointer;transition:background .2s,color .2s}
+.seg button[aria-checked="true"]{background:var(--beet);color:#fff}
+.final-buy .btn{width:100%;max-width:520px;padding:18px 28px;font-size:17px}
+.linkbtn{background:none;border:0;padding:6px 0;min-height:44px;color:var(--leaf);font:600 14px var(--f-body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:860px){.final-grid{grid-template-columns:1fr}.final-jar{min-height:200px}.final-buy{justify-items:stretch}.seg{justify-content:space-between}.seg button{flex:1}}
+
+footer{background:#04110b;color:var(--ink-dim);font-size:13px;padding-block:34px calc(var(--bb) + 24px + env(safe-area-inset-bottom,0px));text-align:center}
+footer .wrap,.foot-fallback{display:grid;gap:8px;justify-items:center}
+.foot-fallback[hidden]{display:none}
+.proto{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em}
+
+/* VERSIÓN CORTA (?v=corta): sin la historia larga; la oferta va antes de las preguntas */
+html[data-version="corta"] [data-larga]{display:none!important}
+html[data-version="corta"] main{display:flex;flex-direction:column}
+html[data-version="corta"] #faq{order:1}
+html[data-version="corta"] .batido{height:240vh}
+
+/* BARRA DE COMPRA: visible siempre que el botón del hero no esté en pantalla (también dentro de las escenas) */
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:rgba(6,23,15,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s;visibility:hidden}
+.buybar.show{transform:none;visibility:visible}
+.buybar .in{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.buybar .t{display:grid;gap:2px;font-size:13px;color:var(--ink-soft);min-width:0;text-decoration:none;min-height:44px;align-content:center}
+.buybar .t b{color:var(--ink);font-size:16px;font-weight:700}
+.buybar .t > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.buybar .t .wide{display:none}}
+.buybar .t u{text-decoration:underline;text-underline-offset:3px;color:var(--leaf)}
+.buybar .btn{padding:13px 20px;font-size:15px;flex:none}
+.toast{position:fixed;left:50%;bottom:calc(var(--bb) + 16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--spiru);padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:40;max-width:90vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body data-product="spirubitas">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ic-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2.5a9.43 9.43 0 0 0-8.1 14.27L2.5 21.5l4.86-1.4a9.44 9.44 0 1 0 4.68-17.6Zm0 17.2a7.77 7.77 0 0 1-3.96-1.08l-.28-.17-2.88.83.85-2.8-.19-.3a7.78 7.78 0 1 1 6.46 3.52Zm4.27-5.82c-.23-.12-1.38-.68-1.6-.76-.21-.08-.37-.12-.52.12-.16.23-.6.76-.74.91-.13.16-.27.18-.5.06a6.37 6.37 0 0 1-3.16-2.76c-.24-.41.24-.38.68-1.27.08-.15.04-.29-.02-.4-.06-.12-.52-1.26-.72-1.73-.19-.45-.38-.39-.52-.4h-.45a.86.86 0 0 0-.62.3 2.6 2.6 0 0 0-.81 1.93 4.5 4.5 0 0 0 .95 2.4 10.33 10.33 0 0 0 3.95 3.49c1.47.63 2.04.69 2.78.58.45-.07 1.38-.56 1.58-1.11.2-.55.2-1.02.13-1.11-.05-.1-.21-.16-.44-.27Z"/></symbol></svg>
+
+<div id="sky" aria-hidden="true"></div>
+<div id="sun" aria-hidden="true"></div>
+<canvas id="floaters" aria-hidden="true"></canvas>
+
+<main>
+  <!-- 1 · HERO -->
+  <section class="hero gutter" id="hero">
+    <div class="hero-media" id="heroMedia">
+      <picture>
+        <source media="(orientation: portrait)" srcset="img/hero-gomitas-m.webp" width="800" height="735">
+        <img src="img/hero-gomitas-h.webp" alt="Una licuadora desenchufada llena de gomitas Spirubitas en vez de batido, junto al frasco, espinaca, remolacha y cúrcuma sobre el mesón" width="1920" height="1072" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="hero-copy">
+      <p class="ask">¿La ensalada siempre queda a un lado del plato?</p>
+      <h1>Tu verde del día, <em>sin licuadora.</em></h1>
+      <p class="sub">Espirulina, remolacha y cúrcuma en <b>una gomita con azúcar</b>. Sin pelar, licuar ni lavar nada.</p>
+      <!-- Oferta en Hero para versión larga -->
+      <div data-larga>
+        <p class="offer"><b>Desde $99.000</b><span>envío gratis</span><span>pagas al recibir</span></p>
+        <div class="hero-cta" id="heroCta">
+          <button class="btn" type="button" data-quick="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>Pedir el Dúo · $149.000</button>
+          <a class="btn ghost" href="#packs" data-nav="packs">Ver los packs</a>
+        </div>
+        <p class="cta-note">Pack Dúo: 2 frascos + 10 gomitas de regalo. Pagas al recibir.</p>
+      </div>
+
+      <!-- Selector de Packs en Hero para versión corta (?v=corta) -->
+      <div data-corta class="zo-hero-packs-wrap" id="zoHeroCtaCorta">
+        <div class="zo-trust-badges">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Registro INVIMA NSA-0582-2025</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Pagas en efectivo al recibir</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Envío gratis a Colombia</span>
+        </div>
+        <div class="zo-hero-packs" role="radiogroup" aria-label="Elige tu pack de Spirubitas" data-zo-hero-packs></div>
+        <div class="zo-hero-actions">
+          <button class="btn" type="button" data-zo-hero-buy>Pedir Pack Dúo contraentrega · $149.000</button>
+          <a class="zo-wa-link" href="#" data-zo-hero-wa>¿Dudas sobre la espirulina o tu verde? Escríbenos por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint mono" aria-hidden="true">baja<i></i></div>
+  </section>
+
+  <!-- 2 · EL PLATO QUE NO FUE: fotos reales por capas -->
+  <section data-larga class="plato" id="plato" aria-label="El almuerzo de siempre">
+    <div class="plato-stage gutter edge" id="platoStage">
+      <div class="plato-notes" id="notes">
+        <span class="mono">12:40 p. m. · el almuerzo de siempre</span>
+        <p class="note">Arroz y fríjoles, <em>nunca fallan.</em></p>
+        <p class="note">La carne y las tajadas de maduro.</p>
+        <p class="note">Y la ensalada… ahí, <em>a un ladito.</em></p>
+        <p class="note">Se acabó todo. <em>Menos lo verde.</em></p>
+      </div>
+      <figure class="plato-photo" id="platoPhoto" role="img" aria-label="Vista desde arriba de un almuerzo colombiano que se sirve por partes: arroz y fríjoles, carne y tajadas, jugo y ensalada. Al final el plato queda vacío y la ensalada sigue intacta a un lado.">
+        <div class="zoom" id="platoZoom">
+          <img src="img/plato-0.webp" alt="" width="1024" height="1024" decoding="async" loading="lazy">
+          <img src="img/plato-1.webp" alt="" width="1024" height="1024" decoding="async" loading="lazy">
+          <img src="img/plato-2.webp" alt="" width="1024" height="1024" decoding="async" loading="lazy">
+          <img src="img/plato-3.webp" alt="" width="1024" height="1024" decoding="async" loading="lazy">
+          <img src="img/plato-4.webp" alt="" width="1024" height="1024" decoding="async" loading="lazy">
+          <svg class="plato-mark" viewBox="0 0 1024 1024" aria-hidden="true"><ellipse id="markRing" cx="806" cy="228" rx="170" ry="156" transform="rotate(-12 806 228)"/><text id="markTxt" x="806" y="452" text-anchor="middle">ahí quedó</text></svg>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- OFERTA CORTA: los packs dentro de la historia, después de la primera escena -->
+  <section data-larga class="block gutter oferta-mini" id="ofertaMini" aria-label="Packs de Spirubitas">
+    <div class="wrap mini">
+      <div>
+        <span class="mono">Por eso lo metimos en una gomita</span>
+        <h2>Lo verde, <em>en una gomita.</em></h2>
+        <p>No es falta de ganas: pelar, licuar y lavar no cabe entre el trancón y la reunión. Espirulina, remolacha y cúrcuma, y con el Dúo sale a <b id="miniPerDay">$2.129</b> al día.</p>
+        <small class="note-legal">Una gomita no reemplaza tu ensalada: es una forma fácil de sumar algo verde a tu día.</small>
+      </div>
+      <div class="mini-packs" id="miniPacks" data-packs></div>
+      <div class="mini-foot"><span>Envío gratis · pagas al recibir · confirmas por WhatsApp</span><a href="#packs" data-nav="packs">Ver los packs en detalle</a></div>
+    </div>
+  </section>
+
+  <!-- 3 · BATIDO VS GOMITA -->
+  <section class="batido" id="batido" aria-label="Batido verde contra gomita: el batido toma de 2 a 3 minutos entre pelar, licuar, colar y lavar; la gomita, unos 5 segundos">
+    <div class="bv-stage edge" id="bvStage">
+      <div class="bv-half bv-a" id="bvA">
+        <div class="bv-pics" aria-hidden="true">
+          <img src="img/batido-pelar.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+          <img src="img/batido-licuar.webp" alt="" width="960" height="720" loading="lazy" decoding="async">
+          <video id="licuarVid" muted loop playsinline preload="none" poster="img/batido-licuar.webp"></video>
+          <img src="img/batido-lavar.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="bv-head"><span class="bv-who"><span class="mono">Batido verde</span><small>en la cocina</small></span><span class="bv-time" id="tA" aria-hidden="true">0:00</span></div>
+        <div class="bv-steps" id="stepsA" aria-hidden="true"><span>Pelar y picar</span><span>Licuar</span><span>Colar y lavar la licuadora</span></div>
+      </div>
+      <div class="bv-half bv-b" id="bvB">
+        <div class="bv-pics" aria-hidden="true">
+          <img src="img/gomita-frasco.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+          <img src="img/gomita-mano.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="bv-head"><span class="bv-who"><span class="mono">Spirubitas</span><small>en el escritorio</small></span><span class="bv-time" id="tB" aria-hidden="true">0:00</span></div>
+        <div class="bv-steps" id="stepsB" aria-hidden="true"><span>Abrir el frasco</span><span>Comerte una</span></div>
+        <div class="bv-done" id="bvDone" aria-hidden="true"><b>Listo.</b><span>Y ya estás en otra cosa.</span></div>
+      </div>
+      <span class="bv-vs" aria-hidden="true">vs</span>
+      <div class="bv-end" id="bvEnd">
+        <span class="mono">Batido vs. gomita</span>
+        <div class="bv-score" aria-hidden="true"><span>Batido<b>2–3 min</b></span><span class="g">Gomita<b>5 s</b></span></div>
+        <h2>Tu verde del día, <em>sin licuadora.</em></h2>
+        <p>Sin pelar, licuar, colar ni lavar nada. Abres el frasco y sigues con tu día.</p>
+        <button class="btn" type="button" data-quick="duo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>Pedir el Dúo · $149.000</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · TRES INGREDIENTES -->
+  <section class="block gutter" id="ingredientes">
+    <div class="wrap">
+      <div class="head"><span class="mono">Lo que lleva</span><h2>Tres colores, <em>tres orígenes.</em></h2><p>Un alga y dos raíces. Esto es lo que va en cada gomita.</p></div>
+      <div class="ings" id="ings">
+        <article class="ing espirulina">
+          <div class="ing-media"><img src="img/origen-espirulina.webp" alt="" width="576" height="720" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="video/origen-espirulina.mp4" aria-label="Un estanque de cultivo de espirulina: el agua verde azulada se mueve con una rueda de paletas"></video><span class="ing-place"><span class="dot"></span><span class="mono" style="color:#fff">Alga · agua dulce</span></span></div>
+          <div class="ing-body">
+            <h3>Espirulina</h3>
+            <p>Un alga diminuta que crece enrollada en espiral, y de ahí su nombre. Vive en agua tibia; se cosecha, se seca y queda un polvo verde azulado muy intenso.</p>
+          </div>
+        </article>
+        <article class="ing remolacha">
+          <div class="ing-media"><img src="img/origen-remolacha.webp" alt="" width="576" height="720" loading="lazy" decoding="async"><video muted playsinline preload="none" data-once data-src="video/origen-remolacha.mp4" aria-label="Una mano saca una remolacha de la tierra en un campo de tierra fría, con montañas y neblina al fondo"></video><span class="ing-place"><span class="dot"></span><span class="mono" style="color:#fff">Raíz · tierra fría</span></span></div>
+          <div class="ing-body">
+            <h3>Remolacha</h3>
+            <p>La de la plaza de mercado, que crece en tierra fría. Su color magenta es el mismo de la etiqueta del frasco.</p>
+          </div>
+        </article>
+        <article class="ing curcuma">
+          <div class="ing-media"><img src="img/origen-curcuma.webp" alt="" width="576" height="720" loading="lazy" decoding="async"><video muted playsinline preload="none" data-once data-src="video/origen-curcuma.mp4" aria-label="Un cuchillo corta una raíz de cúrcuma y deja ver el naranja dorado de adentro"></video><span class="ing-place"><span class="dot"></span><span class="mono" style="color:#fff">Raíz · tierra caliente</span></span></div>
+          <div class="ing-body">
+            <h3>Cúrcuma</h3>
+            <p>Prima del jengibre: por fuera es una raíz parda y por dentro, naranja dorado. En la costa le dicen azafrán de raíz.</p>
+          </div>
+        </article>
+      </div>
+      <div class="swipe-hint" aria-hidden="true"><span class="mono">Desliza para ver los tres</span><span class="swipe-dots" id="swipeDots"><i class="on"></i><i></i><i></i></span></div>
+    </div>
+  </section>
+
+  <!-- 5 · LA GOMITA -->
+  <section data-larga class="block gutter" id="gomita" style="padding-top:0">
+    <div class="wrap gummy-zone">
+      <div class="stage3d" id="stage3d" role="img" aria-label="Gomita Spirubitas: inclínala con el dedo para ver sus cristales de azúcar, tócala para apretarla">
+        <canvas id="sugarFx" aria-hidden="true"></canvas>
+        <span class="hint3d mono">inclínala · apriétala</span>
+        <div class="squish" id="squish">
+          <div class="gummy-touch" id="gummyTouch">
+            <img class="gummy-img" src="img/gummy-spirubitas.webp?v=3" alt="Gomita Spirubitas verde oscuro con azúcar" width="320" height="320">
+            <div class="gummy-glare" id="gummyGlare" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="shadow3d" id="shadow3d" aria-hidden="true"></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:24px"><span class="mono">Así es</span><h2>Verde oscuro, <em>con azúcar por fuera.</em></h2><p>Un cubito casi negro de lo verde que es. Nada de vasos, pitillos ni licuados.</p></div>
+        <div class="facts">
+          <div class="fact"><b>1–2</b><span>al día, en la mañana o antes del almuerzo</span></div>
+          <div class="fact"><b>35</b><span>gomitas en el Pack Inicio: 30 más 5 de regalo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · PACKS -->
+  <section data-larga class="block gutter" id="packs">
+    <div class="wrap">
+      <div class="head"><span class="mono">Elige tu pack</span><h2>¿Cuántos días <em>de verde?</em></h2><p>Contamos una gomita al día. Todos los packs llevan envío gratis y pagas al recibir.</p></div>
+      <div class="packs">
+        <div>
+          <div class="jars" id="jars" aria-hidden="true">
+            <img src="img/frasco.webp" alt="" width="602" height="508"><img src="img/frasco.webp" alt="" width="602" height="508"><img src="img/frasco.webp" alt="" width="602" height="508">
+            <span class="gift" id="gift">+10 de regalo</span>
+          </div>
+          <div class="days" id="days" aria-hidden="true"></div>
+          <div class="days-legend"><span id="lgDays">60 días</span><span class="g" id="lgGift">10 de regalo</span></div>
+        </div>
+        <div class="selector">
+          <div class="opts" role="radiogroup" aria-label="Packs de Spirubitas" id="opts"></div>
+          <div class="price-row"><span class="price" id="price">$149.000</span><span class="per" id="per">$2.129 al día</span></div>
+          <span class="save" id="save">Ahorras $49.000 frente a dos packs Inicio</span>
+          <button class="btn" type="button" id="buy">Agregar al carrito · $149.000</button>
+          <span class="buy-note">Pides por WhatsApp y pagas en efectivo cuando te llega.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · FAQ -->
+  <section class="block gutter" id="faq" style="padding-top:clamp(40px,6vh,70px)">
+    <div class="wrap" style="max-width:780px">
+      <div class="head"><span class="mono">Preguntas</span><h2>Lo que nos preguntan</h2></div>
+      <details><summary>¿Cuántas me como al día?</summary><p>Una o dos al día, en la mañana o antes del almuerzo. Si es tu primera vez, empieza con una.</p></details>
+      <details><summary>¿A qué saben?</summary><p>Es una gomita con azúcar por fuera, no un batido.</p></details>
+      <details><summary>¿Las puedo combinar con otras gomitas Zantia?</summary><p>Cada una tiene su momento: Turbomitas al arrancar el día, Armonitas con el desayuno, Spirubitas a media mañana y Dormitas en la noche. Si tomas medicamentos o tienes alguna condición de salud, pregúntale antes a tu médico.</p></details>
+      <details><summary>¿Y si estoy en embarazo o lactando?</summary><p>Consulta primero con tu médico. Lo mismo si tomas medicamentos. Guárdalas fuera del alcance de los niños.</p></details>
+      <details><summary>¿Es un medicamento?</summary><p>No. Es un alimento con Registro sanitario INVIMA NSA-0582-2025, y no reemplaza una alimentación variada.</p></details>
+      <details><summary>¿Cómo llegan?</summary><p>Llegan en frasco con tapa rosca, con envío gratis a toda Colombia, de 3 a 5 días hábiles según tu ciudad.</p></details>
+      <details><summary>¿Puedo pagar al recibir?</summary><p>Sí. Haces tu pedido, te lo confirmamos por WhatsApp y pagas en efectivo cuando te llega. Contraentrega en todo el país.</p></details>
+    </div>
+  </section>
+
+  <!-- 8 · FINAL CON OFERTA: tu verde del día, en la lonchera -->
+  <section class="block gutter final" id="final" aria-label="Tu verde del día en la lonchera: elige tu pack">
+    <div class="wrap">
+      <div class="head"><span class="mono">12:00 m. · antes de salir</span><h2>Tu verde del día, <em>en la lonchera.</em></h2><p>Una gomita al lado del almuerzo, sin licuadora. Elige tu pack y te lo llevamos a la casa.</p></div>
+      <div class="final-grid">
+        <div class="final-jar">
+          <img src="img/frasco.webp" alt="Frasco de Spirubitas con gomitas verdes con azúcar" width="602" height="508" loading="lazy" decoding="async">
+          <span class="gift" id="fGift">2 frascos + 10 de regalo</span>
+        </div>
+        <div class="final-buy">
+          <div class="seg" role="radiogroup" aria-label="Pack de Spirubitas" id="fSeg"></div>
+          <div class="price-row"><span class="price" id="fPrice">$149.000</span><span class="per" id="fPer">$2.129 al día</span></div>
+          <span class="save" id="fSave">Ahorras $49.000 frente a dos packs Inicio</span>
+          <button class="btn" type="button" id="fBuy"><span id="fBuyTxt">Pedir Pack Dúo contraentrega · $149.000</span></button>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+            <button class="linkbtn" type="button" id="fCart">O agrégalo al carrito</button>
+            <a class="zo-wa-link" href="#" id="fWa">O pide por WhatsApp</a>
+          </div>
+          <span class="buy-note">Envío gratis a toda Colombia · pagas al recibir · Registro sanitario INVIMA NSA-0582-2025</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="gutter"><div class="wrap">
+  <div data-zt-footer></div>
+  <div class="foot-fallback" id="footFallback">
+    <span class="proto">ZANTIA · SPIRUBITAS · REGISTRO SANITARIO INVIMA NSA-0582-2025</span>
+    <span>Espirulina, remolacha y cúrcuma. Hecho en Colombia.</span>
+  </div>
+</div></footer>
+
+<div class="buybar gutter" id="buybar" role="region" aria-label="Compra rápida"><div class="in"><a class="t" href="#packs" data-nav="packs"><b id="bbName"><span class="wide">Spirubitas · </span>Pack Dúo · $149.000</b><span id="bbMeta">Envío gratis · pagas al recibir · <u>cambiar</u></span></a><button class="btn" type="button" id="bbBuy" data-quick="bar">Pedir contraentrega</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { mountShell, cart, quickOrder, directCheckout } from '../shared/components/site-shell.js';
+import { mountSectionNav } from '../shared/components/section-nav.js';
+import { mountSceneTaps } from '../shared/components/scene-taps.js';
+import { mountOferta } from '../shared/components/oferta.js';
+import { SKU, MEDIA, PACKS, SKY } from './config.js';
+
+/* ---------- Shell común (header, carrito, checkout) ---------- */
+mountShell({ product: SKU, immersive: ['#hero', '#plato', '#batido'] });
+if (document.querySelector('[data-zt-footer]')?.children.length) {
+  document.getElementById('footFallback').hidden = true;
+}
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CORTA = document.documentElement.dataset.version === 'corta';
+const shown = el => !!el && el.offsetParent !== null;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => 1 - Math.pow(1 - t, 3);
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], t))).join(',')})`; };
+const cop = n => '$' + Math.round(n).toLocaleString('es-CO');
+const portrait = () => innerWidth < innerHeight || innerWidth <= 760;
+const DPR = Math.min(devicePixelRatio || 1, 2);
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const sectionProgress = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+const near = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * 2 && r.bottom > -innerHeight; };
+const inside = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * .5 && r.bottom > innerHeight * .5; };
+
+/* ---------- Compra ---------- */
+const toastEl = $('#toast'); let toastT;
+function toast(msg) { toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2600); }
+function buy(pack) {
+  directCheckout({ sku: SKU, pack, segundo: pack === 1 ? oferta.getSegundo() : '' });
+}
+
+/* ---------- Barra de secciones, puntos laterales y "Saltar la historia" ---------- */
+const secnav = mountSectionNav({
+  after: '#hero',
+  skipTo: CORTA ? '#final' : '#packs',
+  sections: [
+    { id: 'plato', label: 'El almuerzo', scene: true },
+    { id: 'batido', label: 'Batido vs gomita', scene: true },
+    { id: 'ingredientes', label: 'Ingredientes' },
+    { id: 'gomita', label: 'La gomita' },
+    { id: 'packs', label: 'Packs' },
+    { id: 'faq', label: 'Preguntas' },
+    { id: 'final', label: 'Tu pedido' },
+  ],
+});
+// en la versión corta no hay sección de packs: los enlaces a los packs llevan a la oferta final
+const navTarget = id => shown(document.getElementById(id)) ? id : 'final';
+$$('[data-nav]').forEach(a => { if (!shown(document.getElementById(a.dataset.nav))) a.setAttribute('href', '#final');
+  a.addEventListener('click', e => { if (!secnav) return; e.preventDefault(); secnav.go(navTarget(a.dataset.nav)); }); });
+
+/* ---------- Escenas por toque en celular: tocar o deslizar de lado avanza paso a paso ---------- */
+// cada número es el punto (0–1 del recorrido) donde ese paso ya se ve completo
+if (shown($('#plato'))) mountSceneTaps({ scene: '#plato', stage: '#platoStage', steps: [.05, .21, .39, .57, .75, .88] });   // vacío, arroz, carne, ensalada, comido, "ahí quedó"
+mountSceneTaps({ scene: '#batido', stage: '#bvStage', steps: [.06, .2, .42, .7, .95] });                                   // inicio, gomita lista, licuar, lavar, marcador
+
+/* ---------- Barra de compra: visible siempre que el botón del hero no esté en pantalla ---------- */
+const buybarEl = $('#buybar');
+new IntersectionObserver(([e]) => buybarEl.classList.toggle('show', !e.isIntersecting), { threshold: 0 }).observe($('#heroCta'));
+
+/* ---------- Fondo vivo: anclas por sección ---------- */
+const sky = $('#sky'), sun = $('#sun');
+let anchors = [];
+function measureAnchors() {
+  anchors = SKY.filter(([sel]) => shown($(sel))).map(([sel, at, top, bot, s]) => { const el = $(sel); return { y: el.offsetTop + el.offsetHeight * at - innerHeight / 2, top, bot, s }; }).sort((a, b) => a.y - b.y);
+}
+function skyAt(y) {
+  if (y <= anchors[0].y) return anchors[0];
+  for (let i = 0; i < anchors.length - 1; i++) { const a = anchors[i], b = anchors[i + 1];
+    if (y <= b.y) { const t = clamp((y - a.y) / Math.max(1, b.y - a.y)); return { top: mix(a.top, b.top, t), bot: mix(a.bot, b.bot, t), s: lerp(a.s, b.s, t) }; } }
+  return anchors.at(-1);
+}
+
+/* ---------- Partículas: gomitas verdes con azúcar, puntos de remolacha y de cúrcuma ---------- */
+const fc = $('#floaters'), fx = fc.getContext('2d');
+function sizeCanvas(c) { c.width = innerWidth * DPR; c.height = innerHeight * DPR; c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px'; c.getContext('2d').setTransform(DPR, 0, 0, DPR, 0, 0); }
+function gummySprite(size) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'), r = rng(7);
+  const m = size * .1, w = size - 2 * m; g.beginPath(); g.roundRect(m, m, w, w, size * .22);
+  const grd = g.createLinearGradient(0, 0, size, size); grd.addColorStop(0, '#2a6e4a'); grd.addColorStop(.55, '#123d28'); grd.addColorStop(1, '#06170f'); g.fillStyle = grd; g.fill();
+  g.save(); g.clip(); for (let i = 0; i < size * 2.6; i++) { g.fillStyle = `rgba(235,255,240,${r() * .7 + .25})`; const s = r() * size * .024 + .7; g.fillRect(r() * size, r() * size, s, s); }
+  const hl = g.createRadialGradient(size * .32, size * .28, 1, size * .32, size * .28, size * .42); hl.addColorStop(0, 'rgba(220,255,230,.35)'); hl.addColorStop(1, 'rgba(220,255,230,0)'); g.fillStyle = hl; g.fillRect(0, 0, size, size); g.restore(); return c;
+}
+function dotSprite(size, col) { const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'); const grd = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2); grd.addColorStop(0, col); grd.addColorStop(.55, col.replace(/[\d.]+\)$/, '.35)')); grd.addColorStop(1, col.replace(/[\d.]+\)$/, '0)')); g.fillStyle = grd; g.fillRect(0, 0, size, size); return c; }
+const SPR = { g: gummySprite(140), b: dotSprite(64, 'rgba(233,30,140,.9)'), c: dotSprite(64, 'rgba(242,182,50,.9)'), s: dotSprite(64, 'rgba(127,224,164,.85)') };
+let floaters = [];
+function makeFloaters() { sizeCanvas(fc); const n = innerWidth < 700 ? 10 : 18, r = rng(42);
+  floaters = Array.from({ length: n }, (_, i) => ({ k: i % 5 === 0 ? 'b' : i % 5 === 2 ? 'c' : i % 5 === 4 ? 's' : 'g', x: r() * innerWidth, y: r() * innerHeight * 1.4, z: r() * .8 + .3, rot: r() * 6.28, vr: (r() - .5) * .004, vy: -(r() * .12 + .04), sw: r() * 6.28 })); }
+let mouseX = 0, mouseY = 0; addEventListener('pointermove', e => { mouseX = e.clientX / innerWidth - .5; mouseY = e.clientY / innerHeight - .5; }, { passive: true });
+function drawFloaters(t, scrollY, fade) {
+  fx.clearRect(0, 0, innerWidth, innerHeight); if (fade <= .01) return;
+  for (const f of floaters) {
+    if (!reduce) { f.y += f.vy * f.z * 2; f.rot += f.vr; if (f.y < -150) { f.y = innerHeight + 150; f.x = Math.random() * innerWidth; } }
+    const px = f.x + Math.sin(t / 2400 + f.sw) * 18 * f.z - mouseX * 40 * f.z;
+    const py = ((f.y - scrollY * .35 * f.z) % (innerHeight + 300) + innerHeight + 300) % (innerHeight + 300) - 150 - mouseY * 30 * f.z;
+    const s = (f.k === 'g' ? 58 : 26) * f.z; fx.save(); fx.globalAlpha = fade * (f.k === 'g' ? .3 + .5 * f.z : .25 + .35 * f.z); fx.translate(px, py); fx.rotate(f.rot); if (f.z < .55) fx.filter = 'blur(2px)'; fx.drawImage(SPR[f.k], -s / 2, -s / 2, s, s); fx.restore();
+  }
+}
+
+/* ---------- 2 · El plato: 5 fotos alineadas que se van apilando ---------- */
+const plato = $('#plato'), platoStage = $('#platoStage'), notes = $$('.note'), notesBox = $('#notes');
+const platoPhoto = $('#platoPhoto'), platoZoom = $('#platoZoom'), layers = $$('#platoZoom img'), markRing = $('#markRing'), markTxt = $('#markTxt');
+const LAYER_AT = [0, .12, .3, .48, .66];          // cuándo entra cada foto: vacío, arroz, carne, ensalada, comido
+const ringLen = (() => { try { return markRing.getTotalLength(); } catch (_) { return 1050; } })();
+markRing.style.strokeDasharray = ringLen; markRing.style.strokeDashoffset = ringLen;
+let lastPlato = -1;
+function drawPlato(k) {
+  if (Math.abs(k - lastPlato) < .0005) return; lastPlato = k;
+  layers.forEach((im, i) => { if (i) im.style.opacity = ease(clamp((k - LAYER_AT[i]) / .07)).toFixed(3); });
+  platoZoom.style.transform = `scale(${(1 + clamp(k / .9) * .05).toFixed(4)})`;
+  // la frase de cada foto entra con ella
+  const idx = LAYER_AT.slice(1).findLastIndex(at => k >= at + .02);
+  notes.forEach((n, i) => { n.classList.toggle('on', i <= idx); n.classList.toggle('old', i < idx); });
+  // al final, un círculo a mano alrededor de la ensalada que quedó
+  const m = clamp((k - .72) / .09);
+  markRing.style.strokeDashoffset = (ringLen * (1 - ease(m))).toFixed(1);
+  markTxt.style.opacity = clamp((k - .78) / .05).toFixed(3);
+}
+// las 5 fotos se piden cuando el plato está cerca (loading=lazy no basta: están apiladas y sin opacidad)
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { layers.forEach(im => { im.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(plato);
+
+/* ---------- Oferta corta: 3 packs, compra en 1 clic ---------- */
+(function miniPacks() {
+  $$('[data-packs]').forEach(box => PACKS.forEach((p, i) => { const d = p.frascos * 30 + p.regalo;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mp' + (p.destacado ? ' top' : '');
+    b.setAttribute('aria-label', `Pedir el Pack ${p.nombre}: ${p.frascos} ${p.frascos > 1 ? 'frascos' : 'frasco'} y ${p.regalo} gomitas de regalo, ${cop(p.precio)}`);
+    b.innerHTML = `${p.destacado ? '<span class="tag">EL MÁS PEDIDO</span>' : ''}<b>${p.nombre}</b><strong>${cop(p.precio)}</strong><small>${d} días · ${cop(p.precio / d)}/día</small><span class="go">Pedir contraentrega</span>`;
+    b.addEventListener('click', () => directCheckout({ sku: SKU, pack: i })); box.appendChild(b); }));
+  const duo = PACKS[1]; $('#miniPerDay').textContent = cop(duo.precio / (duo.frascos * 30 + duo.regalo));
+})();
+const oferta = mountOferta({ sku: SKU, unidad: ['día', 'días'], onSelect: i => setPack(i) });
+
+/* ---------- 3 · Batido vs gomita: dos relojes con el scroll ---------- */
+const batido = $('#batido'), bvStage = $('#bvStage'), picsA = $$('#bvA .bv-pics img'), picsB = $$('#bvB .bv-pics img');
+const stA = $$('#stepsA span'), stB = $$('#stepsB span'), tA = $('#tA'), tB = $('#tB'), bvDone = $('#bvDone'), bvEnd = $('#bvEnd');
+const fmt = sec => `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`;
+const BATIDO_SEG = 150, GOMITA_SEG = 5;           // 2:30 del batido (de 2 a 3 min) contra 5 s de la gomita
+let lastBv = -1, vidOn = false;
+const licuarVid = $('#licuarVid');
+licuarVid.addEventListener('error', () => { MEDIA.batido = false; licuarVid.classList.remove('on'); });
+// "Licuar": la licuadora gira en bucle mientras dura ese paso (video de Flow); sin video o con movimiento reducido, queda la foto
+function licuar(on) {
+  on = on && MEDIA.batido && !reduce;
+  if (on === vidOn) return; vidOn = on;
+  if (on) { if (!licuarVid.getAttribute('src')) licuarVid.src = 'video/batido-licuar.mp4'; licuarVid.classList.add('on'); licuarVid.play().catch(() => {}); }
+  else { licuarVid.classList.remove('on'); licuarVid.pause(); }
+}
+function setSteps(pics, steps, i, done) {
+  pics.forEach((im, j) => im.classList.toggle('on', j === i));
+  steps.forEach((el, j) => { el.classList.toggle('on', j === i && !done); el.classList.toggle('done', j < i || done); });
+}
+function drawBatido(k) {
+  if (Math.abs(k - lastBv) < .0005) return; lastBv = k;
+  const a = clamp(k / .82), b = clamp(k / .12);   // la gomita termina en el 12 % del recorrido; el batido, en el 82 %
+  tA.textContent = fmt(a * BATIDO_SEG); tB.textContent = fmt(b * GOMITA_SEG);
+  const ia = a < .34 ? 0 : a < .67 ? 1 : 2;
+  setSteps(picsA, stA, ia, a >= 1); licuar(ia === 1);
+  setSteps(picsB, stB, b < .5 ? 0 : 1, b >= 1);
+  bvDone.style.opacity = clamp((k - .13) / .05).toFixed(3);
+  const e = clamp((k - .86) / .06); bvEnd.style.opacity = e.toFixed(3); bvEnd.style.visibility = e > 0 ? 'visible' : 'hidden';
+}
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { [...picsA, ...picsB].forEach(im => { im.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(batido);
+
+/* ---------- 8 · Final: mismo pack que la barra de compra y la sección de packs ---------- */
+const finalSec = $('#final');
+
+/* ---------- Bucle principal ---------- */
+const heroMedia = $('#heroMedia');
+function edge(sec, el, top, bot) { const r = sec.getBoundingClientRect();
+  const ft = top ? clamp(r.top / innerHeight) * 45 : 0, fb = bot ? clamp((innerHeight - r.bottom) / innerHeight) * 45 : 0, k = ft.toFixed(1) + '|' + fb.toFixed(1);
+  if (el._edge === k) return; el._edge = k; el.style.setProperty('--ft', ft.toFixed(1) + '%'); el.style.setProperty('--fb', fb.toFixed(1) + '%'); }
+function frame(t) {
+  const y = scrollY;
+  const s = skyAt(y); sky.style.background = `linear-gradient(${s.top},${s.bot})`; sun.style.opacity = (s.s * .9).toFixed(3);
+  const hp = clamp(y / innerHeight); heroMedia.style.transform = `translateY(${(hp * innerHeight * .25).toFixed(1)}px) scale(${(1.04 + hp * .08).toFixed(3)})`;
+  const fr = finalSec.getBoundingClientRect(); drawFloaters(t, y, clamp(fr.top / innerHeight));
+
+  if (shown(plato)) edge(plato, platoStage, true, true);
+  edge(batido, bvStage, true, true);
+
+  if (shown(plato) && near(plato)) drawPlato(sectionProgress(plato));
+
+  if (near(batido)) drawBatido(sectionProgress(batido));
+
+
+  requestAnimationFrame(frame);
+}
+function resize() { makeFloaters(); measureAnchors(); lastPlato = -1; lastBv = -1; }
+addEventListener('resize', resize); addEventListener('load', measureAnchors); resize(); requestAnimationFrame(frame);
+
+/* ---------- 4 · Tres orígenes: cada video corre solo cuando su tarjeta se ve ---------- */
+const ingVids = $$('.ing-media video');
+ingVids.forEach(v => {
+  v.addEventListener('loadeddata', () => v.classList.add('ready'));
+  v.addEventListener('error', () => { v.classList.remove('ready'); v.removeAttribute('src'); });
+});
+const ingIO = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+  if (!MEDIA.origenes || reduce) return;
+  // remolacha y cúrcuma son una acción: se ven una vez y quedan en el último cuadro (vuelven a empezar si sales y regresas)
+  if (e.isIntersecting) { if (!v.getAttribute('src')) v.src = v.dataset.src; if (v.ended) v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }), { threshold: .45 });
+ingVids.forEach(v => ingIO.observe(v));
+// puntos del carrusel en celular
+const ings = $('#ings'), sdots = $$('#swipeDots i');
+ings.addEventListener('scroll', () => { const cards = [...ings.children]; const x = ings.scrollLeft + ings.clientWidth * .3;
+  const i = cards.findLastIndex(c => c.offsetLeft - ings.offsetLeft <= x); sdots.forEach((d, j) => d.classList.toggle('on', j === Math.max(0, i))); }, { passive: true });
+
+/* ---------- 5 · Gomita 2.5D: inclinación elástica, luz reactiva al dedo y apretón ---------- */
+const st3 = $('#stage3d'), squish = $('#squish'), gummyTouch = $('#gummyTouch'), gummyGlare = $('#gummyGlare'), shadow = $('#shadow3d');
+const fxC = $('#sugarFx'), fxX = fxC.getContext('2d');
+
+let targetTiltX = 0, targetTiltY = 0, curTiltX = 0, curTiltY = 0;
+let isDragging = false, lastX = 0, lastY = 0, movedDist = 0;
+let grains = [], stageVisible = false;
+
+function sizeSugarCanvas() {
+  const r = st3.getBoundingClientRect();
+  if (r.width > 0 && r.height > 0) {
+    fxC.width = Math.round(r.width * DPR);
+    fxC.height = Math.round(r.height * DPR);
+    fxX.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+}
+sizeSugarCanvas();
+addEventListener('resize', sizeSugarCanvas, { passive: true });
+
+function updateLightAndTilt(clientX, clientY) {
+  const r = st3.getBoundingClientRect();
+  const relX = clamp((clientX - r.left) / r.width, 0, 1);
+  const relY = clamp((clientY - r.top) / r.height, 0, 1);
+
+  // Luz especular que sigue al dedo/cursor
+  gummyGlare.style.setProperty('--lx', `${(relX * 100).toFixed(1)}%`);
+  gummyGlare.style.setProperty('--ly', `${(relY * 100).toFixed(1)}%`);
+
+  // Inclinación 3D en perspectiva (hasta ±26 grados)
+  targetTiltY = (relX - 0.5) * 52;
+  targetTiltX = -(relY - 0.5) * 48;
+}
+
+st3.addEventListener('pointerdown', e => {
+  isDragging = true;
+  movedDist = 0;
+  lastX = e.clientX;
+  lastY = e.clientY;
+  updateLightAndTilt(e.clientX, e.clientY);
+  try { st3.setPointerCapture(e.pointerId); } catch (_) {}
+});
+
+st3.addEventListener('pointermove', e => {
+  updateLightAndTilt(e.clientX, e.clientY);
+  if (isDragging) {
+    movedDist += Math.abs(e.clientX - lastX) + Math.abs(e.clientY - lastY);
+    lastX = e.clientX;
+    lastY = e.clientY;
+  }
+});
+
+function releaseDrag() {
+  isDragging = false;
+  targetTiltX = 0;
+  targetTiltY = 0;
+}
+st3.addEventListener('pointerup', e => {
+  if (isDragging && movedDist < 8) poke();
+  releaseDrag();
+});
+st3.addEventListener('pointerleave', releaseDrag);
+st3.addEventListener('pointercancel', releaseDrag);
+
+function poke() {
+  squish.classList.add('down');
+  setTimeout(() => squish.classList.remove('down'), 140);
+  try { navigator.vibrate && navigator.vibrate(14); } catch (_) {}
+
+  const r = st3.getBoundingClientRect(), cx = r.width / 2, cy = r.height / 2;
+  const count = reduce ? 0 : 46;
+  for (let i = 0; i < count; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4.2 + 1.8;
+    grains.push({
+      x: cx + Math.cos(angle) * (r.width * 0.16),
+      y: cy + Math.sin(angle) * (r.width * 0.16),
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 2.0,
+      size: Math.random() * 2.6 + 1.2,
+      alpha: 1,
+      decay: Math.random() * 0.022 + 0.014,
+      color: Math.random() < 0.3 ? '#7fe0a4' : (Math.random() < 0.6 ? '#b4ffd7' : '#ffffff')
+    });
+  }
+}
+
+new IntersectionObserver(([e]) => stageVisible = e.isIntersecting).observe(st3);
+
+function animGummy(t) {
+  if (stageVisible) {
+    const easeFactor = isDragging ? 0.22 : 0.07;
+    curTiltX += (targetTiltX - curTiltX) * easeFactor;
+    curTiltY += (targetTiltY - curTiltY) * easeFactor;
+
+    const idleY = isDragging ? 0 : Math.sin(t / 1100) * 5;
+    const idleRot = isDragging ? 0 : Math.sin(t / 1800) * 1.6;
+
+    if (!reduce) {
+      gummyTouch.style.transform = `perspective(1000px) translateY(${idleY.toFixed(1)}px) rotateX(${curTiltX.toFixed(2)}deg) rotateY(${curTiltY.toFixed(2)}deg) rotateZ(${idleRot.toFixed(2)}deg)`;
+      const shadowX = -curTiltY * 0.7;
+      const shadowScale = 1 - Math.abs(curTiltX) * 0.005;
+      shadow.style.transform = `translateX(-50%) translate(${shadowX.toFixed(1)}px, ${(-idleY * 0.5).toFixed(1)}px) scale(${shadowScale.toFixed(2)})`;
+      shadow.style.opacity = (0.75 + (idleY > 0 ? 0.08 : -0.08)).toFixed(2);
+    }
+
+    const r = st3.getBoundingClientRect();
+    fxX.clearRect(0, 0, r.width, r.height);
+    if (grains.length > 0) {
+      for (let i = grains.length - 1; i >= 0; i--) {
+        const g = grains[i];
+        g.x += g.vx;
+        g.y += g.vy;
+        g.vy += 0.08;
+        g.vx *= 0.98;
+        g.alpha -= g.decay;
+        if (g.alpha <= 0) { grains.splice(i, 1); continue; }
+        fxX.save();
+        fxX.globalAlpha = Math.max(0, g.alpha);
+        fxX.fillStyle = g.color;
+        fxX.shadowColor = g.color;
+        fxX.shadowBlur = 4;
+        fxX.fillRect(g.x - g.size / 2, g.y - g.size / 2, g.size, g.size);
+        fxX.restore();
+      }
+    }
+  }
+  requestAnimationFrame(animGummy);
+}
+requestAnimationFrame(animGummy);
+
+/* ---------- 6 · Packs: días de verde con una gomita al día ---------- */
+const opts = $('#opts'), days = $('#days'), jars = $$('#jars img');
+const dayDots = Array.from({ length: 105 }, () => { const i = document.createElement('i'); days.appendChild(i); return i; });
+PACKS.forEach((p, i) => { const d = p.frascos * 30 + p.regalo;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.setAttribute('role', 'radio'); b.dataset.p = i;
+  b.innerHTML = `<span class="radio" aria-hidden="true"></span><b>${p.nombre}${p.destacado ? '<span class="tag">EL MÁS PEDIDO</span>' : ''}</b><span class="meta">${p.frascos} ${p.frascos > 1 ? 'frascos' : 'frasco'} de 30 + ${p.regalo} de regalo · ${d} días</span><span class="pr"><strong>${cop(p.precio)}</strong><small>${cop(p.precio / d)}/día</small></span>`;
+  b.addEventListener('click', () => setPack(i)); opts.appendChild(b); });
+const optBtns = $$('.opt');
+opts.addEventListener('keydown', e => { if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return; e.preventDefault(); const n = (sel + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : 2)) % 3; setPack(n); optBtns[n].focus(); });
+let sel = 1, curP = 149000, tw = null;
+function animateNum(el, to) { if (tw) cancelAnimationFrame(tw); const from = curP; curP = to; if (reduce) { el.textContent = cop(to); return; } const t0 = performance.now();
+  (function s(t) { const k = clamp((t - t0) / 180); el.textContent = cop(lerp(from, to, ease(k))); tw = k < 1 ? requestAnimationFrame(s) : null; })(t0); }
+function setPack(i) {
+  sel = i; const p = PACKS[i], d = p.frascos * 30 + p.regalo, full = PACKS[0].precio * p.frascos, save = full - p.precio;
+  optBtns.forEach((b, j) => { b.setAttribute('aria-checked', j === i); b.tabIndex = j === i ? 0 : -1; });
+  jars.forEach((im, j) => { const on = j < p.frascos, off = j - (p.frascos - 1) / 2; im.style.opacity = on ? 1 : 0;
+    im.style.transform = on ? `translateX(calc(-50% + ${off * 30}%)) translateY(${Math.abs(off) * -10}%) scale(${1 - Math.abs(off) * .14})` : 'translateX(-50%) translateY(20%) scale(.7)'; im.style.zIndex = on ? 10 - Math.abs(off) * 2 : 0; });
+  dayDots.forEach((el, j) => { el.className = j < p.frascos * 30 ? 'on' : j < d ? 'gf' : ''; });
+  $('#gift').textContent = `+${p.regalo} de regalo`; $('#lgDays').textContent = `${p.frascos * 30} días`; $('#lgGift').textContent = `${p.regalo} de regalo`;
+  animateNum($('#price'), p.precio); $('#per').textContent = `${cop(p.precio / d)} al día · ${d} días`;
+  $('#save').textContent = save ? `Ahorras ${cop(save)} frente a ${p.frascos === 2 ? 'dos' : 'tres'} packs Inicio` : 'Para probar tu verde del día';
+  $('#buy').textContent = `Agregar al carrito · ${cop(p.precio)}`;
+  $('#bbName').innerHTML = `<span class="wide">Spirubitas · </span>Pack ${p.nombre} · ${cop(p.precio)}`;
+  $('#bbBuy').setAttribute('aria-label', `Pedir Pack ${p.nombre} de Spirubitas contraentrega, ${cop(p.precio)}`);
+  $('#bbBuy').textContent = 'Pedir contraentrega';
+  oferta.set(i);
+  updateFinal(i);
+}
+$('#buy').addEventListener('click', () => buy(sel));
+$('#bbBuy').addEventListener('click', () => buy(sel));
+const fSeg = $('#fSeg');
+PACKS.forEach((p, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = p.nombre;
+  b.addEventListener('click', () => setPack(i)); fSeg.appendChild(b); });
+const fSegBtns = [...fSeg.children];
+fSeg.addEventListener('keydown', e => { if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return; e.preventDefault();
+  const n = (sel + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : 2)) % 3; setPack(n); fSegBtns[n].focus(); });
+function updateFinal(i) {
+  const p = PACKS[i], d = p.frascos * 30 + p.regalo, save = PACKS[0].precio * p.frascos - p.precio;
+  fSegBtns.forEach((b, j) => { b.setAttribute('aria-checked', j === i); b.tabIndex = j === i ? 0 : -1; });
+  $('#fPrice').textContent = cop(p.precio); $('#fPer').textContent = `${cop(p.precio / d)} al día · ${d} días`;
+  $('#fSave').textContent = save ? `Ahorras ${cop(save)} frente a ${p.frascos === 2 ? 'dos' : 'tres'} packs Inicio` : 'Para probar tu verde del día';
+  $('#fGift').textContent = `${p.frascos} ${p.frascos > 1 ? 'frascos' : 'frasco'} + ${p.regalo} de regalo`;
+  $('#fBuyTxt').textContent = `Pedir Pack ${p.nombre} contraentrega · ${cop(p.precio)}`;
+}
+$('#fBuy').addEventListener('click', () => directCheckout({ sku: SKU, pack: sel }));
+$('#fCart').addEventListener('click', () => buy(sel));
+$('#fWa')?.addEventListener('click', e => { e.preventDefault(); quickOrder({ sku: SKU, pack: sel }); });
+setPack(1);
+</script>
+</body>
+</html>

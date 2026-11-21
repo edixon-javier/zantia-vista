@@ -1,0 +1,26 @@
+/* ZANTIA · legal.css — páginas de políticas (privacidad, términos, cambios y retracto, envíos).
+   Usan el header y el pie comunes (site-shell); aquí solo va la lectura. */
+:root{color-scheme:dark}
+html{background:#0b0d1c}
+body{margin:0;background:radial-gradient(120% 50% at 50% 0%,#171a33 0%,#0b0d1c 60%);color:var(--zt-ink);font:16px/1.65 var(--zt-f-body);-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:calc(var(--zt-header-h) + 40px) 20px 56px}
+.lg-eyebrow{font:12px var(--zt-f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--zt-ink-dim)}
+h1{font-family:var(--zt-f-display);font-weight:400;font-size:clamp(32px,6vw,46px);line-height:1.1;margin:8px 0 12px}
+h2{font-family:var(--zt-f-display);font-weight:400;font-size:24px;line-height:1.25;margin:40px 0 10px}
+h3{font-size:16px;margin:22px 0 6px}
+p,li{color:var(--zt-ink-soft)}
+p b,li b,strong{color:var(--zt-ink)}
+ul,ol{padding-left:22px}
+li{margin:6px 0}
+a{color:var(--zt-ink);text-underline-offset:3px}
+.lg-meta{font-size:14px;color:var(--zt-ink-dim)}
+.lg-draft{margin:22px 0 8px;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,190,59,.45);background:rgba(255,190,59,.08);font-size:14px;color:var(--zt-ink-soft)}
+.lg-draft b{color:#ffd27a}
+.lg-card{margin:18px 0;padding:16px 18px;border-radius:16px;border:1px solid var(--zt-line);background:rgba(255,255,255,.04)}
+.lg-card p{margin:4px 0}
+.lg-toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.lg-toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--zt-line);text-decoration:none;font-size:14px}
+.lg-toc a[aria-current="page"]{background:rgba(244,239,230,.12);border-color:rgba(244,239,230,.35)}
+mark.confirmar{background:rgba(255,190,59,.18);color:#ffd27a;padding:0 4px;border-radius:4px}
+footer{border-top:1px solid var(--zt-line);padding:32px 20px 40px}
+:focus-visible{outline:2px solid var(--zt-focus);outline-offset:3px}

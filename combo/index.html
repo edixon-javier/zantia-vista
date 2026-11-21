@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Combo 4 + 1 · La Rutina Zantia 24h | Zantia</title>
+  <meta name="description" content="La Rutina Zantia 24h completa: Turbomitas, Armonitas, Spirubitas y Dormitas, más un frasco adicional de regalo 100% a tu elección con envío gratis.">
+  <link rel="canonical" href="https://zantiacolombia.com/combo/index.html">
+  <!-- Favicons Oficiales y PWA -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico?v=4">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=4">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=4">
+  <link rel="manifest" href="../site.webmanifest?v=4">
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Zantia Colombia">
+  <meta property="og:url" content="https://zantiacolombia.com/combo/index.html">
+  <meta property="og:title" content="Combo 4 + 1 Gratis · La Rutina Completa Zantia 24h">
+  <meta property="og:description" content="Lleva las 4 referencias (Dormitas, Turbomitas, Armonitas, Spirubitas) + 1 frasco de regalo a tu elección. Envío gratis y pago contraentrega.">
+  <meta property="og:image" content="https://zantiacolombia.com/img/og-banner-dormitas-1200x630.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://zantiacolombia.com/img/og-banner-dormitas-1200x630.jpg">
+
+  <!-- Tipografía Maestra Zantia: Fraunces (con eje italic genuino), Manrope y DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Manrope:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
+
+  <!-- Shell y Tokens Globales Zantia -->
+  <link rel="stylesheet" href="../shared/components/site-shell.css">
+  <link rel="stylesheet" href="../shared/tokens/theme-system.css">
+  <link rel="stylesheet" href="../shared/components/section-nav.css">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y TOKENS LOCALES — COMBO 4 + 1
+       ========================================================================== */
+    :root {
+      --f-display: "Fraunces", Georgia, serif;
+      --f-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --f-mono: "DM Mono", ui-monospace, monospace;
+
+      /* Colores circadianos por producto */
+      --c-turbo: #e8521a;
+      --c-turbo-light: #ff7c52;
+      --c-armon: #8b5cf6;
+      --c-armon-light: #c084fc;
+      --c-spiru: #e91e8c;
+      --c-spiru-light: #f472b6;
+      --c-dormi: #40916c;
+      --c-dormi-light: #6ee7b7;
+
+      /* Neutros y Acentos */
+      --cream: #f4efe6;
+      --ink: #f4efe6;
+      --ink-soft: rgba(244, 239, 230, 0.76);
+      --ink-dim: rgba(244, 239, 230, 0.48);
+      --surface-deep: #070913;
+      --surface-card: rgba(255, 255, 255, 0.045);
+      --surface-card-hover: rgba(255, 255, 255, 0.075);
+      --line: rgba(244, 239, 230, 0.12);
+      --line-bright: rgba(244, 239, 230, 0.22);
+      --dorado: #f5c842;
+      --zt-accent: #f5c842;
+
+      /* Gradiente circadiano 24h */
+      --grad-circadiano: linear-gradient(135deg, #e8521a 0%, #8b5cf6 33%, #e91e8c 66%, #40916c 100%);
+    }
+
+    /* Reset estructural y prevención de desbordamiento horizontal */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--surface-deep);
+      color: var(--ink);
+      font-family: var(--f-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Accesibilidad: Área mínima de contacto táctil (>= 44x44 px) */
+    a, button, summary, input, select, textarea {
+      min-width: 44px;
+      min-height: 44px;
+      box-sizing: border-box;
+    }
+
+    /* Accesibilidad: Reducción de movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Estilo normativo para datos pendientes requeridos */
+    .pendiente {
+      font-family: var(--f-mono);
+      font-size: 0.82em;
+      letter-spacing: 0.06em;
+      color: #ffd166;
+      background: rgba(255, 209, 102, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px dashed rgba(255, 209, 102, 0.4);
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* Tipografía Display Fraunces con soporte cursivo */
+    h1, h2, h3, .f-display {
+      font-family: var(--f-display);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--cream);
+    }
+
+    h1 em, h2 em, h3 em {
+      font-style: italic;
+      font-weight: 300;
+      color: #ffe6a3;
+    }
+
+    .mono-tag {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mono-tag::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dorado);
+      box-shadow: 0 0 10px var(--dorado);
+    }
+
+    /* Layout general */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: clamp(60px, 8vw, 110px) 0;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       HERO: LA RUTINA ZANTIA 24H (ATMÓSFERA CIRCADIANO & ESCENARIO 5 FRASCOS)
+       ========================================================================== */
+    #hero {
+      position: relative;
+      padding-top: clamp(100px, 14vw, 150px);
+      padding-bottom: clamp(60px, 9vw, 100px);
+      background:
+        radial-gradient(ellipse 65% 50% at 15% 20%, rgba(232, 82, 26, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 45% at 85% 15%, rgba(139, 92, 246, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 75% 75%, rgba(233, 30, 140, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 75% 55% at 25% 85%, rgba(64, 145, 108, 0.18) 0%, transparent 65%),
+        #070913;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: clamp(32px, 5vw, 64px);
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-content {
+        align-items: center;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.05;
+    }
+
+    .hero-lead {
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: var(--ink-soft);
+      max-width: 540px;
+      line-height: 1.6;
+    }
+
+    /* Escenario Isométrico / 3D de 5 Frascos */
+    .c-stage {
+      position: relative;
+      aspect-ratio: 2 / 1.25;
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .c-stage img {
+      position: absolute;
+      width: 34%;
+      filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.65));
+      transition: transform 0.4s ease, filter 0.4s ease;
+      user-select: none;
+    }
+
+    /* Posicionamiento escalonado de los 4 frascos base */
+    .c-stage .j1 { left: 0%; bottom: 6%; z-index: 2; }
+    .c-stage .j2 { left: 21%; bottom: 16%; z-index: 1; }
+    .c-stage .j3 { left: 45%; bottom: 16%; z-index: 1; }
+    .c-stage .j4 { left: 66%; bottom: 6%; z-index: 2; }
+
+    /* Frasco central de obsequio interactivo (+1 GRATIS) */
+    .c-gift {
+      position: absolute;
+      left: 50%;
+      top: -2%;
+      width: 44%;
+      transform: translateX(-50%);
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1.4;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, color-mix(in srgb, var(--g, #e8521a) 50%, transparent), transparent 75%);
+      z-index: 4;
+      transition: background 0.4s ease;
+    }
+
+    .c-gift img {
+      position: relative;
+      width: 88%;
+      opacity: 0.98;
+      filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.75));
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .c-gift .tag {
+      position: absolute;
+      top: 6%;
+      right: 0%;
+      font-family: var(--f-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--cream);
+      color: #121520;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transform: rotate(6deg);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      z-index: 5;
+    }
+
+    /* Caja de Precios y Ahorro */
+    .price-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 18px;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      width: fit-content;
+    }
+
+    @media (max-width: 960px) {
+      .price-box {
+        justify-content: center;
+      }
+    }
+
+    .price-main {
+      font-family: var(--f-display);
+      font-size: clamp(38px, 4.5vw, 54px);
+      font-weight: 400;
+      line-height: 1;
+      color: var(--cream);
+    }
+
+    .price-strike {
+      font-size: 18px;
+      color: var(--ink-dim);
+      text-decoration: line-through;
+    }
+
+    .price-save {
+      font-family: var(--f-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dorado);
+      background: rgba(245, 200, 66, 0.14);
+      border: 1px solid rgba(245, 200, 66, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Selector Interactivo de Frasco de Regalo */
+    .pick-fieldset {
+      border: 0;
+      padding: 0;
+      margin: 8px 0;
+      display: grid;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .pick-fieldset legend {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .pick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .pick-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pick-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 48px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.035);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--cream);
+      transition: border-color 0.25s, background-color 0.25s, transform 0.2s;
+    }
+
+    .pick-option:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--line-bright);
+    }
+
+    .pick-option i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--c);
+      box-shadow: 0 0 8px var(--c);
+      flex-shrink: 0;
+    }
+
+    .pick-option small {
+      margin-left: auto;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      color: var(--ink-soft);
+    }
+
+    .pick-input {
+      position: absolute;
+      opacity: 0;
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      cursor: pointer;
+      pointer-events: none;
+    }
+
+    .pick-input:checked + .pick-option {
+      border-color: var(--cl);
+      background: color-mix(in srgb, var(--c) 22%, rgba(255, 255, 255, 0.03));
+      box-shadow: 0 0 16px color-mix(in srgb, var(--c) 25%, transparent);
+    }
+
+    .pick-input:focus-visible + .pick-option {
+      outline: 2px solid var(--cream);
+      outline-offset: 3px;
+    }
+
+    /* Botón CTA Principal */
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 28px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(135deg, #f4efe6 0%, #e2dcd0 100%);
+      color: #111420;
+      font-family: var(--f-body);
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      filter: brightness(1.04);
+    }
+
+    .btn-cta:active {
+      transform: translateY(0);
+    }
+
+    /* Insignias de confianza */
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      padding-top: 6px;
+    }
+
+    @media (max-width: 960px) {
+      .trust-strip {
+        justify-content: center;
+      }
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .trust-item svg {
+      width: 17px;
+      height: 17px;
+      color: var(--dorado);
+      flex-shrink: 0;
+    }
+
+    /* Sección Cierre de Compra Combo Final */
+    .combo-final {
+      background: linear-gradient(180deg, #090c17 0%, #070913 100%);
+      border-top: 1px solid var(--line);
+      padding: clamp(50px, 8vw, 80px) 0;
+      text-align: center;
+    }
+    .combo-final__box {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .combo-final__title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-family: var(--f-display);
+      line-height: 1.15;
+    }
+    .combo-final__title em {
+      font-style: italic;
+      color: var(--dorado);
+    }
+    .combo-final__lead {
+      color: var(--ink-soft);
+      font-size: 16px;
+      max-width: 540px;
+    }
+    .combo-final__btn {
+      max-width: 420px;
+      margin-top: 8px;
+    }
+    .combo-final__trust {
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    /* Barra de compra flotante en móvil */
+    .combo-buybar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: rgba(7, 9, 19, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line-bright);
+      padding: 10px 16px;
+      transform: translateY(110%);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .combo-buybar {
+        display: block;
+      }
+    }
+    .combo-buybar.is-visible {
+      transform: translateY(0);
+    }
+    .combo-buybar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 500px;
+      margin: 0 auto;
+      gap: 12px;
+    }
+    .combo-buybar__info {
+      display: flex;
+      flex-direction: column;
+    }
+    .combo-buybar__name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.2;
+    }
+    .combo-buybar__price {
+      font-family: var(--f-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dorado);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .combo-buybar__price small {
+      font-family: var(--f-body);
+      font-size: 11px;
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+    .combo-buybar__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 130px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, #f4efe6 0%, #e2dcd0 100%);
+      color: #111420;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    }
+    .combo-buybar__btn:hover {
+      background: #ffffff;
+    }
+
+    /* ==========================================================================
+       TABLA COMPARATIVA DE AHORRO Y BENEFICIOS
+       ========================================================================== */
+    .saving-section {
+      background: #0b0e1b;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .saving-card {
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: clamp(28px, 4vw, 44px);
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .saving-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .saving-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      margin-bottom: 24px;
+    }
+
+    .saving-table th,
+    .saving-table td {
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .saving-table th {
+      font-family: var(--f-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .saving-table td.col-price {
+      text-align: right;
+      font-family: var(--f-mono);
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .saving-table tr.total-row td {
+      border-bottom: none;
+      padding-top: 20px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    @media (max-width: 480px) {
+      .saving-card {
+        padding: 20px 14px;
+      }
+      .saving-table th,
+      .saving-table td {
+        padding: 10px 8px;
+        font-size: 13px;
+      }
+      .saving-table tr.total-row td {
+        font-size: 14px;
+      }
+    }
+
+    .saving-banner {
+      background: rgba(245, 200, 66, 0.12);
+      border: 1px solid rgba(245, 200, 66, 0.35);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .saving-banner-txt h4 {
+      font-family: var(--f-display);
+      font-size: 22px;
+      color: var(--dorado);
+      font-weight: 400;
+    }
+
+    .saving-banner-txt p {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* ==========================================================================
+       CRONOGRAMA CIRCADIANO 24H: LAS 4 PARADAS DEL DÍA
+       ========================================================================== */
+    .timeline-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 780px) {
+      .timeline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .moment-card {
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .moment-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-card-hover);
+    }
+
+    .moment-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .moment-hour {
+      font-family: var(--f-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-light, var(--accent));
+      background: color-mix(in srgb, var(--accent) 15%, transparent);
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    .moment-sku {
+      font-size: 13px;
+      font-family: var(--f-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+    }
+
+    .moment-title {
+      font-size: 26px;
+      line-height: 1.15;
+    }
+
+    .moment-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .moment-ingredients {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .moment-ingredients li {
+      font-size: 12px;
+      font-family: var(--f-mono);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: var(--cream);
+    }
+
+    .btn-product {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--cream);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+      width: fit-content;
+    }
+
+    .btn-product:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--line-bright);
+    }
+
+    /* ==========================================================================
+       PREGUNTAS FRECUENTES (FAQ DESPLEGABLE)
+       ========================================================================== */
+    .faq-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    details.faq-item {
+      background: var(--surface-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--line-bright);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    summary.faq-summary {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--cream);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+    }
+
+    summary.faq-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      width: 20px;
+      height: 20px;
+      stroke: var(--ink-soft);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    details[open] .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 20px 20px;
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       AVISO REGULATORIO Y PIE LEGAL
+       ========================================================================== */
+    .legal-bar {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-dim);
+    }
+
+    .legal-bar strong {
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+
+<body data-theme="combo" data-product="combo">
+
+  <main id="zt-main">
+
+  <!-- ========================================================================
+       HERO: LA RUTINA ZANTIA 24H (CONVERGENCIA DE LOS 4 MOMENTOS)
+       ======================================================================== -->
+  <header id="hero" class="section">
+    <div class="container">
+      <div class="hero-grid">
+        
+        <!-- Columna de Texto & Configurador de Regalo -->
+        <div class="hero-content">
+          <span class="mono-tag">La Rutina Zantia 24h</span>
+          <h1 class="hero-title">Cuatro gomitas, <em>un día completo en equilibrio.</em></h1>
+          <p class="hero-lead">
+            De la mañana a la noche, cada momento del día tiene su gomita formulada para acompañarte. 
+            Con el Combo 4+1 llevas las cuatro referencias y un quinto frasco de regalo 100% a tu elección.
+          </p>
+
+          <!-- Bloque de Precio y Ahorro Inmediato -->
+          <div class="price-box">
+            <span class="price-main">$239.900</span>
+            <span class="price-strike">$396.000</span>
+            <span class="price-save">Ahorras $156.100</span>
+          </div>
+
+          <!-- Selector Interactivo de Frasco de Regalo (+1 GRATIS) -->
+          <fieldset class="pick-fieldset">
+            <legend>Elige cuál frasco va de regalo (+1 GRATIS):</legend>
+            <div class="pick-grid">
+              
+              <div>
+                <input class="pick-input" type="radio" name="gratis" id="g-turbomitas" value="turbomitas" checked>
+                <label class="pick-option" for="g-turbomitas" style="--c:#e8521a;--cl:#ff7c52;">
+                  <i></i>
+                  <span>Turbomitas</span>
+                  <small>06:30</small>
+                </label>
+              </div>
+
+              <div>
+                <input class="pick-input" type="radio" name="gratis" id="g-armonitas" value="armonitas">
+                <label class="pick-option" for="g-armonitas" style="--c:#8b5cf6;--cl:#c084fc;">
+                  <i></i>
+                  <span>Armonitas</span>
+                  <small>07:30</small>
+                </label>
+              </div>
+
+              <div>
+                <input class="pick-input" type="radio" name="gratis" id="g-spirubitas" value="spirubitas">
+                <label class="pick-option" for="g-spirubitas" style="--c:#e91e8c;--cl:#f472b6;">
+                  <i></i>
+                  <span>Spirubitas</span>
+                  <small>10:30</small>
+                </label>
+              </div>
+
+              <div>
+                <input class="pick-input" type="radio" name="gratis" id="g-dormitas" value="dormitas">
+                <label class="pick-option" for="g-dormitas" style="--c:#40916c;--cl:#6ee7b7;">
+                  <i></i>
+                  <span>Dormitas</span>
+                  <small>21:30</small>
+                </label>
+              </div>
+
+            </div>
+          </fieldset>
+
+          <!-- Botón CTA Primario -->
+          <button type="button" class="btn-cta" id="addCombo">
+            <span>Pedir Combo 4+1 · $239.900</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+
+          <!-- Tiras de confianza -->
+          <div class="trust-strip">
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+              Envío gratis a toda Colombia
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>
+              Pago contraentrega en efectivo
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              Registro INVIMA NSA-0582-2025
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Columna de Escenario Visual de 5 Frascos -->
+        <div class="c-stage" aria-hidden="true">
+          <!-- Frasco central de regalo (+1 GRATIS) con resplandor adaptativo -->
+          <div class="c-gift" id="giftJar">
+            <img id="giftImg" src="../img/frasco-turbomitas.webp" alt="Frasco de regalo Zantia">
+            <span class="tag">+1 GRATIS</span>
+          </div>
+          <!-- 4 Frascos base en disposición escalonada -->
+          <img class="j1" src="../img/frasco-turbomitas.webp" alt="Turbomitas Energía">
+          <img class="j2" src="../img/frasco-armonitas.webp" alt="Armonitas Belleza">
+          <img class="j3" src="../img/frasco-spirubitas.webp" alt="Spirubitas Verde">
+          <img class="j4" src="../landing-dormitas/img/frasco.webp" alt="Dormitas Noche">
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       TABLA COMPARATIVA DE AHORRO REAL
+       ======================================================================== -->
+  <section class="section saving-section" id="ahorro">
+    <div class="container">
+      <div class="saving-card">
+        <span class="mono-tag">Economía Inteligente</span>
+        <h2 style="font-size:clamp(30px, 4vw, 44px); margin-top:8px;">Desglose del ahorro en tu Combo 4+1</h2>
+        <p style="color:var(--ink-soft); margin-top:6px;">
+          Llevar las cuatro gomitas por separado tiene un costo total de $396.000. 
+          Con el Combo 4+1 te llevas los 5 frascos completos (150 gomitas) por solo $239.900.
+        </p>
+
+        <div class="saving-table-wrap">
+          <table class="saving-table">
+            <thead>
+              <tr>
+                <th>Producto y Momento</th>
+                <th>Contenido</th>
+                <th style="text-align:right;">Precio Normal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Turbomitas</strong> (06:30 · Energía matutina)</td>
+                <td>1 frasco (30 gomitas)</td>
+                <td class="col-price">$99.000</td>
+              </tr>
+              <tr>
+                <td><strong>Armonitas</strong> (07:30 · Cuidado y tocador)</td>
+                <td>1 frasco (30 gomitas)</td>
+                <td class="col-price">$99.000</td>
+              </tr>
+              <tr>
+                <td><strong>Spirubitas</strong> (10:30 · Tu verde del día)</td>
+                <td>1 frasco (30 gomitas)</td>
+                <td class="col-price">$99.000</td>
+              </tr>
+              <tr>
+                <td><strong>Dormitas</strong> (21:30 · Ritual nocturno)</td>
+                <td>1 frasco (30 gomitas)</td>
+                <td class="col-price">$99.000</td>
+              </tr>
+              <tr style="color:var(--dorado); background:rgba(245,200,66,0.04);">
+                <td><strong>Frasco de regalo a tu elección</strong> (+1 GRATIS)</td>
+                <td>1 frasco extra (30 gomitas)</td>
+                <td class="col-price" style="color:var(--dorado); font-weight:700;">$0 (GRATIS)</td>
+              </tr>
+              <tr class="total-row">
+                <td>Total normal por separado</td>
+                <td>4 frascos</td>
+                <td class="col-price" style="text-decoration:line-through; color:var(--ink-dim);">$396.000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="saving-banner">
+          <div class="saving-banner-txt">
+            <h4>Total Combo 4+1: $239.900 COP</h4>
+            <p>Incluye 5 frascos en total (150 gomitas). Ahorras $156.100 en comparación con la compra individual.</p>
+          </div>
+          <button type="button" class="btn-cta" style="width:auto; padding:12px 24px;" onclick="document.getElementById('addCombo').click();">
+            Llevar el combo
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CRONOGRAMA CIRCADIANO 24H: LAS 4 PARADAS DEL DÍA
+       ======================================================================== -->
+  <section class="section" id="rutina">
+    <div class="container">
+      
+      <div class="timeline-header">
+        <span class="mono-tag">Cronograma 24 Horas</span>
+        <h2 style="font-size:clamp(32px, 4.5vw, 48px);">Un día completo en armonía circadiana</h2>
+        <p style="color:var(--ink-soft); font-size:16px;">
+          Cada gomita está calibrada para un momento específico de tu día, acompañando tus ciclos naturales de actividad, nutrición y reposo.
+        </p>
+      </div>
+
+      <div class="timeline-grid">
+        
+        <!-- 06:30 Turbomitas -->
+        <article class="moment-card" style="--accent:var(--c-turbo);">
+          <div class="moment-top">
+            <span class="moment-hour">06:30 A.M.</span>
+            <span class="moment-sku">Turbomitas</span>
+          </div>
+          <h3 class="moment-title">El amanecer y la energía activa</h3>
+          <p class="moment-desc">
+            Empieza tu jornada con vitalidad natural. Diseñada para darte un impulso limpio sin nerviosismo ni bajones posteriores, acompañando tu primer momento de la mañana.
+          </p>
+          <ul class="moment-ingredients" aria-label="Ingredientes destacados">
+            <li>Cúrcuma</li>
+            <li>Jengibre</li>
+            <li>Cafeína natural de café</li>
+            <li>Colágeno</li>
+          </ul>
+          <a class="btn-product" href="../landing-turbomitas/index.html">Conocer Turbomitas →</a>
+        </article>
+
+        <!-- 07:30 Armonitas -->
+        <article class="moment-card" style="--accent:var(--c-armon);--accent-light:var(--c-armon-light);">
+          <div class="moment-top">
+            <span class="moment-hour">07:30 A.M.</span>
+            <span class="moment-sku">Armonitas</span>
+          </div>
+          <h3 class="moment-title">El tocador y el hábito de cuidado</h3>
+          <p class="moment-desc">
+            Tu ritual de cuidado personal matutino. Una experiencia sensorial con sabor delicioso para acompañar tu rutina diaria sin olvidos ni frascos abandonados.
+          </p>
+          <ul class="moment-ingredients" aria-label="Ingredientes destacados">
+            <li>Biotina</li>
+            <li>Colágeno hidrolizado</li>
+            <li>Vitamina E</li>
+          </ul>
+          <a class="btn-product" href="../landing-armonitas/index.html">Conocer Armonitas →</a>
+        </article>
+
+        <!-- 10:30 Spirubitas -->
+        <article class="moment-card" style="--accent:var(--c-spiru);--accent-light:var(--c-spiru-light);">
+          <div class="moment-top">
+            <span class="moment-hour">10:30 A.M.</span>
+            <span class="moment-sku">Spirubitas</span>
+          </div>
+          <h3 class="moment-title">Media mañana y tu verde del día</h3>
+          <p class="moment-desc">
+            El aporte botánico que le hacía falta a tu alimentación. Tu verde del día en un bocado agradable, sin licuadoras complejas ni preparación previa.
+          </p>
+          <ul class="moment-ingredients" aria-label="Ingredientes destacados">
+            <li>Espirulina</li>
+            <li>Remolacha</li>
+            <li>Cúrcuma</li>
+          </ul>
+          <a class="btn-product" href="../landing-spirubitas/index.html">Conocer Spirubitas →</a>
+        </article>
+
+        <!-- 21:30 Dormitas -->
+        <article class="moment-card" style="--accent:var(--c-dormi);">
+          <div class="moment-top">
+            <span class="moment-hour">21:30 P.M.</span>
+            <span class="moment-sku">Dormitas</span>
+          </div>
+          <h3 class="moment-title">La noche y el ritual de descanso</h3>
+          <p class="moment-desc">
+            Cierra tu día con serenidad: una gomita 30 minutos antes de acostarte, luces tenues y desconexión de pantallas para propiciar un reposo natural y profundo.
+          </p>
+          <ul class="moment-ingredients" aria-label="Ingredientes destacados">
+            <li>Citrato de magnesio</li>
+            <li>Manzanilla</li>
+            <li>Pasiflora</li>
+          </ul>
+          <a class="btn-product" href="../landing-dormitas/index.html">Conocer Dormitas →</a>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PREGUNTAS FRECUENTES (FAQ)
+       ======================================================================== -->
+  <section class="section" id="faq" style="background:#090c17;">
+    <div class="container">
+      
+      <div class="timeline-header">
+        <span class="mono-tag">Dudas Frecuentes</span>
+        <h2 style="font-size:clamp(30px, 4vw, 44px);">Preguntas sobre el Combo 4+1</h2>
+      </div>
+
+      <div class="faq-wrap">
+        
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>¿Qué contiene exactamente el Combo 4 + 1?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">
+            Recibes un total de 5 frascos (150 gomitas): 1 frasco de Turbomitas (30 gomitas), 1 frasco de Armonitas (30 gomitas), 1 frasco de Spirubitas (30 gomitas), 1 frasco de Dormitas (30 gomitas), más 1 frasco adicional completamente gratis de la referencia que hayas elegido en el selector.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>¿Cómo se distribuyen las gomitas a lo largo del día?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">
+            Están pensadas para seguir el ritmo circadiano: Turbomitas a las 06:30 A.M. con tu desayuno; Armonitas a las 07:30 A.M. durante tu rutina de cuidado personal; Spirubitas a las 10:30 A.M. como tu aporte de verde a media mañana; y Dormitas a las 21:30 P.M., unos 30 minutos antes de dormir.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>¿Cuentan con registro sanitario INVIMA?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">
+            Sí. Todos los productos de la línea Zantia cuentan con el <strong>Registro sanitario INVIMA NSA-0582-2025</strong> y son elaborados en Colombia con materias primas de calidad seleccionada.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>¿Cómo funciona el envío y el pago contraentrega?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="faq-answer">
+            El envío es gratis a ciudades y municipios principales de Colombia, con tiempos de entrega de 3 a 5 días hábiles. El pago se realiza en efectivo contraentrega al recibir el paquete, sin necesidad de pagos anticipados ni tarjetas.
+          </div>
+        </details>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CIERRE DE COMPRA Y CONFIANZA COMBO
+       ======================================================================== -->
+  <section class="section combo-final" id="comboFinal">
+    <div class="container combo-final__box">
+      <span class="mono-tag">La Rutina Zantia 24h</span>
+      <h2 class="combo-final__title">Tu día completo en equilibrio, <em>con $156.100 de ahorro</em></h2>
+      <p class="combo-final__lead">
+        Lleva los 4 momentos esenciales del día (Turbomitas, Armonitas, Spirubitas y Dormitas) más tu quinto frasco de regalo 100% a tu elección. Paga únicamente cuando recibas en tus manos.
+      </p>
+      <button type="button" class="btn-cta combo-final__btn" id="comboFinalBuy">
+        <span>Pedir Combo 4+1 · $239.900</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <div class="trust-strip combo-final__trust">
+        <span class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+          Envío gratis
+        </span>
+        <span class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>
+          Pago contraentrega
+        </span>
+        <span class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          Registro sanitario INVIMA NSA-0582-2025
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra de compra fija en móviles cuando se scrollea fuera del hero -->
+  <aside class="combo-buybar" id="comboBuybar" aria-label="Comprar Combo">
+    <div class="combo-buybar__inner">
+      <div class="combo-buybar__info">
+        <div class="combo-buybar__name">Combo 4+1 Rutina 24h</div>
+        <div class="combo-buybar__price">$239.900 <small>Envío gratis</small></div>
+      </div>
+      <button type="button" class="combo-buybar__btn" id="comboBarBtn">
+        Pedir ahora
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       BARRA LEGAL Y REGULATORIA
+       ======================================================================== -->
+  <aside class="legal-bar">
+    <div class="container">
+      <p>
+        <strong>Registro sanitario INVIMA NSA-0582-2025</strong> · Industria Colombiana
+      </p>
+    </div>
+  </aside>
+
+  </main>
+
+  <!-- Footer estándar integrado con el shell -->
+  <footer data-zt-footer></footer>
+
+  <!-- ========================================================================
+       LÓGICA INTERACTIVA ES MODULE
+       ======================================================================== -->
+  <script type="module">
+    import { mountShell, cart, directCheckout } from '../shared/components/site-shell.js';
+    import { mountSectionNav } from '../shared/components/section-nav.js';
+
+    // Montaje del Shell de navegación Zantia
+    mountShell({ product: 'combo', immersive: ['#hero'] });
+
+    mountSectionNav({
+      after: '#hero',
+      skipTo: '#ahorro',
+      sections: [
+        { id: 'ahorro', label: 'Ahorro' },
+        { id: 'rutina', label: 'La rutina' },
+        { id: 'faq', label: 'Preguntas' },
+      ],
+    });
+
+    // Elementos del escenario visual
+    const giftImg = document.getElementById('giftImg');
+    const giftJar = document.getElementById('giftJar');
+
+    // Rutas de imágenes de frascos relativas a /combo/
+    const JAR = {
+      turbomitas: '../img/frasco-turbomitas.webp',
+      armonitas: '../img/frasco-armonitas.webp',
+      spirubitas: '../img/frasco-spirubitas.webp',
+      dormitas: '../landing-dormitas/img/frasco.webp'
+    };
+
+    // Colores de resplandor circadiano
+    const GCOL = {
+      turbomitas: '#e8521a',
+      armonitas: '#8b5cf6',
+      spirubitas: '#e91e8c',
+      dormitas: '#40916c'
+    };
+
+    /**
+     * Retorna el SKU del frasco de regalo seleccionado y actualiza el escenario visual
+     * @returns {'turbomitas'|'armonitas'|'spirubitas'|'dormitas'}
+     */
+    export function pickGift() {
+      const checked = document.querySelector('input[name="gratis"]:checked');
+      const val = checked ? checked.value : 'turbomitas';
+      if (giftImg && JAR[val]) {
+        giftImg.src = JAR[val];
+      }
+      if (giftJar && GCOL[val]) {
+        giftJar.style.setProperty('--g', GCOL[val]);
+      }
+      return val;
+    }
+
+    // Escuchar cambios en los radio buttons del configurador
+    document.querySelectorAll('input[name="gratis"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        pickGift();
+      });
+    });
+
+    // Inicializar visualización del regalo
+    pickGift();
+
+    // Integración del botón de compra directo al Checkout del Shell
+    const addBtn = document.getElementById('addCombo');
+    if (addBtn) {
+      addBtn.addEventListener('click', () => {
+        const gift = pickGift();
+        directCheckout({ sku: 'combo', gratis: gift });
+      });
+    }
+
+    // Botón en la sección de cierre final
+    const finalBtn = document.getElementById('comboFinalBuy');
+    if (finalBtn) {
+      finalBtn.addEventListener('click', () => {
+        const gift = pickGift();
+        directCheckout({ sku: 'combo', gratis: gift });
+      });
+    }
+
+    // Botón en barra flotante de móvil
+    const barBtn = document.getElementById('comboBarBtn');
+    if (barBtn) {
+      barBtn.addEventListener('click', () => {
+        const gift = pickGift();
+        directCheckout({ sku: 'combo', gratis: gift });
+      });
+    }
+
+    // Intersección para mostrar/ocultar comboBuybar al salir del hero
+    const buybar = document.getElementById('comboBuybar');
+    const heroEl = document.getElementById('hero');
+    if (buybar && heroEl && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          buybar.classList.toggle('is-visible', !entry.isIntersecting);
+        });
+      }, { threshold: 0.1 });
+      obs.observe(heroEl);
+    }
+  </script>
+
+</body>
+</html>

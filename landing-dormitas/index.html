@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dormitas · Gomitas para Dormir Profundo con Citrato de Magnesio | Zantia</title>
+<meta name="description" content="Duerme profundo y despierta renovado con Dormitas Zantia. Fórmula natural con citrato de magnesio, manzanilla y pasiflora. Registro INVIMA NSA-0582-2025. Pago contraentrega en Colombia.">
+<link rel="canonical" href="https://zantiacolombia.com/landing-dormitas/index.html">
+<!-- Open Graph / Redes Sociales -->
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Zantia Colombia">
+<meta property="og:url" content="https://zantiacolombia.com/landing-dormitas/index.html">
+<meta property="og:title" content="Dormitas · Tu Ritual de Sueño en una Gomita">
+<meta property="og:description" content="Gomitas masticables con Citrato de Magnesio, Manzanilla y Pasiflora. Sin químicos ni dependencia. Envío gratis y pago contraentrega en Colombia.">
+<meta property="og:image" content="https://zantiacolombia.com/img/og-banner-dormitas-1200x630.jpg">
+<meta property="og:locale" content="es_CO">
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dormitas · Sueño Profundo y Descanso Natural">
+<meta name="twitter:description" content="Citrato de magnesio, manzanilla y pasiflora en gomita masticable. Hecho en Pamplona, Colombia.">
+<meta name="twitter:image" content="https://zantiacolombia.com/img/og-banner-dormitas-1200x630.jpg">
+<!-- Product Schema.org JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Dormitas Zantia",
+  "image": "https://zantiacolombia.com/landing-dormitas/img/frasco.webp",
+  "description": "Gomitas funcionales masticables para inducir el sueño profundo y la relajación con citrato de magnesio, manzanilla y pasiflora.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Zantia"
+  },
+  "manufacturer": {
+    "@type": "Organization",
+    "name": "Green Weed Solutions S.A.S.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Pamplona",
+      "addressRegion": "Norte de Santander",
+      "addressCountry": "CO"
+    }
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Pack Inicio (1 frasco × 35 gomas)",
+      "price": "99000",
+      "priceCurrency": "COP",
+      "availability": "https://schema.org/InStock",
+      "url": "https://zantiacolombia.com/landing-dormitas/index.html",
+      "seller": { "@type": "Organization", "name": "Zantia" }
+    },
+    {
+      "@type": "Offer",
+      "name": "Pack Dúo (2 frascos × 70 gomas)",
+      "price": "149000",
+      "priceCurrency": "COP",
+      "availability": "https://schema.org/InStock",
+      "url": "https://zantiacolombia.com/landing-dormitas/index.html",
+      "seller": { "@type": "Organization", "name": "Zantia" }
+    }
+  ]
+}
+</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- Favicons Oficiales y PWA -->
+<link rel="icon" type="image/x-icon" href="../favicon.ico?v=4">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=4">
+<link rel="manifest" href="../site.webmanifest?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../shared/components/site-shell.css">
+<link rel="stylesheet" href="../shared/components/scene-taps.css">
+<link rel="stylesheet" href="../shared/components/oferta.css">
+<!-- Versión corta para anuncios: ?v=corta (hero, ritual, ingredientes, oferta y preguntas). Sin parámetro: versión larga con historia. -->
+<script>if (/[?&]v=corta\b/.test(location.search)) document.documentElement.dataset.version = 'corta';</script>
+<link rel="stylesheet" href="../shared/components/section-nav.css">
+<style>
+/* v3 · Una sola historia vertical: atardecer → noche → amanecer. El cielo es una capa fija que cambia con el scroll.
+   Las escenas con scroll (ritual, amanecer) se dibujan desde secuencias de fotogramas en canvas: nítidas y fluidas en celular. */
+:root{
+  --ink:#eef1ff; --ink-soft:#b9c0dc; --ink-dim:#8189ad;
+  --night:#0a1128; --deep:#060a1a; --dawn:#ffe3b8;
+  --sage:#7fbf8f; --glow:#c9f59a;
+  --panel:rgba(255,255,255,.06); --line:rgba(255,255,255,.14);
+  --f-display:"Fraunces", Georgia, serif;
+  --f-body:"Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"DM Mono", ui-monospace, Consolas, monospace;
+  color-scheme:dark;
+  --hh:calc(var(--zt-header-h, 64px) + 48px); /* header + barra de secciones */
+  --bb:76px;                                  /* alto de la barra de compra */
+  /* piezas de compra (shared/components/oferta.css) */
+  --zo-accent:var(--glow); --zo-accent-ink:#0d1a0c; --zo-card:rgba(10,17,40,.62); --zo-line:var(--line);
+  --zo-ink:var(--ink); --zo-soft:var(--ink-soft); --zo-dim:var(--ink-dim); --zo-hi:var(--glow);
+  --zo-bar:rgba(6,10,26,.9); --zo-glow:rgba(201,245,154,.2);
+}
+@media (max-width:760px){:root{--hh:calc(var(--zt-header-h, 56px) + 48px);--bb:72px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 var(--f-body);overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .jar-wrap img,.scroll-hint i{animation:none !important}
+  @keyframes bob{0%,50%,100%{transform:none}}
+  @keyframes drip{0%,100%{transform:none}}
+}
+img{max-width:100%;height:auto;display:block}
+.gutter{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-variation-settings:"SOFT" 100;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+.mono{font-family:var(--f-mono);letter-spacing:.06em;text-transform:uppercase;font-size:12px;color:var(--ink-dim)}
+.pendiente{font-family:var(--f-mono);font-size:.82em;letter-spacing:.02em;text-transform:none;color:var(--glow);background:rgba(201,245,154,.12);border:1px dashed rgba(201,245,154,.45);border-radius:6px;padding:1px 6px;white-space:normal;display:inline-block}
+button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+
+#sky{position:fixed;inset:0;z-index:-3;background:var(--night)}
+#stars{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:0}
+#floaters{position:fixed;inset:0;z-index:-1;pointer-events:none}
+
+/* Controles de la noche (reloj lunar y sonido): viven dentro del header común, vía mountShell({ actions }) */
+#soundBtn .on-ic{display:none}
+#soundBtn[aria-pressed="true"] .on-ic{display:block}
+#soundBtn[aria-pressed="true"] .off-ic{display:none}
+#moonWidget svg{width:16px;height:16px}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;padding-block:110px 96px}
+.hero-inner{display:grid;gap:22px;justify-items:center;max-width:900px}
+.hero h1{font-size:clamp(44px,10vw,112px);font-weight:350}
+.hero h1 em{font-style:italic;color:var(--glow);font-weight:300}
+.hero .sub{font-size:clamp(16px,2.4vw,19px);color:var(--ink-soft);max-width:34ch}
+.jar-wrap{position:relative;width:min(520px,86vw,58svh);margin-top:6px;will-change:transform}
+.jar-wrap img{width:100%;filter:drop-shadow(0 40px 60px rgba(0,0,0,.55));animation:bob 6s ease-in-out infinite}
+.jar-glow{position:absolute;inset:10% 5% 0;background:radial-gradient(closest-side,rgba(201,245,154,.35),transparent 70%);filter:blur(30px);z-index:-1}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-1deg)}}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--glow);color:#0d1a0c;border:0;border-radius:999px;padding:16px 28px;font:700 16px var(--f-body);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 40px -6px rgba(201,245,154,.55)}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn.ghost:hover{background:rgba(255,255,255,.16);box-shadow:none}
+/* hero: precio y compra en 1 clic; el frasco se achica para que todo quepa en la primera pantalla */
+.hero .zo-offer,.hero .zo-cta{justify-content:center}
+.hero .zo-note{max-width:40ch}
+@media (min-width:761px){
+  .hero{padding-block:calc(var(--zt-header-h, 64px) + 24px) 40px}
+  .hero-inner{gap:16px}
+  .hero h1{font-size:clamp(44px,6.2vw,88px)}
+  .jar-wrap{width:min(400px,60vw,40svh);margin-top:0}
+  .hero .scroll-hint{display:none}
+}
+@media (max-width:760px){
+  .hero{padding-block:calc(var(--zt-header-h, 56px) + 18px) 40px}
+  .hero-inner{gap:14px}
+  .hero h1{font-size:clamp(38px,10.4vw,48px)}
+  .jar-wrap{width:min(300px,64vw,30svh);margin-top:0}
+  .hero .scroll-hint{display:none}
+}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;color:var(--ink-soft);font-size:13px}
+.trust span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sage);margin-right:8px;vertical-align:middle}
+.scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:6px}
+.scroll-hint i{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* PENSAMIENTOS: la foto aparece antes de que la sección se fije; las frases se reparten por toda la pantalla */
+.thoughts{height:190vh;position:relative}
+.thoughts-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.insomnia{position:absolute;inset:0;background:url(img/insomnio-h.webp) 40% center/cover;opacity:0;will-change:opacity,transform}
+@media (orientation:portrait){.insomnia{background-image:url(img/insomnio-v.webp);background-position:center 60%}}
+.insomnia::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,10,26,.6),rgba(6,10,26,.32) 40%,rgba(6,10,26,.72))}
+#thoughtLayer{position:absolute;inset:0}
+.thought{position:absolute;left:0;top:0;font-family:var(--f-display);font-style:italic;color:var(--ink);white-space:nowrap;will-change:transform,opacity,filter;text-shadow:0 2px 18px rgba(0,0,0,.75)}
+.calm{position:relative;text-align:center;display:grid;gap:14px;justify-items:center;max-width:min(92vw,760px);opacity:0}
+.calm h2{font-size:clamp(34px,7vw,72px)}
+.calm p{color:var(--ink-soft);max-width:40ch}
+.calm img{width:min(220px,46vw);filter:drop-shadow(0 20px 40px rgba(0,0,0,.6));margin-top:6px}
+
+/* RITUAL: pantalla completa con fotogramas que avanzan con el scroll */
+.ritual{height:380vh;position:relative}
+html[data-version="corta"] .ritual{height:280vh} /* en la corta el ritual pasa más rápido */
+.ritual-stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.seqc{display:block}
+.rlayout{position:absolute;inset:0}
+/* B: pantalla completa */
+.mode-b .seqc{position:absolute;inset:0;width:100%;height:100%}
+.rvid{object-fit:cover;background:#05081a}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(6,10,26,.55),transparent 28%,transparent 55%,rgba(6,10,26,.75))}
+.rui{position:absolute;inset:auto 0 0 0;padding:0 max(18px,5vw) 26px;display:grid;gap:14px;z-index:4}
+.clock{font-family:var(--f-mono);font-size:clamp(40px,9vw,96px);line-height:1;color:var(--ink);position:absolute;z-index:4;top:calc(var(--hh) + 30px + env(safe-area-inset-top,0px));left:max(18px,5vw)}
+html[data-version="corta"] .rui{padding-bottom:calc(var(--bb) + 18px)} /* en la corta la barra de compra se ve también en el ritual */
+.clock small{font-size:.26em;color:var(--ink-soft);margin-left:10px;letter-spacing:.08em}
+.panel{max-width:520px;display:grid;gap:14px;padding:20px 22px;border-radius:22px;background:rgba(6,10,26,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.steps{display:grid}
+.step{grid-area:1/1;display:grid;gap:8px;align-content:end;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s;pointer-events:none}
+.step.on{opacity:1;transform:none}
+.step .n{font-family:var(--f-mono);font-size:12px;color:var(--glow);letter-spacing:.12em}
+.step h3{font-size:clamp(26px,4.4vw,44px)}
+.step p{color:var(--ink-soft);max-width:40ch}
+.bar{display:flex;gap:6px}
+.bar button{flex:1;min-height:44px;height:44px;min-width:44px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center}
+.bar button i{display:block;width:100%;height:4px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.bar button i b{position:absolute;inset:0;background:var(--glow);transform-origin:left;transform:scaleX(0)}
+/* En el video vertical la lámpara no se apaga sola: en el paso 3 se oscurece la escena con luz de luna */
+.nightfall{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 30%,rgba(40,60,120,.25),rgba(4,8,22,.88));mix-blend-mode:multiply}
+.mode-b .nightfall{position:absolute}
+.frame{position:relative}
+.mode-b .frame{position:absolute;inset:0}
+.loading{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);font:500 12px var(--f-mono);color:var(--ink-soft);letter-spacing:.08em;transition:opacity .4s}
+
+/* BORDES SUAVES: las escenas fijas entran y salen con un degradado, sin línea de corte (--ft arriba, --fb abajo, los mueve el JS) */
+.edge{--ft:45%;--fb:0%;-webkit-mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent);mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent)}
+
+/* SECCIONES GENERALES */
+section.block{padding-block:clamp(80px,14vh,150px)}
+.wrap{max-width:1100px;margin:0 auto}
+.head{display:grid;gap:12px;margin-bottom:40px;max-width:640px}
+.head h2{font-size:clamp(36px,6.4vw,68px)}
+.head p{color:var(--ink-soft)}
+.loop{width:100%;border-radius:22px;object-fit:cover;background:var(--panel);border:1px solid var(--line);display:block}
+.ing-loop{aspect-ratio:21/9;margin-bottom:16px}
+@media (orientation:portrait){.ing-loop{aspect-ratio:4/3;object-position:56% center}}
+
+/* INGREDIENTES */
+.ings{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.ing{perspective:1000px;min-height:340px;cursor:pointer;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit}
+.ing-in{position:relative;height:100%;min-height:340px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.1,.2,1)}
+.ing.flip .ing-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:26px;display:grid;align-content:space-between;gap:14px}
+.face.back{transform:rotateY(180deg);background:rgba(127,191,143,.12);backdrop-filter:blur(10px)}
+.face.front{background:linear-gradient(to top,rgba(6,10,26,.92) 12%,rgba(6,10,26,.15) 58%,rgba(6,10,26,.35)),var(--img,none) center/cover}
+.face svg{width:64px;height:64px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.face svg .draw{fill:none;stroke:var(--glow);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 2.4s ease}
+.ing.seen svg .draw{stroke-dashoffset:0}
+.face h3{font-size:30px}
+.face .tap{font-family:var(--f-mono);font-size:11px;color:var(--ink-dim);letter-spacing:.1em}
+
+/* GOMITA 2.5D TÁCTIL: verde menta y jade con cristales de azúcar */
+.gummy-zone{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}
+.stage3d{height:min(460px,92vw);display:grid;place-items:center;perspective:1000px;cursor:grab;touch-action:none;position:relative;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;isolation:isolate}
+.stage3d:active{cursor:grabbing}
+.stage3d::before{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,rgba(168,224,122,.22) 0%,rgba(60,130,45,.12) 45%,transparent 70%);filter:blur(32px);pointer-events:none;z-index:1;animation:glowPulse 6s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+
+#sugarFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* Squish elástico con rebote orgánico */
+.squish{position:relative;display:grid;place-items:center;z-index:3;will-change:transform;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.squish.down{transform:scale(1.24,.76);transition:transform .12s cubic-bezier(.1,.9,.2,1)}
+
+/* Contenedor de la gomita con inclinación 3D y brillo interactivo */
+.gummy-touch{position:relative;width:min(260px,58vw);aspect-ratio:1;display:grid;place-items:center;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 24px 34px rgba(0,0,0,.62)) drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+.gummy-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;user-select:none}
+
+/* Capa de reflejo especular dinámico que sigue al cursor */
+.gummy-glare{position:absolute;inset:6%;border-radius:26%;pointer-events:none;background:radial-gradient(circle 90px at var(--lx,50%) var(--ly,40%),rgba(255,255,255,.45) 0%,rgba(200,255,180,.2) 40%,transparent 70%);mix-blend-mode:overlay;opacity:.85;transition:opacity .3s ease;will-change:background}
+
+/* Sombra de contacto suave en el suelo */
+.shadow3d{position:absolute;bottom:12%;width:58%;height:28px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.75) 0%,rgba(0,0,0,.25) 50%,transparent 75%);filter:blur(6px);z-index:2;pointer-events:none;transition:transform .2s ease-out,opacity .2s ease-out}
+
+.hint3d{position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:4;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);letter-spacing:.12em}
+.facts{display:grid}
+.fact{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.fact b{font-family:var(--f-display);font-weight:400;font-size:34px;color:var(--glow)}
+.fact span{color:var(--ink-soft)}
+.mano-loop{aspect-ratio:16/9;margin-bottom:18px}
+@media (orientation:portrait){.mano-loop{aspect-ratio:1/1;object-position:50% center}}
+
+/* GALERÍA: carrusel sin barra, pasa solo, se arrastra con el dedo; cada foto es un video en bucle */
+.carousel{position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.track{display:flex;gap:16px;transition:transform .7s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.card{flex:0 0 min(300px,72vw);aspect-ratio:9/16;max-height:72svh;border-radius:24px;overflow:hidden;position:relative;transform:scale(.9);opacity:.55;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s;margin:0}
+.card.on{transform:scale(1);opacity:1}
+.card video,.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 18px;background:linear-gradient(transparent,rgba(4,7,18,.85));font-family:var(--f-display);font-style:italic;font-size:21px}
+.dots{display:flex;gap:0;justify-content:center;margin-top:10px}
+.dots button{width:44px;height:44px;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;cursor:pointer}
+.dots button::before{content:"";display:block;width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .3s,background .3s}
+.dots button[aria-current="true"]::before{width:26px;background:var(--glow)}
+
+/* PACKS */
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;align-items:center}
+.jars{position:relative;height:min(360px,70vw);display:grid;place-items:end center}
+.jars img{position:absolute;bottom:8%;width:min(300px,62vw);transition:transform .7s cubic-bezier(.3,1.4,.4,1),opacity .4s;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.gift{position:absolute;top:6%;right:8%;font-family:var(--f-mono);font-size:12px;background:var(--glow);color:#0d1a0c;padding:8px 12px;border-radius:999px;transform:rotate(6deg)}
+.selector{display:grid;gap:22px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px}
+.seg button{border:0;background:none;color:var(--ink-soft);padding:12px 6px;border-radius:13px;font:600 14px var(--f-body);cursor:pointer;display:grid;gap:2px}
+.seg button small{font:400 11px var(--f-mono);letter-spacing:.06em;opacity:.8}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#0a1128}
+.nights{display:grid;gap:8px}
+.nights input{width:100%;height:44px;accent-color:var(--glow);cursor:pointer;margin:0}
+.price-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.price{font-family:var(--f-display);font-size:clamp(48px,8vw,76px);line-height:1}
+.per{font-family:var(--f-mono);color:var(--glow)}
+.save{font-size:14px;color:var(--ink-soft)}
+
+details{border-top:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;font-family:var(--f-display);font-size:22px;list-style:none}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--glow);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-soft);margin-top:10px;max-width:60ch}
+
+/* AMANECER */
+.dawn{height:220vh;position:relative}
+.dawn-stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden}
+.dawn-stage .seqc{position:absolute;inset:0;width:100%;height:100%}
+.dawn-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,227,184,.08),rgba(40,26,14,.4));pointer-events:none}
+.dawn-copy{position:relative;z-index:1;color:#fff8ee;text-shadow:0 2px 24px rgba(60,30,10,.6);opacity:0;transform:translateY(24px)}
+.dawn h2{font-size:clamp(46px,9vw,110px)}
+.dawn p{max-width:36ch;margin:16px auto 28px}
+.dawn .btn{background:#fff3e0;color:#2a1c10}
+/* FINAL CON OFERTA (solo en la versión corta): el frasco en la mesa de noche */
+.zo-final .mono{color:var(--zo-dim)}
+.zo-final .head p{color:var(--zo-soft)}
+.zo-final .head h2 em{font-style:italic;color:var(--zo-hi)}
+.zo-final .per{color:var(--zo-hi)}
+.zo-final .save{color:var(--zo-soft)}
+footer{background:#1d140c;color:#c9b29a;font-size:13px;padding-block:34px calc(var(--bb) + 24px + env(safe-area-inset-bottom,0px));text-align:center;}
+footer .wrap{display:grid;gap:14px;justify-items:center;}
+footer .note{max-width:62ch;opacity:.8}
+
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:rgba(6,10,26,.82);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s}
+.buybar.show{transform:none}
+.buybar .t{display:grid;font-size:13px;color:var(--ink-soft)}
+.buybar .t b{color:var(--ink);font-size:16px}
+.buybar .btn{padding:12px 20px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:#0a1128;padding:12px 18px;border-radius:12px;font-weight:600;font-size:14px;opacity:0;transition:.3s;z-index:40;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.proto{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--ink-dim)}
+</style>
+</head>
+<body data-product="dormitas">
+
+<div id="sky" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="floaters" aria-hidden="true"></canvas>
+
+<!-- El header lo pone el shell común (mountShell). Estos dos controles se mueven dentro del header (opción actions). -->
+<div id="nightActions" hidden>
+  <div class="zt-action zt-action--info" id="moonWidget" role="img" aria-label="Progreso de la noche" data-zt-desktop>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" opacity="0.3"/>
+      <path id="moonArc" d="M12 3 A9 9 0 0 1 12 21 A9 9 0 0 1 12 3 Z" fill="var(--glow)"/>
+    </svg>
+    <span id="moonClock">21:30</span>
+  </div>
+  <button type="button" class="zt-action" id="soundBtn" aria-pressed="false" aria-label="Activar sonido nocturno">
+    <svg class="off-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l4 5M20 9.5l-4 5"/></svg>
+    <svg class="on-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+    <span class="zt-action__txt" id="soundTxt">Sonido</span>
+  </button>
+</div>
+
+<main>
+  <section class="hero gutter" id="hero">
+    <div class="hero-inner">
+      <span class="mono">Magnesio · Manzanilla · Pasiflora</span>
+      <h1>Tu ritual de noche <em>en una goma.</em></h1>
+      <p class="sub">Una gomita, la luz baja y el celular boca abajo. Así empieza tu noche.</p>
+      <div class="jar-wrap" id="heroJar">
+        <div class="jar-glow"></div>
+        <img src="img/frasco.webp" alt="Frasco de Dormitas con gomitas verdes" width="772" height="468">
+      </div>
+
+      <!-- Oferta en Hero para versión larga (marca) -->
+      <div data-larga>
+        <p class="zo-offer"><b>Desde $99.000</b><span>envío gratis</span><span>pagas al recibir</span></p>
+        <div class="zo-cta" id="zoHeroCta">
+          <button class="btn" type="button" data-quick="hero">Pedir el Dúo · $149.000</button>
+          <a class="btn ghost" href="#packs" data-nav="packs">Ver los packs</a>
+        </div>
+        <p class="zo-note">Pack Dúo: 2 frascos + 10 gomitas de regalo, para 70 noches. Pagas al recibir.</p>
+      </div>
+
+      <!-- Selector de Packs en Hero para versión corta (?v=corta) -->
+      <div data-corta class="zo-hero-packs-wrap" id="zoHeroCtaCorta">
+        <div class="zo-trust-badges">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Registro INVIMA NSA-0582-2025</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Pagas al recibir en efectivo</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Envío gratis a Colombia</span>
+        </div>
+        <div class="zo-hero-packs" role="radiogroup" aria-label="Elige tu pack de Dormitas" data-zo-hero-packs></div>
+        <div class="zo-hero-actions">
+          <button class="btn" type="button" data-zo-hero-buy>Pedir Pack Dúo contraentrega · $149.000</button>
+          <a class="zo-wa-link" href="#" data-zo-hero-wa>¿Dudas sobre el ritual? Escríbenos por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint mono" aria-hidden="true">baja<i></i></div>
+  </section>
+
+  <section data-larga class="thoughts" id="thoughts" aria-label="Cuando la cabeza no para">
+    <div class="thoughts-stage gutter">
+      <div class="insomnia edge" id="insomnia" role="img" aria-label="Mujer despierta en la cama de noche, pensativa"></div>
+      <div id="thoughtLayer" aria-hidden="true"></div>
+      <div class="calm" id="calm">
+        <span class="mono">10:47 p. m.</span>
+        <h2>¿La cabeza sigue prendida?</h2>
+        <p>Das vueltas, piensas en mañana y amaneces cansado. A muchos nos pasa. Por eso armamos un ritual sencillo para bajar el ritmo.</p>
+        <img src="img/frasco.webp" alt="" width="772" height="468">
+      </div>
+    </div>
+  </section>
+
+  <section class="ritual" id="ritual" aria-label="El ritual en tres pasos">
+    <div class="ritual-stage mode-b edge" id="ritualStage">
+      <div class="shade"></div>
+      <div class="clock" id="clock">21:30<small>tu noche</small></div>
+      <div class="rlayout">
+        <div class="frame" id="rframe">
+          <video class="seqc rvid" id="ritualVid" muted playsinline preload="auto" aria-label="Mesa de noche: una mano toma una gomita del frasco Dormitas y después apaga la lámpara"></video>
+          <div class="nightfall" id="nightfall" aria-hidden="true"></div>
+          <span class="loading" id="ritualLoading">cargando la noche…</span>
+        </div>
+        <div class="rui">
+          <div class="panel">
+            <div class="steps">
+              <div class="step on"><span class="n">PASO 1 DE 3</span><h3>Una gomita, 30 minutos antes.</h3><p>Empieza con una. Magnesio, manzanilla y pasiflora con sabor rico.</p></div>
+              <div class="step"><span class="n">PASO 2 DE 3</span><h3>Celular boca abajo.</h3><p>Baja la luz y suelta la pantalla. Tu cuerpo entiende que el día se acabó.</p></div>
+              <div class="step"><span class="n">PASO 3 DE 3</span><h3>Y a descansar.</h3><p>Apagas la luz. Mañana empieza mejor cuando la noche fue tuya.</p></div>
+            </div>
+            <div class="bar"><button type="button" data-go="0" aria-label="Ir al paso 1"><i><b></b></i></button><button type="button" data-go="1" aria-label="Ir al paso 2"><i><b></b></i></button><button type="button" data-go="2" aria-label="Ir al paso 3"><i><b></b></i></button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block gutter" id="ingredientes">
+    <div class="wrap">
+      <div class="head"><span class="mono">Lo que lleva</span><h2>Tres ingredientes. Nada más.</h2><p>Toca cada tarjeta para leer más.</p></div>
+      <video class="loop ing-loop" data-h="video/ingredientes.mp4" data-v="video/ingredientes.mp4" muted playsinline preload="none" aria-label="Gomitas Dormitas cayendo junto al frasco, entre flores de manzanilla y pasiflora"></video>
+      <div class="ings">
+        <button class="ing" type="button" aria-label="Citrato de magnesio, toca para ver más"><div class="ing-in">
+          <div class="face front" style="--img:url(img/ing-magnesio.webp)"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="draw" d="M60 12 L101 36 L101 84 L60 108 L19 84 L19 36 Z"/><path class="draw" d="M60 30 L85 45 L85 75 L60 90 L35 75 L35 45 Z"/><path class="draw" d="M47 70 V50 L54 62 L60 50 V70 M66 60 a7 7 0 1 0 14 0 v8 a6 6 0 0 1 -10 4"/></svg><div><h3>Citrato de magnesio</h3><span class="tap">TOCA · VER MÁS</span></div></div>
+          <div class="face back"><p>Un mineral que tu cuerpo usa todos los días. Por eso es el ingrediente base de muchas rutinas de noche.</p></div>
+        </div></button>
+        <button class="ing" type="button" aria-label="Manzanilla, toca para ver más"><div class="ing-in">
+          <div class="face front" style="--img:url(img/ing-manzanilla.webp)"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="draw" cx="60" cy="60" r="12"/><g class="petals"></g><path class="draw" d="M60 72 C58 90 52 102 44 112"/></svg><div><h3>Manzanilla</h3><span class="tap">TOCA · VER MÁS</span></div></div>
+          <div class="face back"><p>La de la aromática de la abuela. Una planta de toda la vida en las noches colombianas.</p></div>
+        </div></button>
+        <button class="ing" type="button" aria-label="Pasiflora, toca para ver más"><div class="ing-in">
+          <div class="face front" style="--img:url(img/ing-pasiflora.webp)"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="draw" cx="60" cy="60" r="34"/><circle class="draw" cx="60" cy="60" r="9"/><g class="rays"></g></svg><div><h3>Pasiflora</h3><span class="tap">TOCA · VER MÁS</span></div></div>
+          <div class="face back"><p>La flor de la maracuyá y la granadilla, que en Colombia se da en cada patio. La usamos por su tradición en las rutinas de descanso.</p></div>
+        </div></button>
+      </div>
+    </div>
+  </section>
+
+  <section data-larga class="block gutter" id="gomita">
+    <div class="wrap gummy-zone">
+      <div class="stage3d" id="stage3d" role="img" aria-label="Gomita Dormitas en 3D: inclínala con el dedo para ver sus cristales de azúcar y menta, tócala para apretarla">
+        <canvas id="sugarFx" aria-hidden="true"></canvas>
+        <span class="hint3d mono">inclínala · apriétala</span>
+        <div class="squish" id="squish">
+          <div class="gummy-touch" id="gummyTouch">
+            <img class="gummy-img" id="gummyImg" src="img/gummy-dormitas.webp" alt="Gomita Dormitas verde menta y jade con cristales de azúcar y manzanilla" width="360" height="360" loading="eager" decoding="async">
+            <div class="gummy-glare" id="gummyGlare" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="shadow3d" id="shadow3d"></div>
+      </div>
+      <div>
+        <div class="head" style="margin-bottom:20px"><span class="mono">Así es</span><h2>Suave, con azúcar por fuera.</h2></div>
+        <video class="loop mano-loop" data-h="video/mano-h.mp4" data-v="video/mano-h.mp4" muted loop playsinline preload="none" aria-label="Una mano toma una gomita del frasco abierto"></video>
+        <div class="facts">
+          <div class="fact"><b>35</b><span>gomitas en el Pack Inicio: 30 más 5 de regalo</span></div>
+          <div class="fact"><b>1</b><span>para empezar, 30 minutos antes de dormir</span></div>
+          <div class="fact"><b>35</b><span>noches de ritual si tomas una por noche</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-larga class="block gutter" id="galeria" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><span class="mono">Tu noche, tu forma</span><h2>Cada quien tiene su ritual.</h2><p>Desliza o deja que pasen solas.</p></div>
+    </div>
+    <div class="carousel" id="carousel" aria-roledescription="carrusel">
+      <div class="track" id="track">
+        <figure class="card"><video data-src="video/gal-mujer.mp4" poster="img/gal-mujer.webp" muted loop playsinline preload="none" aria-label="Mujer en la cama tomando una gomita Dormitas"></video><figcaption>Después de la novela</figcaption></figure>
+        <figure class="card"><video data-src="video/gal-hombre.mp4" poster="img/gal-hombre.webp" muted loop playsinline preload="none" aria-label="Hombre leyendo en la cama con el frasco en la mesa de noche"></video><figcaption>Unas páginas y a dormir</figcaption></figure>
+        <figure class="card"><video data-src="video/gal-flatlay.mp4" poster="img/gal-flatlay.webp" muted loop playsinline preload="none" aria-label="Cama con el frasco abierto, gomitas, antifaz, libro y manzanilla"></video><figcaption>Todo listo en la cama</figcaption></figure>
+        <figure class="card"><video data-src="video/gal-ventana.mp4" poster="img/gal-ventana.webp" muted loop playsinline preload="none" aria-label="Frasco en la ventana con la ciudad de noche"></video><figcaption>La ciudad se apaga</figcaption></figure>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section data-larga class="block gutter" id="packs">
+    <div class="wrap">
+      <div class="head"><span class="mono">Elige tu pack</span><h2>¿Cuántas noches quieres?</h2><p>Mueve la barra o elige un pack. Todos llevan envío gratis.</p></div>
+      <div class="packs">
+        <div class="jars" id="jars" aria-hidden="true" style="position:relative">
+          <canvas id="giftCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4"></canvas>
+          <img src="img/frasco.webp" alt=""><img src="img/frasco.webp" alt=""><img src="img/frasco.webp" alt="">
+          <span class="gift" id="gift">+5 de regalo</span>
+        </div>
+        <div class="selector">
+          <div class="seg" role="group" aria-label="Packs">
+            <button type="button" data-p="0" aria-pressed="false">Inicio<small>1 FRASCO</small></button>
+            <button type="button" data-p="1" aria-pressed="true">Dúo<small>EL MÁS PEDIDO</small></button>
+            <button type="button" data-p="2" aria-pressed="false">Total<small>3 FRASCOS</small></button>
+          </div>
+          <label class="nights" for="nightsRange"><span class="mono" id="nightsLabel">70 noches</span><input id="nightsRange" type="range" min="0" max="2" step="1" value="1"></label>
+          <div class="price-row">
+            <span class="price" id="price">$149.000</span>
+            <div style="display:grid;gap:2px">
+              <span class="per" id="per">$2.129 / noche</span>
+              <span class="mono" id="perCompare" style="color:var(--glow);font-size:11px">Menos que un café en la panadería</span>
+            </div>
+          </div>
+          <span class="save" id="save">Ahorras $49.000 frente a comprar por separado</span>
+          <button class="btn" type="button" id="buy">Pedir Pack Dúo · $149.000</button>
+          <span class="mono" style="font-size:11px">Pagas al recibir · envío gratis de 3 a 5 días hábiles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block gutter" id="faq">
+    <div class="wrap" style="max-width:780px">
+      <div class="head"><span class="mono">Preguntas</span><h2>Lo que nos preguntan</h2></div>
+      <details><summary>¿Cuántas me tomo?</summary><p>Empieza con una, 30 minutos antes de dormir. La etiqueta dice hasta cuántas al día.</p></details>
+      <details><summary>¿Puedo tomarlas todos los días?</summary><p>Es parte de tu rutina de noche. Si estás en embarazo, en lactancia o tomas medicamentos, consulta antes con tu médico.</p></details>
+      <details><summary>¿Cuánto tarda en llegar?</summary><p>De 3 a 5 días hábiles, según tu ciudad. El envío es gratis.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Contraentrega: pagas en efectivo cuando recibes tu pedido.</p></details>
+    </div>
+  </section>
+
+  <section data-larga class="dawn" id="dawn">
+    <div class="dawn-stage gutter edge" id="dawnStage">
+      <canvas class="seqc" id="dawnCanvas" aria-hidden="true"></canvas>
+      <div class="dawn-copy" id="dawnCopy">
+        <span class="mono" style="color:#fff3e0">6:30 a. m.</span>
+        <h2>Buenos días.</h2>
+        <p>La noche fue tuya. Ahora sí, a empezar el día.</p>
+        <a class="btn" href="#packs">Empezar mi ritual</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CON OFERTA (solo en la versión corta): el frasco en la mesa de noche -->
+  <section data-corta class="block gutter zo-final" id="zoFinal" aria-label="Tu ritual en la mesa de noche: elige tu pack">
+    <div class="wrap">
+      <div class="head"><span class="mono">9:30 p. m. · antes de apagar la luz</span><h2>Esta noche, <em>en tu mesa de noche.</em></h2><p>Deja el frasco junto a la lámpara: una gomita 30 minutos antes y el celular boca abajo. Elige tu pack y te lo llevamos a la casa.</p></div>
+      <div class="zo-final-grid">
+        <div class="zo-jar">
+          <img src="img/frasco.webp" alt="Frasco de Dormitas con gomitas verdes" width="772" height="468" loading="lazy" decoding="async">
+          <span class="gift" data-zo-gift>2 frascos + 10 de regalo</span>
+        </div>
+        <div class="zo-buy">
+          <div class="zo-seg" role="radiogroup" aria-label="Pack de Dormitas" data-zo-seg></div>
+          <div class="price-row"><span class="price" data-zo-price>$149.000</span><span class="per" data-zo-per>$2.129 por noche · 70 noches</span></div>
+          <span class="save" data-zo-save>Ahorras $49.000 frente a dos packs Inicio</span>
+          <button class="btn" type="button" data-zo-buy><span data-zo-buytxt>Pedir Pack Dúo contraentrega · $149.000</span></button>
+          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+            <button class="zo-link" type="button" data-zo-cart>O agrégalo al carrito</button>
+            <a class="zo-wa-link" href="#" data-zo-final-wa>O pide por WhatsApp</a>
+          </div>
+          <span class="zo-buy-note">Envío gratis a toda Colombia · pagas al recibir · Registro sanitario INVIMA NSA-0582-2025</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="gutter"><div class="wrap">
+  <div data-zt-footer></div>
+</div></footer>
+
+<div data-larga class="buybar gutter" id="buybar"><div class="t"><span id="bbName">Pack Dúo · 70 noches</span><b id="bbPrice">$149.000</b></div><button type="button" class="btn" id="bbBuy">Pedir</button></div>
+<div data-corta class="zo-bar" id="zoBar" role="region" aria-label="Compra rápida"><div class="in"><a class="t" href="#packs" data-nav="packs"><b data-zo-name>Pack Dúo · $149.000</b><span>Envío gratis · pagas al recibir · <u>cambiar</u></span></a><button class="btn" type="button" data-quick="bar">Pedir contraentrega</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { AmbientSoundSynthesizer } from '../shared/utils/sound-synthesizer.js';
+import { mountShell, cart, directCheckout } from '../shared/components/site-shell.js';
+import { mountSceneTaps } from '../shared/components/scene-taps.js';
+import { mountOferta } from '../shared/components/oferta.js';
+import { mountSectionNav } from '../shared/components/section-nav.js';
+
+const nightActions = document.getElementById('nightActions');
+mountShell({ product: 'dormitas', immersive: ['#hero', '#thoughts', '#ritual', '#dawn'], actions: [...nightActions.children] });
+nightActions.remove();
+
+const CORTA = document.documentElement.dataset.version === 'corta';
+const shown = el => !!el && el.offsetParent !== null;
+
+const secnav = mountSectionNav({
+  after: '#hero',
+  skipTo: CORTA ? '#zoFinal' : '#packs',
+  sections: [
+    { id: 'thoughts', label: 'Sin parar', scene: true },
+    { id: 'ritual', label: 'El ritual', scene: true },
+    { id: 'ingredientes', label: 'Ingredientes' },
+    { id: 'gomita', label: 'La gomita' },
+    { id: 'galeria', label: 'Galería' },
+    { id: 'packs', label: 'Packs' },
+    { id: 'faq', label: 'Preguntas' },
+    { id: 'dawn', label: 'El amanecer', scene: true },
+    { id: 'zoFinal', label: 'Tu pedido' },
+  ],
+});
+
+// en la versión corta no hay sección de packs: los enlaces a los packs llevan a la oferta final
+const navTarget = id => shown(document.getElementById(id)) ? id : 'zoFinal';
+document.querySelectorAll('[data-nav]').forEach(a => { if (!shown(document.getElementById(a.dataset.nav))) a.setAttribute('href', '#zoFinal');
+  a.addEventListener('click', e => { if (!secnav) return; e.preventDefault(); secnav.go(navTarget(a.dataset.nav)); }); });
+
+/* Versión corta: el ritual avanza por toque en celular */
+if (CORTA) mountSceneTaps({ scene: '#ritual', stage: '#ritualStage', steps: [.12, .46, .8, .95] });   // gomita, celular, luz apagada, noche
+
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
+const lerp = (a,b,t) => a+(b-a)*t;
+const hex = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix = (a,b,t) => { const A=hex(a),B=hex(b); return `rgb(${A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')})`; };
+const cop = n => '$' + Math.round(n).toLocaleString('es-CO');
+const portrait = () => innerWidth < innerHeight;
+const DPR = Math.min(devicePixelRatio||1, 2);
+function sectionProgress(el){const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight));}
+
+/* ---------- Audio sintetizado ---------- */
+const soundSynth = new AmbientSoundSynthesizer();
+const soundBtn = $('#soundBtn'), soundTxt = $('#soundTxt');
+if (soundBtn) {
+  soundBtn.addEventListener('click', () => {
+    const isPlaying = soundSynth.toggle();
+    soundBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    soundBtn.setAttribute('aria-label', isPlaying ? 'Pausar sonido nocturno' : 'Activar sonido nocturno');
+    soundTxt.textContent = isPlaying ? 'Pausar' : 'Sonido';
+  });
+}
+
+/* ---------- Secuencias de fotogramas (nítidas al hacer scroll) ---------- */
+const MANIFEST = { amanecer:{h:71,v:71} };
+class Seq {
+  constructor(name, canvas, fit){ this.name=name; this.c=canvas; this.x=canvas.getContext('2d'); this.fit=fit||'cover'; this.frames=[]; this.ori=null; this.loaded=0; this.want=0; this.last=-1; }
+  load(){ const o=portrait()?'v':'h'; if(this.ori===o) return; this.ori=o; this.loaded=0; this.last=-1;
+    const n=MANIFEST[this.name][o]; this.frames=new Array(n);
+    const order=[]; for(let s=8;s>=1;s=Math.floor(s/2)){ for(let i=0;i<n;i+=s) if(!order.includes(i)) order.push(i); }
+    order.forEach(i=>{ const im=new Image(); im.decoding='async'; im.src=`frames/${this.name}-${o}/${String(i).padStart(3,'0')}.webp`; im.onload=()=>{this.loaded++; if(this.last<0) this.draw(this.want,true);}; this.frames[i]=im; });
+  }
+  size(){ const r=this.c.getBoundingClientRect(); const w=Math.round(r.width*DPR), h=Math.round(r.height*DPR); if(w&&h&&(this.c.width!==w||this.c.height!==h)){this.c.width=w;this.c.height=h;this.last=-1;} }
+  draw(k, force){ this.want=k; const n=this.frames.length; if(!n) return; let i=Math.round(clamp(k)*(n-1));
+    let j=i; for(let d=0; d<n; d++){ const a=this.frames[i-d], b=this.frames[i+d]; if(a&&a.complete&&a.naturalWidth){j=i-d;break;} if(b&&b.complete&&b.naturalWidth){j=i+d;break;} }
+    if(j===this.last && !force) return; const im=this.frames[j]; if(!im||!im.naturalWidth) return; this.size();
+    const W=this.c.width,H=this.c.height, s=(this.fit==='cover'?Math.max:Math.min)(W/im.naturalWidth,H/im.naturalHeight), w=im.naturalWidth*s, h=im.naturalHeight*s;
+    this.x.drawImage(im,(W-w)/2,(H-h)/2,w,h); this.last=j; }
+}
+
+/* ---------- Cielo ---------- */
+const SKY=[[0,'#2b2a5a','#f2a76b',0],[.08,'#141d45','#6b4f8a',.4],[.18,'#0a1128','#1a2350',1],[.82,'#060a1a','#0e1838',1],[.9,'#3b4a7a','#f2b880',.2],[1,'#ffe3b8','#fff3e0',0]];
+const sky=$('#sky'), starsC=$('#stars'), sc=starsC.getContext('2d'); let stars=[];
+function skyAt(p){for(let i=0;i<SKY.length-1;i++){const[p0,t0,b0,s0]=SKY[i],[p1,t1,b1,s1]=SKY[i+1];if(p<=p1){const t=clamp((p-p0)/(p1-p0));return[mix(t0,t1,t),mix(b0,b1,t),lerp(s0,s1,t)];}}const l=SKY.at(-1);return[l[1],l[2],l[3]];}
+function sizeCanvas(c){c.width=innerWidth*DPR;c.height=innerHeight*DPR;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';c.getContext('2d').setTransform(DPR,0,0,DPR,0,0);}
+function makeStars(){sizeCanvas(starsC);stars=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight*.85,r:Math.random()*1.3+.2,tw:Math.random()*6.28}));}
+function drawStars(t){sc.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){sc.globalAlpha=reduce?.8:.45+.55*Math.sin(t/900+s.tw);sc.fillStyle='#fff';sc.beginPath();sc.arc(s.x,s.y,s.r,0,6.28);sc.fill();}}
+
+/* ---------- Gomitas y pétalos flotantes ---------- */
+const fc=$('#floaters'), fx=fc.getContext('2d');
+function gummySprite(size){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');const r=size*.24,m=size*.08,w=size-2*m;g.beginPath();g.roundRect(m,m,w,w,r);const grd=g.createLinearGradient(0,0,size,size);grd.addColorStop(0,'rgba(214,248,170,.95)');grd.addColorStop(.55,'rgba(150,214,98,.92)');grd.addColorStop(1,'rgba(70,140,52,.95)');g.fillStyle=grd;g.fill();g.save();g.clip();for(let i=0;i<size*2.2;i++){g.fillStyle=`rgba(255,255,255,${Math.random()*.7+.2})`;const s=Math.random()*size*.025+.6;g.fillRect(Math.random()*size,Math.random()*size,s,s);}const hl=g.createRadialGradient(size*.32,size*.28,1,size*.32,size*.28,size*.4);hl.addColorStop(0,'rgba(255,255,255,.55)');hl.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=hl;g.fillRect(0,0,size,size);g.restore();return c;}
+function petalSprite(size){const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d');g.translate(size/2,size/2);for(let i=0;i<12;i++){g.rotate(Math.PI/6);g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.ellipse(0,-size*.26,size*.07,size*.2,0,0,6.28);g.fill();}g.fillStyle='#f2c230';g.beginPath();g.arc(0,0,size*.13,0,6.28);g.fill();return c;}
+const GS=gummySprite(140), PS=petalSprite(120); let floaters=[];
+function makeFloaters(){sizeCanvas(fc);const n=innerWidth<700?9:16;floaters=Array.from({length:n},(_,i)=>({kind:i%4===3?'p':'g',x:Math.random()*innerWidth,y:Math.random()*innerHeight*1.4,z:Math.random()*.8+.3,rot:Math.random()*6.28,vr:(Math.random()-.5)*.004,vy:-(Math.random()*.12+.04),sw:Math.random()*6.28}));}
+let mouseX=0,mouseY=0; addEventListener('pointermove',e=>{mouseX=e.clientX/innerWidth-.5;mouseY=e.clientY/innerHeight-.5;},{passive:true});
+function drawFloaters(t,scrollY,fade){fx.clearRect(0,0,innerWidth,innerHeight);if(fade<=.01)return;for(const f of floaters){if(!reduce){f.y+=f.vy*f.z*2;f.rot+=f.vr;if(f.y<-150){f.y=innerHeight+150;f.x=Math.random()*innerWidth;}}const px=f.x+Math.sin(t/2400+f.sw)*18*f.z-mouseX*40*f.z;const py=((f.y-scrollY*.35*f.z)%(innerHeight+300)+innerHeight+300)%(innerHeight+300)-150-mouseY*30*f.z;const s=(f.kind==='g'?62:46)*f.z;fx.save();fx.globalAlpha=fade*(.35+.55*f.z);fx.translate(px,py);fx.rotate(f.rot);if(f.z<.55)fx.filter='blur(2px)';fx.drawImage(f.kind==='g'?GS:PS,-s/2,-s/2,s,s);fx.restore();}}
+
+/* ---------- Pensamientos repartidos por toda la pantalla ---------- */
+const THOUGHTS=['¿y si mañana me cogen tarde?','el correo de las 7','¿pagué el recibo?','3:47 a. m.','la reunión del lunes','¿cerré la puerta?','una vuelta más','¿por qué dije eso?','faltan 5 horas','el trancón de mañana','¿le respondí a mi mamá?','mañana sí madrugo'];
+const SLOTS_H=[[.12,.18],[.42,.12],[.74,.2],[.2,.36],[.58,.32],[.86,.42],[.1,.56],[.4,.52],[.7,.6],[.24,.76],[.55,.82],[.84,.78]];
+const SLOTS_V=[[.5,.14],[.28,.22],[.7,.28],[.45,.34],[.25,.42],[.72,.46],[.5,.54],[.3,.62],[.68,.68],[.45,.74],[.3,.82],[.66,.88]];
+const layer=$('#thoughtLayer');
+const tEls=THOUGHTS.map((txt,i)=>{const s=document.createElement('span');s.className='thought';s.textContent=txt;s._i=i;s._j=(Math.random()-.5)*.05;s._d=i/THOUGHTS.length;layer.appendChild(s);return s;});
+function sizeThoughts(){const p=portrait();tEls.forEach(s=>{s._sz=p?Math.round(lerp(15,21,Math.random())):Math.round(lerp(20,32,Math.random()));s.style.fontSize=s._sz+'px';});}
+
+/* ---------- Ritual ---------- */
+const nightfall=$('#nightfall');
+const ritual=$('#ritual'), stage=$('#ritualStage'), steps=$$('.step'), bars=$$('.bar b'), clock=$('#clock'), loading=$('#ritualLoading');
+const rvid=$('#ritualVid'); let rT=0, rPrimed=false, rReady=false;
+rvid.addEventListener('loadeddata',()=>rReady=true);
+let rWant='';
+function ritualSrc(){ const src=`video/ritual-${portrait()?'v':'h'}.mp4`; if(rWant===src) return; rWant=src; rReady=false;
+  rvid.poster=src.replace('video/','img/').replace('.mp4','.webp');
+  const use=u=>{ if(rWant!==src) return; rvid.src=u; rvid.load(); };
+  fetch(src).then(r=>{ if(!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(b=>{ if(rvid._blob) URL.revokeObjectURL(rvid._blob); rvid._blob=URL.createObjectURL(b); use(rvid._blob); })
+    .catch(()=>use(src)); }
+function primeRitual(){ if(rPrimed || !rvid.getAttribute('src')) return; rPrimed=true; const p=rvid.play(); if(p) p.then(()=>rvid.pause()).catch(()=>{rPrimed=false;}); }
+['touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,primeRitual,{passive:true}));
+/* El video del ritual (2 MB) se pide cuando el cliente empieza a bajar o toca la página, no al abrirla. */
+let rGo=false; const ritualGo=()=>rGo||(rGo=scrollY>40);
+['touchstart','pointerdown','keydown','wheel'].forEach(ev=>addEventListener(ev,()=>{rGo=true;},{passive:true,once:true}));
+function scrubRitual(k){ if(!rvid.duration||rvid.readyState<1) return; const target=k*(rvid.duration-.05);
+  rT+= (target-rT)*(reduce?1:.22); if(Math.abs(rvid.currentTime-rT)>1/48 && !rvid.seeking) rvid.currentTime=rT; }
+function fmtTime(min){const h=Math.floor(min/60)%24,m=Math.floor(min%60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
+const ritualTime = rp => rp<.34 ? rp/.34*.4 : rp<.67 ? .4+(rp-.34)/.33*.22 : .62+(rp-.67)/.33*.38;
+let lastStepIdx = -1;
+$$('.bar button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.go;scrollTo({top:ritual.offsetTop+(ritual.offsetHeight-innerHeight)*((i+.5)/3),behavior:reduce?'auto':'smooth'});}));
+
+/* ---------- Amanecer ---------- */
+const dawn=$('#dawn'), dawnStage=$('#dawnStage'), dcopy=$('#dawnCopy'); const dseq=new Seq('amanecer',$('#dawnCanvas'),'cover');
+
+/* ---------- Videos en bucle ---------- */
+const loops=$$('video[data-h]');
+function pickLoopSrc(v){ const src=portrait()?v.dataset.v:v.dataset.h; if(v.getAttribute('src')!==src){ v.src=src; v.poster=src.replace('video/','img/').replace('.mp4','.webp'); } }
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target; if(e.isIntersecting){ if(v.dataset.h) pickLoopSrc(v); else if(!v.src) v.src=v.dataset.src; if(v.ended) v.currentTime=0; v.play().catch(()=>{}); } else v.pause();}),{threshold:.25});
+loops.forEach(v=>vio.observe(v));
+
+/* ---------- Bucle principal ---------- */
+const heroJar=$('#heroJar'), thoughts=$('#thoughts'), calm=$('#calm'), buybar=$('#buybar'), insomnia=$('#insomnia'), finalSec=$('#zoFinal');
+const moonArc=$('#moonArc'), moonClock=$('#moonClock');
+function edge(sec, el, top, bot){ const r=sec.getBoundingClientRect();
+  const ft=top?clamp(r.top/innerHeight)*45:0, fb=bot?clamp((innerHeight-r.bottom)/innerHeight)*45:0, k=ft.toFixed(1)+'|'+fb.toFixed(1);
+  if(el._edge===k) return; el._edge=k; el.style.setProperty('--ft',ft.toFixed(1)+'%'); el.style.setProperty('--fb',fb.toFixed(1)+'%'); }
+const near = el => { const r=el.getBoundingClientRect(); return r.top < innerHeight*2.5 && r.bottom > -innerHeight; };
+const inside = el => { const r=el.getBoundingClientRect(); return r.top < innerHeight*.5 && r.bottom > innerHeight*.5; };
+function frame(t){
+  const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+  // en la versión corta no están los pensamientos ni el amanecer: el cielo se ancla en el ritual y en el final
+  const ya=shown(thoughts)?thoughts.offsetTop:ritual.offsetTop, yb=shown(dawn)?dawn.offsetTop:finalSec.offsetTop;
+  // en la versión corta no hay amanecer: el cielo se queda de noche hasta el final, para que las preguntas se lean
+  const p = CORTA ? (y<ya ? y/ya*.18 : .18+clamp((y-ya)/Math.max(1,max-ya))*.4)
+          : y<ya ? y/ya*.18 : y<yb ? .18+(y-ya)/(yb-ya)*.64 : .82+clamp((y-yb)/Math.max(1,max-yb))*.18;
+  const [top,bot,st]=skyAt(p); sky.style.background=`linear-gradient(${top},${bot})`;
+  starsC.style.opacity=st; if(st>.01) drawStars(t);
+  const hp=clamp(y/innerHeight); heroJar.style.transform=`translateY(${hp*120}px) scale(${1-hp*.25}) rotate(${hp*-6}deg)`; heroJar.style.opacity=1-hp*.8;
+  const dr=(shown(dawn)?dawn:finalSec).getBoundingClientRect(); drawFloaters(t,y,clamp(dr.top/innerHeight));
+
+  // Actualizar widget de luna en la barra superior
+  if (moonClock) moonClock.textContent = fmtTime(21*60 + 30 + p * 540);
+  if (moonArc) {
+    const rx = Math.abs(Math.cos(p * Math.PI) * 9);
+    const sweep = p > 0.5 ? 1 : 0;
+    moonArc.setAttribute('d', `M12 3 A9 9 0 0 1 12 21 A${rx.toFixed(1)} 9 0 0 ${sweep} 12 3 Z`);
+  }
+
+  // Pensamientos (solo en la versión larga)
+  if(shown(thoughts)){
+  const tr=thoughts.getBoundingClientRect();
+  const enter=clamp(1-tr.top/innerHeight); const tp=sectionProgress(thoughts);
+  const ck=clamp((tp-.55)/.2);
+  insomnia.style.opacity=(enter*enter*(1-ck*.5)).toFixed(3); insomnia.style.transform=`scale(${1.06-tp*.06})`;
+  const slots=portrait()?SLOTS_V:SLOTS_H;
+  tEls.forEach(s=>{ const [sx,sy]=slots[s._i%slots.length];
+    const appear=clamp((enter-.35-s._d*.4)/.15);
+    const gone=clamp((tp-.12-s._d*.38)/.18);
+    const jit=reduce?0:Math.sin(t/320+s._i*3)*(1-gone)*2.5;
+    const w=s.offsetWidth, x=clamp((sx+s._j)*innerWidth-w/2, 12, innerWidth-w-12);
+    s.style.transform=`translate(${x+jit}px,${sy*innerHeight-s.offsetHeight/2-gone*30}px)`;
+    s.style.opacity=(appear*(1-gone)).toFixed(3); s.style.filter=`blur(${(gone*8).toFixed(1)}px)`; });
+  calm.style.opacity=ck; calm.style.transform=`translateY(${(1-ck)*24}px)`;
+  edge(thoughts, insomnia, true, true);
+  }
+
+  edge(ritual, stage, true, true); if(shown(dawn)) edge(dawn, dawnStage, true, false);
+
+  // Ritual
+  if(near(ritual)){ if(ritualGo()) ritualSrc(); const rp=sectionProgress(ritual); const idx=Math.min(2,Math.floor(rp*3));
+    if (idx !== lastStepIdx) {
+      if (idx === 2) soundSynth.playSoftClick();
+      lastStepIdx = idx;
+    }
+    steps.forEach((s,i)=>s.classList.toggle('on',i===idx)); bars.forEach((b,i)=>b.style.transform=`scaleX(${clamp(rp*3-i)})`);
+    clock.firstChild.nodeValue=fmtTime(21*60+30+rp*55);
+    scrubRitual(ritualTime(rp));
+    nightfall.style.opacity = portrait() ? clamp((rp-.78)/.18).toFixed(3) : 0;
+    loading.style.opacity=rReady?0:1; }
+
+  // Amanecer
+  if(shown(dawn) && near(dawn)){ dseq.load(); const dp=sectionProgress(dawn); dseq.draw(dp); const dk=clamp((dp-.45)/.3); dcopy.style.opacity=dk; dcopy.style.transform=`translateY(${(1-dk)*24}px)`; }
+
+  if(!CORTA) buybar.classList.toggle('show', y>innerHeight*.9 && !inside(thoughts) && !inside(ritual) && !inside(dawn));
+  requestAnimationFrame(frame);
+}
+let lastOri=portrait();
+function resize(){ makeStars(); makeFloaters(); sizeThoughts(); const o=portrait(); if(o!==lastOri){ lastOri=o; dseq.ori=null; loops.forEach(v=>{ if(!v.paused) pickLoopSrc(v); }); } dseq.last=-1; }
+addEventListener('resize',resize); resize(); requestAnimationFrame(frame);
+
+/* ---------- Ingredientes con efecto Tilt 3D ---------- */
+const NS='http://www.w3.org/2000/svg', petals=$('.petals'), rays=$('.rays');
+for(let i=0;i<12;i++){const e=document.createElementNS(NS,'ellipse');e.setAttribute('class','draw');e.setAttribute('cx','60');e.setAttribute('cy','34');e.setAttribute('rx','5');e.setAttribute('ry','13');e.setAttribute('transform',`rotate(${i*30} 60 60)`);petals.appendChild(e);}
+for(let i=0;i<36;i++){const a=i*10*Math.PI/180;const l=document.createElementNS(NS,'path');l.setAttribute('class','draw');l.setAttribute('d',`M${60+Math.cos(a)*14} ${60+Math.sin(a)*14} L${60+Math.cos(a)*(30+(i%2)*14)} ${60+Math.sin(a)*(30+(i%2)*14)}`);rays.appendChild(l);}
+$$('.draw').forEach(p=>{try{p.style.setProperty('--len',Math.ceil(p.getTotalLength()))}catch(e){}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}}),{threshold:.35});
+$$('.ing').forEach(b=>{
+  io.observe(b);
+  b.addEventListener('click',()=>b.classList.toggle('flip'));
+  b.addEventListener('pointermove',e=>{
+    const r=b.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    b.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${-y*14}deg) scale3d(1.02,1.02,1.02)`;
+  });
+  b.addEventListener('pointerleave',()=>{b.style.transform='';});
+});
+
+/* ---------- Gomita 3D ---------- */
+const tex=document.createElement('canvas');tex.width=tex.height=220;const tg=tex.getContext('2d');
+for(let i=0;i<1100;i++){tg.fillStyle=`rgba(255,255,255,${Math.random()*.8+.2})`;const s=Math.random()*2.6+.6;tg.fillRect(Math.random()*220,Math.random()*220,s,s);}
+const cube=$('#cube'), st3=$('#stage3d'), squish=$('#squish'), shadow=$('#shadow3d'), fxC=$('#sugarFx'), fxX=fxC.getContext('2d');
+cube.style.setProperty('--sugar',`url(${tex.toDataURL()})`);
+let rx=-18, ry=32, vx=0, vy=0, dragging=false, moved=0, lx=0, ly=0, idle=0, grains=[];
+st3.addEventListener('pointerdown',e=>{dragging=true;moved=0;lx=e.clientX;ly=e.clientY;try{st3.setPointerCapture(e.pointerId);}catch(_){}});
+st3.addEventListener('pointermove',e=>{ const r=st3.getBoundingClientRect(); cube.style.setProperty('--lx',`${((e.clientX-r.left)/r.width*100).toFixed(0)}%`); cube.style.setProperty('--ly',`${((e.clientY-r.top)/r.height*100).toFixed(0)}%`);
+  if(!dragging)return; vy=(e.clientX-lx)*.5;vx=-(e.clientY-ly)*.5;ry+=vy;rx+=vx;moved+=Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly);lx=e.clientX;ly=e.clientY;idle=0;});
+st3.addEventListener('pointerup',e=>{dragging=false; if(moved<6) poke(e);});
+st3.addEventListener('pointercancel',()=>dragging=false);
+function poke(e){ squish.classList.add('down'); setTimeout(()=>squish.classList.remove('down'),130); try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+  const r=st3.getBoundingClientRect(); const cx=r.width/2, cy=r.height/2;
+  for(let i=0;i<46;i++){const a=Math.random()*6.28, v=Math.random()*4+2; grains.push({x:cx+Math.cos(a)*40,y:cy+Math.sin(a)*40,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,s:Math.random()*2.4+1});} }
+(function spin(){ if(!dragging){vx*=.94;vy*=.94;rx+=vx;ry+=vy+(reduce?0:(idle++>60?.25:0));}
+  cube.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`; shadow.style.transform=`scaleX(${1+Math.sin(ry/40)*.08})`;
+  const r=st3.getBoundingClientRect(); if(fxC.width!==Math.round(r.width*DPR)){fxC.width=r.width*DPR;fxC.height=r.height*DPR;fxX.setTransform(DPR,0,0,DPR,0,0);}
+  fxX.clearRect(0,0,r.width,r.height); grains=grains.filter(g=>g.life>0); for(const g of grains){g.x+=g.vx;g.y+=g.vy;g.vy+=.18;g.life-=.02;fxX.globalAlpha=Math.max(0,g.life);fxX.fillStyle='#fff';fxX.fillRect(g.x,g.y,g.s,g.s);}
+  requestAnimationFrame(spin); })();
+
+/* ---------- Carrusel ---------- */
+const track=$('#track'), cards=$$('.card'), dotsBox=$('#dots'), car=$('#carousel'); let cur=0, timer=null, startX=null, dx=0;
+cards.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`Ver ${i+1} de ${cards.length}`);b.addEventListener('click',()=>{go(i);restart();});dotsBox.appendChild(b);});
+let carVis=false;
+function trackOff(c){ const first=cards[0], last=cards[cards.length-1]; const span=last.offsetLeft+last.offsetWidth-first.offsetLeft-car.clientWidth; if(span<=0) return span/2; return clamp(c.offsetLeft-first.offsetLeft+c.offsetWidth/2-car.clientWidth/2,0,span)+first.offsetLeft; }
+function go(i){ cur=(i+cards.length)%cards.length; const c=cards[cur]; const off=trackOff(c); track.style.transform=`translateX(${-off}px)`;
+  cards.forEach((k,j)=>{k.classList.toggle('on',j===cur); const v=k.querySelector('video'); if(j===cur && carVis){ if(!v.getAttribute('src')) v.src=v.dataset.src; v.play().catch(()=>{}); } else v.pause();});
+  $$('#dots button').forEach((b,j)=>b.setAttribute('aria-current',j===cur)); }
+function restart(){ clearInterval(timer); if(!reduce) timer=setInterval(()=>{ const r=car.getBoundingClientRect(); if(r.top<innerHeight*.8 && r.bottom>innerHeight*.2) go(cur+1); }, 5200); }
+car.addEventListener('pointerdown',e=>{startX=e.clientX;dx=0;track.style.transition='none';});
+addEventListener('pointermove',e=>{if(startX===null)return;dx=e.clientX-startX;const off=trackOff(cards[cur]);track.style.transform=`translateX(${-off+dx}px)`;},{passive:true});
+addEventListener('pointerup',()=>{if(startX===null)return;track.style.transition='';startX=null; if(Math.abs(dx)>50) go(cur+(dx<0?1:-1)); else go(cur); restart();});
+new IntersectionObserver(([e])=>{ const was=carVis; carVis=e.isIntersecting; go(cur); if(carVis&&!was) restart(); },{rootMargin:'200px 0px'}).observe(car);
+addEventListener('resize',()=>go(cur)); go(2); restart();
+
+/* ---------- Lluvia de Regalo Canvas ---------- */
+const giftC = $('#giftCanvas'), giftX = giftC ? giftC.getContext('2d') : null;
+let giftParticles = [], giftRaf = null;
+function showerGifts(amount) {
+  if (!giftC) return;
+  const r = giftC.getBoundingClientRect();
+  giftC.width = r.width * DPR;
+  giftC.height = r.height * DPR;
+  giftX.setTransform(DPR, 0, 0, DPR, 0, 0);
+  for (let i = 0; i < amount * 3; i++) {
+    giftParticles.push({
+      x: r.width * 0.72 + (Math.random() - 0.5) * 50,
+      y: r.height * 0.12 + (Math.random() - 0.5) * 20,
+      vx: (Math.random() - 0.5) * 4,
+      vy: -(Math.random() * 2.5 + 0.8),
+      life: 1.0,
+      rot: Math.random() * 6.28,
+      vrot: (Math.random() - 0.5) * 0.1,
+      s: Math.random() * 6 + 4
+    });
+  }
+  if (!giftRaf) giftRaf = requestAnimationFrame(renderGifts);
+}
+function renderGifts() {
+  if (!giftC) return;
+  const r = giftC.getBoundingClientRect();
+  giftX.clearRect(0, 0, r.width, r.height);
+  giftParticles = giftParticles.filter(p => p.life > 0);
+  for (const p of giftParticles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.16;
+    p.rot += p.vrot;
+    p.life -= 0.016;
+    giftX.save();
+    giftX.globalAlpha = Math.max(0, p.life);
+    giftX.translate(p.x, p.y);
+    giftX.rotate(p.rot);
+    giftX.fillStyle = '#c9f59a';
+    giftX.beginPath();
+    giftX.roundRect(-p.s/2, -p.s/2, p.s, p.s, 2);
+    giftX.fill();
+    giftX.restore();
+  }
+  if (giftParticles.length > 0) {
+    giftRaf = requestAnimationFrame(renderGifts);
+  } else {
+    giftRaf = null;
+  }
+}
+
+/* ---------- Packs (el botón del hero; en la versión corta también el final y su barra comparten el pack elegido) ---------- */
+const oferta = mountOferta({ sku: 'dormitas', unidad: ['noche', 'noches'], onSelect: i => setPack(i) });
+const PACKS=[{n:'Inicio',f:1,g:5,p:99000,save:0},{n:'Dúo',f:2,g:10,p:149000,save:49000},{n:'Total',f:3,g:15,p:199000,save:98000}];
+const jars=$$('#jars img'), segB=$$('.seg button'), range=$('#nightsRange');
+let curP=149000, selectedPackIndex=1, tweenRaf=null;
+function animateNum(el,to){
+  if (tweenRaf) cancelAnimationFrame(tweenRaf);
+  const from=curP; curP=to;
+  if (reduce) { el.textContent=cop(to); return; }
+  const t0=performance.now();
+  (function s(t){
+    const k=clamp((t-t0)/180);
+    const val=Math.round(lerp(from,to,1-Math.pow(1-k,3)));
+    el.textContent=cop(val);
+    if(k<1) {
+      tweenRaf=requestAnimationFrame(s);
+    } else {
+      tweenRaf=null;
+    }
+  })(t0);
+}
+function setPack(i){
+  selectedPackIndex = i;
+  const k=PACKS[i], nights=k.f*30+k.g;
+  const finalPrice = k.p;
+
+  segB.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));range.value=i;
+  jars.forEach((im,j)=>{const on=j<k.f,off=(j-(k.f-1)/2);im.style.opacity=on?1:0;im.style.transform=on?`translateX(${off*38}%) translateY(${Math.abs(off)*-4}%) scale(${1-Math.abs(off)*.12})`:'translateY(30%) scale(.7)';im.style.zIndex=on?10-Math.abs(off)*2:0;});
+  $('#gift').textContent=`+${k.g} de regalo`;$('#nightsLabel').textContent=`${nights} noches`;
+  animateNum($('#price'),finalPrice);
+  $('#per').textContent=`${cop(finalPrice/nights)} / noche`;
+  const perComp = $('#perCompare');
+  if (perComp) perComp.textContent = (finalPrice / nights < 2000) ? 'Menos de lo que cuesta un dulce' : 'Menos que un café en la panadería';
+
+  const totalSave = k.save || 0;
+  $('#save').textContent=totalSave?`Ahorras ${cop(totalSave)} frente a comprar por separado`:'Para empezar tu ritual';
+  $('#buy').textContent=`Pedir Pack ${k.n} · ${cop(finalPrice)}`;
+  $('#bbName').textContent=`Pack ${k.n} · ${nights} noches`;
+  $('#bbPrice').textContent=cop(finalPrice);
+  oferta.set(i);
+}
+
+segB.forEach(b=>b.addEventListener('click',()=>{
+  setPack(+b.dataset.p);
+  showerGifts(PACKS[+b.dataset.p].g);
+}));
+range.addEventListener('input',()=>{
+  setPack(+range.value);
+  showerGifts(PACKS[+range.value].g);
+});
+/* Compra: directo al checkout contraentrega (shared/components/site-shell.js) */
+const buyNow = () => directCheckout({ sku: 'dormitas', pack: selectedPackIndex, segundo: selectedPackIndex === 1 ? oferta.getSegundo() : '' });
+$('#buy').addEventListener('click', buyNow);
+$('#bbBuy').addEventListener('click', buyNow);
+
+setPack(1);
+})();
+</script>
+</body>
+</html>

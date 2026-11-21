@@ -1,0 +1,124 @@
+/* ==========================================================================
+   ZANTIA MASTER THEME TOKENS (theme-system.css)
+   ========================================================================== */
+
+:root {
+  /* Escala Tipográfica Universal */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Consolas, monospace;
+
+  /* Elevaciones, Superficies y Bordes */
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --panel-blur: blur(14px);
+  --ease-squish: cubic-bezier(0.3, 1.8, 0.5, 1);
+  --ease-smooth: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Tokens de Contraste Adaptativo WCAG 2.1 AA */
+  --ink-adaptive: #ffffff;
+  --ink-shade: #0a0f1a;
+  --scrim-bg: rgba(10, 15, 26, 0.45);
+  --scrim-blur: blur(8px);
+}
+
+/* 1. DORMITAS: Noche Profunda, Sueño & Manzana Verde */
+body[data-theme="dormitas"] {
+  --ink: #eef1ff;
+  --ink-adaptive: #eef1ff;
+  --ink-shade: #060a1a;
+  --ink-soft: #b9c0dc;
+  --ink-dim: #8189ad;
+  --surface-deep: #060a1a;
+  --surface-night: #0a1128;
+  --accent-glow: #c9f59a;
+  --accent-botanical: #7fbf8f;
+  --panel-bg: rgba(255, 255, 255, 0.06);
+  --panel-border: rgba(255, 255, 255, 0.14);
+
+  /* Gomita 3D Verde Manzana */
+  --gummy-base: rgba(168, 224, 122, 0.74);
+  --gummy-core-center: rgba(200, 240, 150, 0.95);
+  --gummy-core-edge: rgba(100, 175, 70, 0.95);
+  --gummy-shadow: rgba(168, 224, 122, 0.40);
+  --gummy-particle-color: #ffffff;
+}
+
+/* 2. TURBOMITAS: Energía Limpia, Oro Solar & Ámbar */
+body[data-theme="turbomitas"] {
+  --ink: #fff7ed;
+  --ink-adaptive: #fff7ed;
+  --ink-shade: #1c0f05;
+  --ink-soft: #fed7aa;
+  --ink-dim: #9a6534;
+  --surface-deep: #1c0f05;
+  --surface-night: #2b180a;
+  --accent-glow: #ffbe3b;
+  --accent-botanical: #ea580c;
+  --panel-bg: rgba(255, 255, 255, 0.08);
+  --panel-border: rgba(254, 215, 170, 0.18);
+
+  /* Gomita 3D Ámbar Solar */
+  --gummy-base: rgba(245, 158, 11, 0.76);
+  --gummy-core-center: rgba(254, 240, 138, 0.98);
+  --gummy-core-edge: rgba(217, 119, 6, 0.95);
+  --gummy-shadow: rgba(245, 158, 11, 0.45);
+  --gummy-particle-color: #ffe699;
+}
+
+/* 3. ARMONITAS: Colágeno, Tocador & Rosa Nacarado */
+body[data-theme="armonitas"] {
+  --ink: #fdf2f8;
+  --ink-adaptive: #fdf2f8;
+  --ink-shade: #160a16;
+  --ink-soft: #fbcfe8;
+  --ink-dim: #9d6888;
+  --surface-deep: #160a16;
+  --surface-night: #241124;
+  --accent-glow: #f472b6;
+  --accent-botanical: #c084fc;
+  --panel-bg: rgba(255, 255, 255, 0.07);
+  --panel-border: rgba(251, 207, 232, 0.16);
+
+  /* Gomita 3D Frambuesa Nacarada */
+  --gummy-base: rgba(217, 70, 239, 0.72);
+  --gummy-core-center: rgba(244, 114, 182, 0.95);
+  --gummy-core-edge: rgba(162, 28, 175, 0.95);
+  --gummy-shadow: rgba(217, 70, 239, 0.40);
+  --gummy-particle-color: #ffd6f0;
+}
+
+/* 4. SPIRUBITAS: Digestión, Menta & Esmeralda Fresca */
+body[data-theme="spirubitas"] {
+  --ink: #f0fdf4;
+  --ink-adaptive: #f0fdf4;
+  --ink-shade: #051a14;
+  --ink-soft: #bbf7d0;
+  --ink-dim: #5e8f72;
+  --surface-deep: #051a14;
+  --surface-night: #0b2920;
+  --accent-glow: #34d399;
+  --accent-botanical: #10b981;
+  --panel-bg: rgba(255, 255, 255, 0.06);
+  --panel-border: rgba(187, 247, 208, 0.15);
+
+  /* Gomita 3D Verde Esmeralda Acuática */
+  --gummy-base: rgba(16, 185, 129, 0.75);
+  --gummy-core-center: rgba(110, 231, 183, 0.95);
+  --gummy-core-edge: rgba(4, 120, 87, 0.95);
+  --gummy-shadow: rgba(16, 185, 129, 0.40);
+  --gummy-particle-color: #d1fae5;
+}
+
+/* ==========================================================================
+   Scrims de Contraste Adaptativo WCAG 2.1 AA
+   ========================================================================== */
+.scrim-contrast,
+.card-content,
+.thought-bubble,
+.scene-description {
+  background: var(--scrim-bg, rgba(10, 15, 26, 0.45));
+  backdrop-filter: var(--scrim-blur, blur(8px));
+  -webkit-backdrop-filter: var(--scrim-blur, blur(8px));
+  border-radius: var(--radius-card);
+}
