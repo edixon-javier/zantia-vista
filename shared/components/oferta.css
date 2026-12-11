@@ -31,6 +31,11 @@
 .zo-hero-actions .btn{width:100%;min-height:50px;font-size:16px;justify-content:center}
 .zo-wa-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--zo-soft);text-decoration:none;min-height:36px}
 .zo-wa-link:hover{color:var(--zo-ink);text-decoration:underline}
+.zo-version-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:fit-content;margin:2px auto 0;padding:6px 14px;min-height:36px;border-radius:999px;border:1px solid var(--zo-line);background:var(--zo-card);color:var(--zo-soft);font:500 12.5px/1.2 var(--f-mono,monospace);letter-spacing:.04em;text-decoration:none;transition:border-color .2s,color .2s,background-color .2s}
+.zo-version-link:hover{color:var(--zo-ink);border-color:var(--zo-accent)}
+.zo-version-link:focus-visible{outline:2px solid var(--zo-accent);outline-offset:2px}
+.zo-version-link--pill{margin:4px 0 0}
+.zo-version-link--back{margin:10px 0 0}
 .zo-trust-badges{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:4px;font-size:12.5px;color:var(--zo-soft)}
 .zo-trust-badges span{display:inline-flex;align-items:center;gap:6px}
 .zo-trust-badges svg{width:14px;height:14px;color:var(--zo-accent)}

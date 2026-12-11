@@ -71,6 +71,42 @@ export function mountOferta({ sku, unidad = ['día', 'días'], inicial = 1, onSe
     quickOrder({ sku, pack: sel, segundo: getSegundo() });
   }));
 
+  // Botón discreto para alternar entre versión corta (default) y experiencia completa (?v=larga)
+  const buildVersionUrl = toLong => {
+    const u = new URL(location.href);
+    if (toLong) u.searchParams.set('v', 'larga');
+    else u.searchParams.delete('v');
+    u.hash = '';
+    return u.pathname + (u.search ? u.search : '');
+  };
+  if (isCorta) {
+    const heroActs = $('#zoHeroCtaCorta .zo-hero-actions');
+    if (heroActs && !heroActs.querySelector('.zo-version-link')) {
+      const a = document.createElement('a');
+      a.className = 'zo-version-link';
+      a.href = buildVersionUrl(true);
+      a.innerHTML = '<span>Ver experiencia completa</span><span aria-hidden="true">→</span>';
+      heroActs.appendChild(a);
+    }
+    const finBuy = $('#zoFinal .zo-buy');
+    if (finBuy && !finBuy.querySelector('.zo-version-link')) {
+      const a = document.createElement('a');
+      a.className = 'zo-version-link zo-version-link--pill';
+      a.href = buildVersionUrl(true);
+      a.innerHTML = '<span>Ver experiencia completa</span><span aria-hidden="true">→</span>';
+      finBuy.appendChild(a);
+    }
+  } else {
+    const heroLarga = $('#zoHeroCta')?.parentElement;
+    if (heroLarga && !heroLarga.querySelector('.zo-version-link')) {
+      const a = document.createElement('a');
+      a.className = 'zo-version-link zo-version-link--back';
+      a.href = buildVersionUrl(false);
+      a.innerHTML = '<span aria-hidden="true">←</span><span>Ver versión rápida</span>';
+      heroLarga.appendChild(a);
+    }
+  }
+
   // oferta corta intermedia: 3 packs
   $$('[data-zo-packs]').forEach(box => PACKS.forEach((p, i) => {
     const d = dias(p), b = document.createElement('button');

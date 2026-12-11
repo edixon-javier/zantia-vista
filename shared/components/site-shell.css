@@ -318,6 +318,9 @@ button.zt-action:hover,a.zt-action:hover{background:rgba(255,255,255,.1)}
 .zt-done__ic svg{width:28px;height:28px}
 .zt-done__t{margin:0;font-family:var(--zt-f-display);font-variation-settings:"SOFT" 100;font-size:24px;line-height:1.2}
 .zt-pending{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(255,190,90,.1);border:1px solid rgba(255,190,90,.4)}
+.zt-demo-note{padding:12px 14px;border-radius:14px;background:rgba(201,245,154,.08);border:1px solid rgba(201,245,154,.3);margin-bottom:10px}
+.zt-demo-note p{margin:0;font-size:13px;line-height:1.45;color:var(--zt-ink-soft)}
+.zt-demo-note b{color:var(--zt-ink)}
 .zt-pending svg{flex:none;width:22px;height:22px;color:#ffc56b}
 .zt-pending p{margin:0;font-size:14px;color:var(--zt-ink-soft)}
 .zt-pending b{color:#ffd79a}

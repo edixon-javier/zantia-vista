@@ -1,12 +1,23 @@
 <!DOCTYPE html>
 <html lang="es-CO">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Turbomitas · La jornada</title>
+<title>Turbomitas · Arranca</title>
 <meta name="description" content="Turbomitas de Zantia: una gomita con agua al despertar, con cúrcuma, jengibre, cafeína de café y colágeno. Acompaña tu arranque de 6:00 a 18:00.">
 <meta name="theme-color" content="#04060e">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://zantia-vista.levelmomentum.com/landing-turbomitas/index.html">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Zantia Colombia">
+<meta property="og:url" content="https://zantia-vista.levelmomentum.com/landing-turbomitas/index.html">
+<meta property="og:title" content="Turbomitas · Arranca el Día | Zantia">
+<meta property="og:description" content="Cúrcuma, jengibre, café verde y colágeno en una gomita para acompañar tu primer tinto del día.">
+<meta property="og:image" content="https://zantia-vista.levelmomentum.com/img/og-banner-dormitas-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turbomitas · Arranca el Día | Zantia">
+<meta name="twitter:description" content="Cúrcuma, jengibre, café verde y colágeno en gomita masticable. Envío gratis y pago contraentrega.">
+<meta name="twitter:image" content="https://zantia-vista.levelmomentum.com/img/og-banner-dormitas-1200x630.jpg">
 <!-- Favicons Oficiales y PWA -->
 <link rel="icon" type="image/x-icon" href="../favicon.ico?v=4">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=4">
@@ -18,15 +29,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Manrope:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../shared/components/site-shell.css">
 <link rel="stylesheet" href="../shared/components/section-nav.css">
-<link rel="stylesheet" href="../shared/components/scene-taps.css">
 <link rel="stylesheet" href="../shared/components/oferta.css">
-<!-- Versión corta para anuncios: ?v=corta (hero, jornada, ingredientes, oferta y preguntas). Sin parámetro: versión larga con historia. -->
-<script>if (/[?&]v=corta\b/.test(location.search)) document.documentElement.dataset.version = 'corta';</script>
-<link rel="preload" as="image" href="img/hero-arranque-h.webp" media="(orientation: landscape)">
-<link rel="preload" as="image" href="img/hero-arranque-v.webp" media="(orientation: portrait)">
+<!-- Versión corta por defecto (hero, jornada, ingredientes, oferta y preguntas). Con ?v=larga: experiencia extendida con historia completa. -->
+<script>if (!/[?&]v=larga\b/.test(location.search)) document.documentElement.dataset.version = 'corta';</script>
+<link rel="preload" as="image" href="img/hero-gomita-h.webp" media="(orientation: landscape)">
+<link rel="preload" as="image" href="img/hero-gomita-m.webp" media="(orientation: portrait)">
 <style>
-/* Turbomitas v4 · "La jornada". Un cielo fijo que va de las 5:58 a la última luz.
-   Escenas fijas (tintos, jornada, remate) con máscara .edge para entrar y salir sin cortes. */
+/* Turbomitas v5 · "Arranca". Hero con la gomita y el agua; el tinto número tres; cómo se toma; cuatro orígenes.
+   La única escena fija es el remate, con máscara .edge para entrar y salir sin cortes. */
 :root{
   --orange:#e8521a; --orange-deep:#c2410c; --amber:#ffbe3b; --sun:#ffe7a3;
   --ink:#fff6ec; --ink-soft:#f0d3bb; --ink-dim:#b48d72;
@@ -70,157 +80,134 @@ p{margin:0}
 .btn.ghost:hover{background:rgba(255,255,255,.16);box-shadow:none}
 .light .btn.ghost{background:rgba(255,255,255,.55)}
 
-/* ---------- 1 · HERO 5:58 ---------- */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate}
-.hero-bg{position:absolute;inset:0;z-index:-2}
-.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(var(--hb,.62)) saturate(.9);transform:scale(var(--hs,1.06));will-change:transform,filter}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  radial-gradient(70% 55% at 78% 22%,rgba(255,170,90,var(--hl,.22)),transparent 70%),
-  linear-gradient(180deg,rgba(4,6,14,.72) 0%,rgba(4,6,14,.18) 34%,rgba(4,6,14,.55) 62%,rgba(4,6,14,.94) 100%)}
-.hero .beam{position:absolute;z-index:-1;top:-10%;right:-6%;width:70%;height:120%;background:linear-gradient(200deg,rgba(255,196,120,.32),rgba(255,140,60,.06) 45%,transparent 70%);transform-origin:top right;transform:rotate(14deg);mix-blend-mode:screen;opacity:0;animation:firstlight 4.5s 1.2s ease-out forwards;pointer-events:none}
-@keyframes firstlight{to{opacity:1}}
-.hero-inner{width:100%;max-width:1240px;margin:0 auto;padding-top:calc(var(--hh) + 28px);padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:end}
-.hero-copy{display:grid;gap:18px;justify-items:start;max-width:620px}
-.hero h1{font-size:clamp(64px,13vw,168px);font-weight:340;letter-spacing:-.02em;line-height:.92}
+/* ---------- 1 · HERO: la gomita con agua, antes del primer tinto ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate;background:#140a05}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(var(--hs,1.04));will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(20,9,4,.9) 0%,rgba(20,9,4,.72) 30%,rgba(20,9,4,.22) 54%,transparent 70%),
+  linear-gradient(180deg,rgba(20,9,4,.6) 0%,transparent calc(var(--hh) + 70px),transparent 74%,rgba(20,9,4,.5) 100%)}
+.hero-inner{width:100%;max-width:1240px;margin:0 auto;padding-top:calc(var(--hh) + 28px);padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.hero-copy{display:grid;gap:18px;justify-items:start;max-width:560px}
+.hero h1{font-size:clamp(64px,11vw,150px);font-weight:340;letter-spacing:-.02em;line-height:.92}
 .hero h1 em{font-style:italic;color:var(--orange)}
-.hero .sub{font-size:clamp(16px,2.1vw,20px);color:var(--ink-soft);max-width:36ch}
+.hero .sub{font-size:clamp(16px,1.9vw,20px);color:var(--ink-soft);max-width:36ch}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .trust{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--ink-soft);font-size:13px}
 .trust span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:middle}
-.hero-side{display:grid;justify-items:end;gap:26px;align-self:stretch;align-content:space-between}
-.notif{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;width:min(330px,100%);padding:12px 16px;border-radius:20px;background:rgba(30,26,36,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 40px -16px rgba(0,0,0,.8);animation:buzz 3.2s .6s infinite}
+.notif{position:absolute;z-index:1;top:calc(var(--hh) + 24px);left:max(18px,calc((100% - 1240px)/2 + 18px));display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;width:min(330px,100%);padding:12px 16px;border-radius:20px;background:rgba(30,22,18,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);animation:buzz 3.2s .6s infinite}
 .notif .ic{grid-row:span 2;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,var(--amber),var(--orange))}
 .notif .ic svg{width:22px;height:22px}
 .notif b{font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
 .notif b small{font:400 12px var(--f-mono);color:var(--ink-dim);letter-spacing:.04em}
 .notif span{font-size:13px;color:var(--ink-soft)}
 @keyframes buzz{0%,22%,100%{transform:translate(0,0) rotate(0)}2%,6%,10%,14%,18%{transform:translate(-3px,0) rotate(-1.2deg)}4%,8%,12%,16%,20%{transform:translate(3px,0) rotate(1.2deg)}}
-.hero-jar{width:min(430px,38vw);filter:drop-shadow(0 0 1px rgba(255,190,110,.6)) drop-shadow(0 26px 40px rgba(0,0,0,.65)) drop-shadow(0 0 40px rgba(232,82,26,.28));will-change:transform}
 .clock558{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;color:var(--amber)}
 .clock558 i{font-style:normal;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .scroll-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;font-size:10px}
 .scroll-hint i{width:1px;height:30px;background:linear-gradient(var(--ink),transparent);animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:760px){
-  .hero-inner{grid-template-columns:1fr;gap:14px;padding-top:calc(var(--hh) + 14px);padding-bottom:calc(54px + env(safe-area-inset-bottom,0px));align-content:space-between;min-height:100svh}
-  .hero-side{order:-1;justify-items:stretch;align-content:start;gap:10px}
-  .notif{width:100%}
-  .hero .clock558{display:none} /* en celular la hora ya está en la alarma */
-  .hero-jar{width:min(250px,56vw);justify-self:center;margin-top:min(10svh,70px)}
-  .hero-copy{gap:12px}
+/* En celular la foto va arriba, sin texto encima (el frasco y la gomita se ven completos), y el texto debajo */
+@media (orientation:portrait){
+  .hero{--mh:clamp(250px,calc(100svh - 440px),56svh);display:block;min-height:0;padding:0}
+  .hero-media{position:relative;inset:auto;height:var(--mh);overflow:hidden}
+  .hero-media img{object-position:50% 100%}
+  .hero::before{background:linear-gradient(rgba(20,9,4,.55),transparent calc(var(--zt-header-h, 56px) + 20px),transparent calc(var(--mh) - 56px),#140a05 var(--mh)) top/100% 100% no-repeat}
+  .hero-inner{padding:10px max(18px,env(safe-area-inset-left,0px)) calc(30px + env(safe-area-inset-bottom,0px))}
+  .hero-copy{gap:12px;max-width:none}
+  .hero h1{font-size:clamp(54px,16vw,76px)}
   .hero .sub{font-size:15.5px}
+  .notif{display:none} /* en celular taparía la mano con la gomita; la hora queda arriba del título */
   .scroll-hint{display:none}
   .ctas .btn{padding:13px 20px;font-size:15px}
 }
-@media (max-width:760px) and (max-height:700px){
-  .hero-jar{width:min(170px,44vw);margin-top:4px}
-  .hero h1{font-size:60px}
+@media (orientation:portrait) and (max-height:700px){
+  .hero{--mh:clamp(200px,calc(100svh - 400px),46svh)}
+  .hero h1{font-size:52px}
   .hero .sub{font-size:14.5px}
-  .trust{font-size:12px}
 }
 
-/* BORDES SUAVES DE LAS ESCENAS FIJAS */
+/* BORDES SUAVES DE LAS ESCENAS FIJAS (el remate) */
 .edge{--ft:45%;--fb:0%;-webkit-mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent);mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent)}
 
-/* ---------- 2 · EL TINTO NÚMERO TRES ---------- */
-.tintos{height:330vh;position:relative}
-.tintos-stage{position:sticky;top:0;height:100svh;overflow:hidden}
-.tintos-bg{position:absolute;inset:-4%;background:url(img/tintos.webp) center/cover;filter:brightness(.42) saturate(.8) blur(1px);transform:scale(var(--ts,1.08))}
-.tintos-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 30% 50%,rgba(18,11,7,.25),rgba(18,11,7,.86));pointer-events:none}
-.tintos-grid{position:relative;z-index:1;height:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-top:calc(var(--hh) + 16px);padding-bottom:24px}
-.counter{display:grid;gap:6px;justify-items:start}
-.counter .num{font-family:var(--f-display);font-weight:300;font-size:clamp(150px,22vw,300px);line-height:.8;color:var(--amber);font-variant-numeric:tabular-nums;text-shadow:0 0 60px rgba(232,82,26,.35);display:inline-block;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
-.counter .num.pop{transform:scale(1.12) rotate(-3deg)}
-.counter .lbl{font-family:var(--f-display);font-style:italic;font-size:clamp(22px,3vw,34px);color:var(--ink-soft)}
-.cups{display:flex;gap:10px;margin-top:10px;min-height:46px}
-.cup{width:46px;height:46px;opacity:.16;transform:translateY(8px) scale(.9);transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1)}
-.cup.on{opacity:1;transform:none}
-.cup path,.cup ellipse{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cup .coffee{fill:#7a4a2a;stroke:none}
-.cup .steam{stroke:var(--ink-soft);stroke-width:1.6}
-.cup.on .steam{animation:steam 2.4s ease-in-out infinite}
-@keyframes steam{50%{transform:translateY(-3px);opacity:.4}}
-.feed-wrap{position:relative;height:min(62svh,520px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
-.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.feed li{display:none;grid-template-columns:62px 1fr;gap:12px;align-items:baseline;padding:13px 18px;border-radius:16px;background:rgba(255,246,236,.07);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--f-display);font-size:clamp(19px,2.2vw,26px);line-height:1.2;transform-origin:left bottom}
-.feed li.in{display:grid;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
-.feed li time{font:500 12px var(--f-mono);color:var(--ink-dim);letter-spacing:.06em}
-.feed li.cupline{background:rgba(232,82,26,.16);border-color:rgba(232,82,26,.45)}
-.feed li.cupline em{color:var(--amber)}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.96)}}
-.tintos-close{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;opacity:0;pointer-events:none;padding-top:var(--hh)}
-.tintos-close .in{display:grid;gap:16px;justify-items:center;max-width:860px;padding:0 18px}
-.tintos-close p{max-width:46ch}
-.tintos-close h2{font-size:clamp(42px,7.4vw,92px)}
-.tintos-close h2 em{color:var(--amber);font-style:italic}
-.tintos-close p{color:var(--ink-soft);font-size:clamp(16px,1.9vw,19px)}
-.tintos-close small{font-size:13px;color:var(--ink-dim);max-width:44ch}
-@media (max-width:760px){
-  .tintos-grid{grid-template-columns:1fr;gap:10px;align-content:start;padding-top:calc(var(--hh) + 18px)}
-  .counter{grid-template-columns:auto 1fr;align-items:end;column-gap:14px}
-  .counter .mono{grid-column:1/-1}
-  .counter .num{font-size:120px}
-  .counter .lbl{font-size:22px;padding-bottom:12px}
-  .cups{grid-column:1/-1;margin-top:0}
-  .cup{width:36px;height:36px}
-  .feed-wrap{height:calc(100svh - var(--hh) - 250px)}
-  .feed li{grid-template-columns:52px 1fr;padding:10px 14px;font-size:18px}
+/* ---------- 2 · EL TINTO NÚMERO TRES: una sola pantalla. Los tres tintos del día y lo que proponemos ---------- */
+.tintos{background:linear-gradient(rgba(26,15,8,0),#1a0f08 120px,#1a0f08 calc(100% - 160px),rgba(26,15,8,0))} /* fondo propio: el cielo ya va aclarando hacia "Cómo se toma" */
+.tintos-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tintos-photo{position:relative;margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -40px rgba(0,0,0,.85);background:#2a1a10}
+.tintos-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.9)}
+.tintos-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(18,11,7,.9));pointer-events:none}
+.tazas{position:absolute;z-index:1;left:14px;right:14px;bottom:14px;list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tazas li{display:grid;grid-template-columns:26px 50px 1fr;gap:10px;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(16,9,6,.62);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-family:var(--f-display);font-size:clamp(16px,1.5vw,19px);line-height:1.2;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.tazas li:nth-child(2){transition-delay:.3s}.tazas li:nth-child(3){transition-delay:.6s}
+.tintos.seen .tazas li{opacity:1;transform:none}
+.tazas time{font:500 12px var(--f-mono);color:var(--amber);letter-spacing:.06em}
+.tazas svg{width:26px;height:26px}
+.tazas svg path{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tazas svg .coffee{fill:#7a4a2a;stroke:none}
+.tintos-copy{display:grid;gap:18px;justify-items:start;max-width:540px}
+.tintos-copy h2{font-size:clamp(44px,6.2vw,84px)}
+.tintos-copy h2 em{color:var(--amber);font-style:italic}
+.tintos-copy p{color:var(--ink-soft);font-size:clamp(16px,1.8vw,19px)}
+.propuesta{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;width:100%;padding:16px 20px 16px 14px;border-radius:20px;background:rgba(232,82,26,.14);border:1px solid rgba(232,82,26,.45)}
+.propuesta img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.propuesta .mono{color:var(--amber)}
+.propuesta b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(21px,2.2vw,26px);line-height:1.15;margin:4px 0 6px}
+.propuesta .lleva{display:block;color:var(--ink-soft);font-size:14.5px;line-height:1.45}
+.tintos-copy small{font-size:13px;color:var(--ink-dim);max-width:46ch}
+@media (max-width:820px){
+  .tintos-grid{grid-template-columns:1fr;gap:26px}
+  .tintos-photo{aspect-ratio:5/4;border-radius:22px}
+  .tintos-photo img{object-position:50% 35%}
+  .propuesta{grid-template-columns:60px 1fr;gap:12px;padding:14px 16px 14px 12px}
+  .propuesta img{width:60px;height:60px}
 }
 
-/* ---------- 3 · LA JORNADA ---------- */
-.jornada{height:720vh;position:relative}
-html[data-version="corta"] .jornada{height:360vh!important}
-.j-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#141a38;isolation:isolate}
-.j-sky{position:absolute;inset:0;z-index:-3}
-.j-dawn{position:absolute;inset:0;z-index:-2;will-change:opacity}
-.j-dawn img,.j-dawn video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.j-dawn img{filter:brightness(var(--db,.5)) saturate(var(--ds,.8))}
-.j-dawn video{opacity:0;transition:opacity .6s}
-.j-dawn video.ready{opacity:1}
-.j-dawn::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,6,14,.5),transparent 30%,transparent 55%,rgba(4,6,14,.55))}
-.j-arc{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
-.j-arc .track{fill:none;stroke:rgba(255,255,255,.35);stroke-width:1.5;stroke-dasharray:3 7}
-.j-arc .done{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linecap:round}
-.sun{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;z-index:-1;background:radial-gradient(circle,#fffbe8 0 30%,var(--sun) 42%,rgba(255,190,59,.55) 56%,rgba(255,190,59,0) 72%);box-shadow:0 0 80px 30px rgba(255,190,59,.28);will-change:transform}
-.j-head{position:absolute;z-index:2;top:calc(var(--hh) + 10px);left:0;right:0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;max-width:1240px;margin:0 auto;color:var(--jink,#fff6ec);transition:color .6s}
-.j-clock{white-space:nowrap;font-family:var(--f-mono);font-weight:400;font-size:clamp(46px,7vw,92px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 2px 30px rgba(0,0,0,.25)}
-.j-clock small{font-size:.26em;letter-spacing:.1em;margin-left:8px}
-.j-head .mono{color:inherit;opacity:.8}
-.j-title{display:grid;gap:6px;justify-items:end;text-align:right}
-.j-title h2{font-size:clamp(26px,3.6vw,46px)}
-.j-track{position:absolute;z-index:1;left:0;top:calc(var(--hh) + var(--jtop,118px));bottom:var(--jbot,96px);display:flex;align-items:center;gap:var(--gap,12vw);will-change:transform}
-.stop{position:relative;flex:0 0 auto;display:grid;grid-template-columns:var(--pw) 320px;gap:28px;align-items:end;transform-origin:center;transition:none}
-.stop .ph{position:relative;width:var(--pw);aspect-ratio:4/5;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);background:#2a1a10}
-.stop .ph img{width:100%;height:100%;object-fit:cover}
-.stop .cap{display:grid;gap:10px;padding:22px 24px;border-radius:22px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);color:#fff6ec}
-.stop .t{font:500 13px var(--f-mono);letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
-.stop h3{font-size:clamp(26px,2.6vw,36px)}
-.stop p{color:#f0d3bb;font-size:15.5px}
-.stop .note{font-size:13px;color:#d6b79c;border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
-html[data-version="corta"] .j-ruler{bottom:calc(var(--bb) + 6px + env(safe-area-inset-bottom,0px))} /* en la corta la barra de compra se ve también en la jornada */
-.j-ruler{position:absolute;z-index:2;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));height:58px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);color:var(--jink,#fff6ec);transition:color .6s}
-.j-rail{position:absolute;left:50%;top:0;height:100%;will-change:transform}
-.j-rail .tk{position:absolute;bottom:22px;width:1px;height:10px;background:currentColor;opacity:.45}
-.j-rail .tk.h{height:18px;opacity:.8}
-.j-rail .lb{position:absolute;bottom:0;transform:translateX(-50%);font:500 11px var(--f-mono);letter-spacing:.06em;opacity:.85;white-space:nowrap}
-.j-rail .dot{position:absolute;bottom:44px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px rgba(232,82,26,.25)}
-.j-rail .line{position:absolute;bottom:22px;left:0;height:1px;background:currentColor;opacity:.35}
-.needle{position:absolute;left:50%;bottom:16px;width:2px;height:42px;margin-left:-1px;background:var(--orange);border-radius:2px;box-shadow:0 0 12px rgba(232,82,26,.8)}
-.j-loading{position:absolute;right:18px;bottom:84px;z-index:3;font-size:10px;color:#fff6ec;opacity:0;transition:opacity .4s}
-@media (max-width:899px){
-  .jornada{height:640vh}
-  .stop{display:block;width:var(--pw)}
-  .stop .cap{position:absolute;left:10px;right:10px;bottom:10px;padding:14px 16px;gap:6px;border-radius:18px}
-  .stop h3{font-size:24px}
-  .stop p{font-size:14px;line-height:1.45}
-  .stop .note{font-size:12px;padding-top:6px}
-  .j-title h2{font-size:22px}
-  .j-title .mono{display:none}
-}
-@media (max-width:899px) and (max-height:700px){
-  .stop .note{display:none}
-  .stop p{font-size:13px}
+/* ---------- 3 · CÓMO SE TOMA: la ventana del día (despertar → 4 p. m.) y tres casos ---------- */
+.dia{margin:6px 0 34px;user-select:none}
+.dia-top,.dia-ticks{position:relative;height:30px}
+.dia-top{margin-bottom:8px}
+.dia-ticks{margin-top:10px;font:500 11.5px var(--f-mono);letter-spacing:.04em;color:var(--ink-dim)}
+.dia-top>span,.dia-ticks span{position:absolute;bottom:0;left:var(--x);transform:translateX(-50%);white-space:nowrap}
+.dia-ticks span{top:0;bottom:auto}
+.dia-ticks span:first-child{transform:none}
+.dia-ticks span:last-child{transform:translateX(-100%)}
+.dm{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--f-body);color:var(--ink)}
+.dm img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(90,40,10,.35));transform:scale(0);transition:transform .5s 1.2s cubic-bezier(.3,1.7,.5,1)}
+.dia.seen .dm img{transform:none}
+.dm-a{transform:translateX(-15px)!important}
+.dm-b{color:var(--orange-deep)}
+.dia-bar{position:relative;height:18px;border-radius:99px;background:repeating-linear-gradient(135deg,rgba(80,40,20,.16) 0 6px,rgba(80,40,20,.06) 6px 12px)}
+.dia-si{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--orange));box-shadow:0 6px 18px -6px rgba(232,82,26,.7);transition:width 1.4s cubic-bezier(.3,.1,.2,1)}
+.dia.seen .dia-si{width:var(--x)}
+.dia-stop{position:absolute;left:var(--x);top:-10px;bottom:-10px;width:3px;margin-left:-1.5px;border-radius:3px;background:var(--orange-deep)}
+.dia-moon{position:absolute;left:var(--x);top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;color:#5a3a6a}
+.usos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.uso{display:grid;grid-template-rows:auto 1fr;margin:0;border-radius:24px;overflow:hidden;background:#fffaf3;border:1px solid var(--line);box-shadow:0 24px 50px -34px rgba(90,40,10,.6)}
+.uso-ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#e9d6b8}
+.uso-ph img{width:100%;height:100%;object-fit:cover}
+.uso-body{display:grid;gap:8px;align-content:start;padding:20px 22px 24px}
+.uso .t{font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--orange-deep)}
+.uso h3{font-size:clamp(24px,2.4vw,30px)}
+.uso p{color:var(--ink-soft);font-size:15.5px;line-height:1.5}
+.uso.noche{background:linear-gradient(170deg,#2c1838,#160b1e);border-color:transparent;color:#fff6ec}
+.uso.noche .uso-ph{background:radial-gradient(120% 90% at 70% 20%,#4a2a5c,#1a0d22 70%);display:grid;place-items:center}
+.uso.noche .uso-ph svg{width:34%;height:auto;color:#ffe7a3;filter:drop-shadow(0 0 30px rgba(255,231,163,.45))}
+.uso.noche .t{color:var(--amber)}
+.uso.noche p{color:#e2cfe6}
+.uso.noche a{color:var(--amber);font-weight:600}
+.uso-max{display:flex;align-items:center;gap:14px;margin-top:24px;color:var(--ink-soft);font-size:16px}
+.uso-max b{font-family:var(--f-display);font-weight:400;font-size:46px;line-height:1;color:var(--orange-deep)}
+@media (max-width:820px){
+  .usos{grid-template-columns:1fr;gap:12px}
+  .uso{grid-template-columns:116px 1fr;grid-template-rows:none;border-radius:20px}
+  .uso-ph{aspect-ratio:auto;height:100%;min-height:136px}
+  .uso-body{padding:14px 16px 16px;gap:4px}
+  .uso h3{font-size:21px}
+  .uso p{font-size:14px;line-height:1.45}
+  .uso .t{font-size:11px}
+  .dm{font-size:13px}
+  .dia-ticks .opt{display:none}
 }
 
 /* SECCIONES GENERALES */
@@ -237,37 +224,34 @@ section.block{padding-block:clamp(84px,14vh,150px);position:relative}
 .head p{color:var(--ink-soft);font-size:17px}
 .loop{width:100%;display:block;object-fit:cover;background:#e9d6b8}
 
-/* ---------- 4 · CUATRO INGREDIENTES ---------- */
-.meson{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:21/9;box-shadow:0 40px 80px -40px rgba(90,40,10,.55)}
-.meson .loop{position:absolute;inset:0;height:100%}
-.meson::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(36,20,12,.35))}
-.ings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-70px;position:relative;z-index:1;padding:0 18px}
-.ing{perspective:1000px;min-height:300px;cursor:pointer;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;-webkit-tap-highlight-color:transparent}
-.ing-in{position:relative;height:100%;min-height:300px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.1,.2,1)}
-.ing.flip .ing-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:22px;display:grid;align-content:space-between;gap:12px;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(90,40,10,.6)}
-.face.front{background:linear-gradient(170deg,#fffaf3,#f7ead8)}
-.face.back{transform:rotateY(180deg);background:linear-gradient(170deg,var(--c1),var(--c2));color:#24140c;border-color:transparent}
-.face .sw{width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2));display:grid;place-items:center;box-shadow:inset 0 -6px 14px rgba(0,0,0,.15)}
-.face svg{width:52px;height:52px}
-.face svg .draw{fill:none;stroke:#2b170c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);transition:stroke-dashoffset 2.2s ease}
-.ing.seen svg .draw{stroke-dashoffset:0}
-.face h3{font-size:28px}
-.face .org{font:500 11px var(--f-mono);letter-spacing:.1em;color:var(--ink-dim);text-transform:uppercase}
-.face .tap{font:500 11px var(--f-mono);letter-spacing:.1em;color:var(--orange-deep)}
-.face.back p{font-size:15px;line-height:1.5}
-.face.back .tap{color:#4a2a16}
-@media (max-width:1000px){.ings{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-40px;padding:0 10px}}
-@media (max-width:560px){
-  .meson{aspect-ratio:4/5;border-radius:22px}
-  .meson .loop{object-position:62% center}
-  .ings{grid-template-columns:1fr 1fr;gap:10px;margin-top:-56px;padding:0 8px}
-  .ing,.ing-in{min-height:270px}
-  .face{padding:16px;border-radius:18px}
-  .face .sw{width:58px;height:58px}
-  .face svg{width:40px;height:40px}
-  .face h3{font-size:22px}
-  .face.back p{font-size:13.5px}
+/* ---------- 4 · CUATRO INGREDIENTES: una foto de origen por ingrediente (en celular se deslizan de lado) ---------- */
+.ings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ing{--c:#e8761a;position:relative;overflow:hidden;margin:0;border-radius:24px;background:#fffaf3;border:1px solid var(--line);box-shadow:0 24px 50px -32px rgba(90,40,10,.55);display:grid;grid-template-rows:auto 1fr}
+.ing-media{position:relative;aspect-ratio:3/4;overflow:hidden;background:#e9d6b8}
+.ing-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.ing.seen .ing-media img{transform:none}
+.ing-media::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,rgba(36,20,12,.78));pointer-events:none}
+.ing-place{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;display:flex;align-items:center;gap:9px}
+.ing-place .mono{color:#fff;font-size:11px}
+.ing .dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 40%,transparent)}
+.ing-body{display:grid;gap:8px;align-content:start;padding:18px 20px 22px}
+.ing h3{font-size:clamp(26px,2.4vw,32px)}
+.ing p{color:var(--ink-soft);font-size:15px;line-height:1.5}
+.ing.curcuma{--c:#f08a1c}
+.ing.jengibre{--c:#e2c37a}
+.ing.cafe{--c:#b8322a}
+.ing.colageno{--c:#f3e6cf}
+.swipe-hint{display:none}
+@media (max-width:1000px){
+  .ings{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78%,320px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-inline:calc(-1 * max(18px,env(safe-area-inset-left,0px)));padding:0 max(18px,env(safe-area-inset-left,0px)) 6px;scroll-padding-inline:max(18px,env(safe-area-inset-left,0px))}
+  .ings::-webkit-scrollbar{display:none}
+  .ing{scroll-snap-align:start}
+  .ing-media{aspect-ratio:1}
+  .swipe-hint{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+  .swipe-dots{display:flex;gap:6px}
+  .swipe-dots i{width:8px;height:8px;border-radius:99px;background:rgba(80,40,20,.2);transition:width .3s,background .3s}
+  .swipe-dots i.on{width:22px;background:var(--orange-deep)}
 }
 
 /* ---------- 5 · LA GOMITA 2.5D (TILT & SQUISH) ---------- */
@@ -366,11 +350,15 @@ footer .proto{font:400 10.5px var(--f-mono);letter-spacing:.1em;color:#8f6f5a}
 <main>
   <!-- 1 · HERO 5:58 -->
   <section class="hero gutter" id="hero">
-    <picture class="hero-bg">
-      <source media="(orientation: portrait)" srcset="img/hero-arranque-v.webp" width="1072" height="1920">
-      <img src="img/hero-arranque-h.webp" alt="Cocina todavía a oscuras a las 5:58, con la primera luz entrando por la ventana y el frasco de Turbomitas en el mesón" width="1920" height="1072" fetchpriority="high">
+    <picture class="hero-media">
+      <source media="(orientation: portrait)" srcset="img/hero-gomita-m.webp" width="900" height="900">
+      <img src="img/hero-gomita-h.webp" alt="Amanece en la cocina: una mano sostiene una gomita Turbomitas sobre un vaso de agua, junto al frasco abierto; atrás, la greca y el pocillo esperan" width="1920" height="1072" fetchpriority="high">
     </picture>
-    <div class="beam" aria-hidden="true"></div>
+    <div class="notif" role="img" aria-label="Notificación de la alarma: 5:58, arranca">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0a03" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 1.5M5 4 2.8 6M19 4l2.2 2"/></svg></span>
+      <b>Alarma <small>5:58</small></b>
+      <span>Arranca. El día ya viene.</span>
+    </div>
     <div class="hero-inner">
       <div class="hero-copy">
         <span class="clock558" aria-hidden="true">5<i>:</i>58 A. M.</span>
@@ -400,125 +388,92 @@ footer .proto{font:400 10.5px var(--f-mono);letter-spacing:.1em;color:#8f6f5a}
           </div>
         </div>
       </div>
-      <div class="hero-side">
-        <div class="notif" role="img" aria-label="Notificación de la alarma: 5:58, arranca">
-          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0a03" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 1.5M5 4 2.8 6M19 4l2.2 2"/></svg></span>
-          <b>Alarma <small>5:58</small></b>
-          <span>Arranca. El día ya viene.</span>
-        </div>
-        <img class="hero-jar" id="heroJar" src="img/frasco.webp" alt="Frasco negro de Turbomitas, etiqueta amarilla y naranja con montañas, y gomitas amarillas" width="772" height="567">
-      </div>
     </div>
-    <div class="scroll-hint mono" aria-hidden="true">baja<i></i></div>
+        <div class="scroll-hint mono" aria-hidden="true">baja<i></i></div>
   </section>
 
   <!-- 2 · EL TINTO NÚMERO TRES -->
-  <section data-larga class="tintos" id="tintos" aria-label="El tinto número tres">
-    <div class="tintos-stage edge" id="tintosStage">
-      <div class="tintos-bg" id="tintosBg" role="img" aria-label="Granos de café sobre el mesón"></div>
-      <div class="tintos-grid gutter">
-        <div class="counter" aria-live="off">
-          <span class="mono">Un día cualquiera</span>
-          <b class="num" id="tintoN">0</b>
-          <span class="lbl" id="tintoLbl">tintos y contando</span>
-          <div class="cups" aria-hidden="true">
-            <svg class="cup" viewBox="0 0 48 48"><path class="steam" d="M18 10c-2 3 2 4 0 7M25 8c-2 3 2 4 0 7"/><path class="coffee" d="M10 22h24l-2 14a6 6 0 0 1-6 5h-8a6 6 0 0 1-6-5z"/><path d="M9 20h26l-2.4 16a7 7 0 0 1-7 6h-7.2a7 7 0 0 1-7-6zM35 24h3a4 4 0 0 1 0 8h-4"/></svg>
-            <svg class="cup" viewBox="0 0 48 48"><path class="steam" d="M18 10c-2 3 2 4 0 7M25 8c-2 3 2 4 0 7"/><path class="coffee" d="M10 22h24l-2 14a6 6 0 0 1-6 5h-8a6 6 0 0 1-6-5z"/><path d="M9 20h26l-2.4 16a7 7 0 0 1-7 6h-7.2a7 7 0 0 1-7-6zM35 24h3a4 4 0 0 1 0 8h-4"/></svg>
-            <svg class="cup" viewBox="0 0 48 48"><path class="steam" d="M18 10c-2 3 2 4 0 7M25 8c-2 3 2 4 0 7"/><path class="coffee" d="M10 22h24l-2 14a6 6 0 0 1-6 5h-8a6 6 0 0 1-6-5z"/><path d="M9 20h26l-2.4 16a7 7 0 0 1-7 6h-7.2a7 7 0 0 1-7-6zM35 24h3a4 4 0 0 1 0 8h-4"/></svg>
-          </div>
+  <section data-larga class="block gutter tintos" id="tintos" aria-labelledby="tintosT">
+    <div class="wrap tintos-grid">
+      <figure class="tintos-photo">
+        <img src="img/tintos.webp" alt="Tres pocillos de tinto apilados en el escritorio" width="896" height="1120" loading="lazy" decoding="async">
+        <ol class="tazas" aria-label="Los tintos de un día cualquiera">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="coffee" d="M10 22h24l-2 14a6 6 0 0 1-6 5h-8a6 6 0 0 1-6-5z"/><path d="M9 20h26l-2.4 16a7 7 0 0 1-7 6h-7.2a7 7 0 0 1-7-6zM35 24h3a4 4 0 0 1 0 8h-4"/></svg><time>6:05</time><span>El primero, de pie en la cocina</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="coffee" d="M10 22h24l-2 14a6 6 0 0 1-6 5h-8a6 6 0 0 1-6-5z"/><path d="M9 20h26l-2.4 16a7 7 0 0 1-7 6h-7.2a7 7 0 0 1-7-6zM35 24h3a4 4 0 0 1 0 8h-4"/></svg><time>10:30</time><span>El de la greca de la oficina</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="coffee" d="M10 22h24l-2 14a6 6 0 0 1-6 5h-8a6 6 0 0 1-6-5z"/><path d="M9 20h26l-2.4 16a7 7 0 0 1-7 6h-7.2a7 7 0 0 1-7-6zM35 24h3a4 4 0 0 1 0 8h-4"/></svg><time>3:10</time><span>El tercero, por si acaso</span></li>
+        </ol>
+      </figure>
+      <div class="tintos-copy">
+        <span class="mono">Un día cualquiera</span>
+        <h2 id="tintosT">El tinto <em>número tres.</em></h2>
+        <p>No venimos a quitártelo: el tinto es parte del día y nos gusta tanto como a ti. Te proponemos otra forma de arrancar.</p>
+        <div class="propuesta">
+          <img src="img/gummy-turbomitas.webp" alt="" width="420" height="417" loading="lazy" decoding="async">
+          <div><span class="mono">Al despertar · antes del primero</span><b>Una Turbomitas con un vaso de agua.</b><span class="lleva">Cúrcuma, jengibre, cafeína de café y colágeno en un cubito amarillo.</span></div>
         </div>
-        <div class="feed-wrap">
-          <ol class="feed" id="feed">
-            <li data-cup><time>6:05</time><span><em>El primero</em>, de pie en la cocina</span></li>
-            <li><time>6:40</time><span>El trancón de la 30</span></li>
-            <li><time>7:52</time><span>El correo que llegó a las 11 de la noche</span></li>
-            <li><time>9:00</time><span>La reunión de las 9</span></li>
-            <li data-cup><time>10:30</time><span><em>El segundo</em>, el de la greca de la oficina</span></li>
-            <li><time>12:40</time><span>Almuerzo en veinte minutos</span></li>
-            <li><time>2:30</time><span>El bajón de las 2:30</span></li>
-            <li data-cup><time>3:10</time><span><em>El tercero</em>, por si acaso</span></li>
-          </ol>
-        </div>
-      </div>
-      <div class="tintos-close" id="tintosClose">
-        <div class="in">
-          <span class="mono">3:10 p. m.</span>
-          <h2>El tinto <em>número tres.</em></h2>
-          <p>No venimos a quitártelo: el tinto es parte del día y nos gusta tanto como a ti. Te proponemos otra forma de arrancar: una gomita con agua al despertar, y el día por delante.</p>
-          <small>Ojo con la suma: cada goma tiene cafeína. Si ya vas por el tercero, cuéntala.</small>
-        </div>
+        <a class="btn ghost" href="#jornada" data-nav="jornada">Cómo se toma</a>
+        <small>Ojo con la suma: cada goma tiene cafeína. Si ya vas por el tercero, cuéntala.</small>
       </div>
     </div>
   </section>
 
-  <!-- 3 · LA JORNADA -->
-  <section class="jornada" id="jornada" aria-label="La jornada, de 6:00 a. m. a 6:00 p. m.">
-    <div class="j-stage edge" id="jStage">
-      <div class="j-sky" id="jSky"></div>
-      <div class="j-dawn" id="jDawn">
-        <picture>
-          <source media="(orientation: portrait)" srcset="img/hero-cocina-v.webp">
-          <img src="img/hero-cocina-h.webp" alt="" width="1600" height="900">
-        </picture>
-        <video id="dawnVid" muted playsinline preload="none" aria-label="La ventana de la cocina pasa de oscura al amanecer"></video>
-      </div>
-      <svg class="j-arc" id="jArc" aria-hidden="true"><path class="track" id="arcTrack"/><path class="done" id="arcDone" pathLength="1"/></svg>
-      <div class="sun" id="sun" aria-hidden="true"></div>
-      <div class="j-head gutter">
-        <div>
-          <span class="mono">La jornada</span>
-          <div class="j-clock" id="jClock" aria-hidden="true">6:00<small>A. M.</small></div>
+  <!-- 3 · CÓMO SE TOMA (la ventana del día) -->
+  <section class="block gutter light" id="jornada" aria-labelledby="usoT">
+    <div class="wrap">
+      <div class="head"><span class="mono">Cómo se toma</span><h2 id="usoT">Una o dos al despertar. <em>Y ya.</em></h2><p>No es una por hora ni para todo el día: es para el arranque. Al despertar con agua, o antes de entrenar.</p></div>
+      <div class="dia" id="dia" role="img" aria-label="Del despertar a las 4 de la tarde puedes tomarla. Después de las 4, ninguna: la noche es para descansar.">
+        <div class="dia-top" aria-hidden="true">
+          <span class="dm dm-a" style="--x:6.25%"><img src="img/gummy-turbomitas.webp" alt="" width="420" height="417" loading="lazy" decoding="async">Al despertar</span>
+          <span class="dm dm-b" style="--x:68.75%">Hasta las 4 p. m.</span>
         </div>
-        <div class="j-title"><h2 id="jTitle">Arranca el día</h2><span class="mono">Baja para que pase el día</span></div>
+        <div class="dia-bar" aria-hidden="true">
+          <i class="dia-si" style="--x:68.75%"></i>
+          <i class="dia-stop" style="--x:68.75%"></i>
+          <svg class="dia-moon" style="--x:85%" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </div>
+        <div class="dia-ticks" aria-hidden="true"><span style="--x:0%">5 a. m.</span><span class="opt" style="--x:18.75%">8</span><span style="--x:43.75%">12 m.</span><span style="--x:68.75%">4 p. m.</span><span style="--x:100%">9 p. m.</span></div>
       </div>
-      <div class="j-track" id="jTrack">
-        <article class="stop" data-h="6.5">
-          <div class="ph"><img src="img/jornada-0630.webp" alt="El frasco abierto de Turbomitas junto a un vaso de agua en la cocina" width="864" height="1080"></div>
-          <div class="cap"><span class="t">6:30 a. m. · la cocina</span><h3>La gomita con agua</h3><p>Antes del tinto, todavía en pantuflas: una o dos gomitas y un vaso de agua.</p><span class="note">1 o 2 al despertar. Máximo 3 en el día.</span></div>
+      <div class="usos">
+        <article class="uso">
+          <div class="uso-ph"><img src="img/jornada-0630.webp" alt="Una mano con una gomita Turbomitas junto a un vaso de agua, en la ventana de la cocina" width="896" height="1120" loading="lazy" decoding="async"></div>
+          <div class="uso-body"><span class="t">Al despertar</span><h3>1 o 2, con un vaso de agua</h3><p>Antes del primer tinto, todavía en pantuflas. Empieza con una para ver cómo te va.</p></div>
         </article>
-        <article class="stop" data-h="9">
-          <div class="ph"><img src="img/jornada-0900.webp" alt="Escritorio con el portátil abierto y el frasco de Turbomitas al lado" width="869" height="1086"></div>
-          <div class="cap"><span class="t">9:00 a. m. · la reunión</span><h3>La reunión de las 9</h3><p>Cámara prendida, la libreta abierta y la lista del día. Tú arrancaste hace rato.</p><span class="note">El frasco cabe en el morral.</span></div>
+        <article class="uso">
+          <div class="uso-ph"><img src="img/jornada-1730.webp" alt="Una persona trota por la ciclovía con las montañas al fondo" width="896" height="1120" loading="lazy" decoding="async"></div>
+          <div class="uso-body"><span class="t">Si entrenas</span><h3>1 o 2 antes de salir</h3><p>Para el entreno temprano o la ciclovía. Siempre antes de las 4 p. m.</p></div>
         </article>
-        <article class="stop" data-h="14.5">
-          <div class="ph"><img src="img/jornada-1430.webp" alt="El frasco de Turbomitas abierto en la mesa de la tarde, con gomitas amarillas" width="869" height="1086"></div>
-          <div class="cap"><span class="t">2:30 p. m. · la tarde</span><h3>La tarde</h3><p>Párate, llena el termo y mira por la ventana. Si hoy entrenas, la segunda va antes de las 4.</p><span class="note">Después de las 4 p. m., ninguna.</span></div>
-        </article>
-        <article class="stop" data-h="17.5">
-          <div class="ph"><img src="img/jornada-1730.webp" alt="Gomitas y frasco de Turbomitas con la luz dorada de la tarde" width="869" height="1086"></div>
-          <div class="cap"><span class="t">5:30 p. m. · el entreno</span><h3>El entreno o la ciclovía</h3><p>Las tenis en el carro desde la mañana. Hoy sí vas.</p><span class="note">Para entrenar temprano: 1 o 2 antes de salir.</span></div>
+        <article class="uso noche">
+          <div class="uso-ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></div>
+          <div class="uso-body"><span class="t">Después de las 4 p. m.</span><h3>Ninguna</h3><p>Tiene cafeína, y la noche es para descansar. Para la noche está <a href="../landing-dormitas/">Dormitas</a>.</p></div>
         </article>
       </div>
-      <div class="j-ruler" aria-hidden="true"><div class="j-rail" id="jRail"></div><span class="needle"></span></div>
-      <span class="j-loading mono" id="jLoading">cargando el amanecer…</span>
+      <p class="uso-max"><b>3</b><span>como máximo en el día, sumando las de la mañana y las del entreno.</span></p>
     </div>
   </section>
 
   <!-- 4 · CUATRO INGREDIENTES -->
   <section class="block gutter light" id="ingredientes">
     <div class="wrap">
-      <div class="head"><span class="mono">Lo que va en el mesón</span><h2>Cuatro ingredientes que <em>ya conoces</em> de la cocina.</h2><p>Toca cada uno para ver de dónde viene.</p></div>
-      <div class="meson">
-        <video class="loop" data-media="meson" data-src="video/meson.mp4" poster="img/meson.webp" muted loop playsinline preload="none" aria-label="El mesón visto desde arriba: cúrcuma, jengibre, granos de café y gomitas amarillas"></video>
+      <div class="head"><span class="mono">Lo que va en cada gomita</span><h2>Cuatro ingredientes que <em>ya conoces</em> de la cocina.</h2><p>Dos raíces, el grano del tinto y la proteína del caldo de la abuela.</p></div>
+      <div class="ings" id="ings">
+        <article class="ing curcuma">
+          <div class="ing-media"><img src="img/origen-curcuma.webp" alt="Raíces de cúrcuma recién sacadas de la tierra, una partida por la mitad, naranja por dentro" width="720" height="960" loading="lazy" decoding="async"><span class="ing-place"><span class="dot"></span><span class="mono">Raíz · familia del jengibre</span></span></div>
+          <div class="ing-body"><h3>Cúrcuma</h3><p>La raíz que deja las manos naranjas y le da el color al arroz amarillo. Sabe terrosa, apenas amarga.</p></div>
+        </article>
+        <article class="ing jengibre">
+          <div class="ing-media"><img src="img/origen-jengibre.webp" alt="Raíces de jengibre en una tabla de madera, una tajada, junto a medio limón" width="720" height="960" loading="lazy" decoding="async"><span class="ing-place"><span class="dot"></span><span class="mono">Raíz fresca</span></span></div>
+          <div class="ing-body"><h3>Jengibre</h3><p>El de la aguapanela con limón cuando llueve. Una raíz nudosa que pica rico y deja la boca fresca.</p></div>
+        </article>
+        <article class="ing cafe">
+          <div class="ing-media"><img src="img/origen-cafe.webp" alt="Una mano recoge cerezas rojas de café en un cafetal de montaña" width="720" height="960" loading="lazy" decoding="async"><span class="ing-place"><span class="dot"></span><span class="mono">Del grano de café</span></span></div>
+          <div class="ing-body"><h3>Cafeína natural</h3><p>La misma del tinto, sacada del grano de café. Por eso la gomita es para la mañana o antes de entrenar, nunca después de las 4.</p></div>
+        </article>
+        <article class="ing colageno">
+          <div class="ing-media"><img src="img/origen-colageno.webp" alt="Una olla de caldo casero humeando en la estufa de la cocina" width="720" height="960" loading="lazy" decoding="async"><span class="ing-place"><span class="dot"></span><span class="mono">Proteína</span></span></div>
+          <div class="ing-body"><h3>Colágeno</h3><p>Una proteína que ya conoces sin saberlo: está en el caldo de la abuela, el que cuajaba en la nevera.</p></div>
+        </article>
       </div>
-      <div class="ings">
-        <button class="ing" type="button" style="--c1:#ffb347;--c2:#e8761a" aria-label="Cúrcuma: toca para ver de dónde viene"><div class="ing-in">
-          <div class="face front"><span class="sw"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="draw" d="M12 40c4-10 14-14 22-12s14 0 18-6M20 38c-2 6 0 12 6 14M34 30c2 6 8 8 12 6M30 29c-1-6 2-11 7-13"/></svg></span><div><span class="org">Rizoma · familia del jengibre</span><h3>Cúrcuma</h3><span class="tap">TOCA · DE DÓNDE VIENE</span></div></div>
-          <div class="face back"><p>La raíz que deja las manos naranjas y le da el color al arroz amarillo. Sale de la tierra como el jengibre, su pariente, y sabe terrosa, apenas amarga.</p></div>
-        </div></button>
-        <button class="ing" type="button" style="--c1:#f6dfa4;--c2:#d9b56a" aria-label="Jengibre: toca para ver de dónde viene"><div class="ing-in">
-          <div class="face front"><span class="sw"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="draw" d="M10 36c6-6 12-4 16-8s4-10 10-10 8 6 6 10 6 6 10 4M26 28c-2 8 4 14 10 12s6-8 12-8M36 18c0-5 3-8 7-8"/></svg></span><div><span class="org">Rizoma fresco</span><h3>Jengibre</h3><span class="tap">TOCA · DE DÓNDE VIENE</span></div></div>
-          <div class="face back"><p>El de la aguapanela con limón cuando llueve. Una raíz nudosa que pica rico y deja la boca fresca. En la gomita va con la cúrcuma, como en la cocina.</p></div>
-        </div></button>
-        <button class="ing" type="button" style="--c1:#b07a4f;--c2:#6b4226" aria-label="Cafeína natural de café: toca para ver de dónde viene"><div class="ing-in">
-          <div class="face front"><span class="sw"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="draw" d="M32 10c12 0 18 10 18 22s-6 22-18 22-18-10-18-22 6-22 18-22zM32 10c-6 8 6 14 0 22s6 14 0 22"/></svg></span><div><span class="org">Del grano de café</span><h3>Cafeína natural</h3><span class="tap">TOCA · DE DÓNDE VIENE</span></div></div>
-          <div class="face back"><p>La misma del tinto, sacada del grano de café. Por eso la gomita es para la mañana o antes de entrenar, nunca después de las 4.</p><span class="tap">ORIGEN · GRANO DE CAFÉ</span></div>
-        </div></button>
-        <button class="ing" type="button" style="--c1:#fff4e2;--c2:#e7d3b4" aria-label="Colágeno: toca para ver de dónde viene"><div class="ing-in">
-          <div class="face front"><span class="sw"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="draw" d="M14 46c10-4 8-14 18-18s8-14 18-18M14 34c8-2 8-10 16-12M34 52c2-8 10-8 12-16M22 50l4-4M42 18l4-4"/></svg></span><div><span class="org">Proteína</span><h3>Colágeno</h3><span class="tap">TOCA · DE DÓNDE VIENE</span></div></div>
-          <div class="face back"><p>Una proteína que ya conoces sin saberlo: está en el caldo de la abuela, el que cuajaba en la nevera. Aquí va en la gomita, junto con las raíces y el café.</p></div>
-        </div></button>
-      </div>
+      <div class="swipe-hint" aria-hidden="true"><span class="mono">Desliza para ver los cuatro</span><span class="swipe-dots" id="swipeDots"><i class="on"></i><i></i><i></i><i></i></span></div>
     </div>
   </section>
 
@@ -646,11 +601,10 @@ footer .proto{font:400 10.5px var(--f-mono);letter-spacing:.1em;color:#8f6f5a}
 <script type="module">
 import { mountShell, cart, directCheckout } from '../shared/components/site-shell.js';
 import { mountSectionNav } from '../shared/components/section-nav.js';
-import { mountSceneTaps } from '../shared/components/scene-taps.js';
 import { mountOferta } from '../shared/components/oferta.js';
-import { PACKS, JORNADA, JSKY, SKY_SECTIONS, MEDIA } from './config.js';
+import { PACKS, SKY_SECTIONS, MEDIA } from './config.js';
 
-mountShell({ product: 'turbomitas', immersive: ['#hero', '#tintos', '#jornada', '#remate'] });
+mountShell({ product: 'turbomitas', immersive: ['#hero', '#remate'] });
 
 const CORTA = document.documentElement.dataset.version === 'corta';
 const shown = el => !!el && el.offsetParent !== null;
@@ -660,8 +614,8 @@ const secnav = mountSectionNav({
   after: '#hero',
   skipTo: CORTA ? '#zoFinal' : '#packs',
   sections: [
-    { id: 'tintos', label: 'Los tintos', scene: true },
-    { id: 'jornada', label: 'La jornada', scene: true },
+    { id: 'tintos', label: 'El tinto' },
+    { id: 'jornada', label: 'Cómo se toma' },
     { id: 'ingredientes', label: 'Ingredientes' },
     { id: 'gomita', label: 'La gomita' },
     { id: 'packs', label: 'Packs' },
@@ -675,9 +629,6 @@ const navTarget = id => shown(document.getElementById(id)) ? id : 'zoFinal';
 document.querySelectorAll('[data-nav]').forEach(a => { if (!shown(document.getElementById(a.dataset.nav))) a.setAttribute('href', '#zoFinal');
   a.addEventListener('click', e => { if (!secnav) return; e.preventDefault(); secnav.go(navTarget(a.dataset.nav)); }); });
 
-/* Versión corta: la jornada avanza por toque en celular */
-if (CORTA) mountSceneTaps({ scene: '#jornada', stage: '#jStage', steps: [.1, .34, .6, .86, .98] });   // 6:30, 9:00, 2:30, 5:30, la última luz
-
 /* Compra en 1 clic (botón del hero; en la versión corta también el final y su barra) */
 const oferta = mountOferta({ sku: 'turbomitas', unidad: ['jornada', 'jornadas'], onSelect: i => setPack(i) });
 
@@ -685,13 +636,10 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const clamp = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
 const lerp = (a,b,t) => a+(b-a)*t;
-const smooth = t => t*t*(3-2*t);
 const hex = h => [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-const mixRGB = (a,b,t) => { const A=hex(a),B=hex(b); return A.map((v,i)=>Math.round(lerp(v,B[i],t))); };
 const rgb = a => `rgb(${a.join(',')})`;
 const toHex = a => '#'+a.map(v=>v.toString(16).padStart(2,'0')).join('');
 const cop = n => '$' + Math.round(n).toLocaleString('es-CO');
-const portrait = () => innerWidth < innerHeight;
 const DPR = Math.min(devicePixelRatio||1, 2);
 const progress = el => { const r=el.getBoundingClientRect(); return clamp(-r.top/(r.height-innerHeight)); };
 const toast = msg => { const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('on'),2600); };
@@ -703,15 +651,13 @@ function buy(i){
 
 /* ---------- Cielo fijo ---------- */
 const sky = $('#sky');
-function jSkyAt(h){ for(let i=0;i<JSKY.length-1;i++){ const [h0,t0,b0]=JSKY[i],[h1,t1,b1]=JSKY[i+1]; if(h<=h1){ const t=clamp((h-h0)/(h1-h0)); return [mixRGB(t0,t1,t),mixRGB(b0,b1,t)]; } } const l=JSKY.at(-1); return [hex(l[1]),hex(l[2])]; }
 const SECTION_IDS = ['hero','tintos','jornada','ingredientes','gomita','packs','faq','remate','zoFinal'];
 const SKY_FINAL = SKY_SECTIONS.packs;   // el final con oferta va sobre fondo claro, como los packs
 let skyKeys = [];
 function buildSky(){
   skyKeys = [];
   for (const id of SECTION_IDS){ const el=document.getElementById(id); if(!shown(el)) continue; const top=el.offsetTop;
-    if (id==='jornada'){ const [a,b]=jSkyAt(6), [c,d]=jSkyAt(18); skyKeys.push([top-innerHeight*.3,a,b],[top+el.offsetHeight-innerHeight,c,d]); }
-    else { const [t,b]=SKY_SECTIONS[id]||SKY_FINAL; skyKeys.push([Math.max(0,top-innerHeight*.45),hex(t),hex(b)]); }
+    const [t,b]=SKY_SECTIONS[id]||SKY_FINAL; skyKeys.push([Math.max(0,top-innerHeight*.45),hex(t),hex(b)]);
   }
   skyKeys.sort((a,b)=>a[0]-b[0]);
 }
@@ -739,8 +685,7 @@ function drawFloaters(t,scrollY,fade){ if(reduce && floatersFrozen && fade===dra
     const py=((f.y-scrollY*.35*f.z)%(innerHeight+300)+innerHeight+300)%(innerHeight+300)-150-mouseY*30*f.z;
     const s=(f.kind==='g'?54:40)*f.z; fx.save(); fx.globalAlpha=fade*(f.kind==='g'?(.3+.5*f.z):(.5+.5*Math.sin(t/700+f.sw)*(reduce?0:1))); fx.translate(px,py); fx.rotate(f.rot); if(f.z<.55&&f.kind==='g') fx.filter='blur(2px)'; fx.drawImage(f.kind==='g'?GS:MS,-s/2,-s/2,s,s); fx.restore(); } }
 
-/* ---------- Videos: carga como blob para el scrub; si falta el mp4, queda la imagen ---------- */
-function loadBlob(src){ return fetch(src).then(r=>{ if(!r.ok) throw new Error(r.status); return r.blob(); }).then(b=>URL.createObjectURL(b)); }
+/* ---------- Videos en bucle: se piden al verse; si falta el mp4, queda la portada ---------- */
 const loops = $$('video[data-src]');
 const vio = new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target;
   if (e.isIntersecting){ if (v.dataset.failed || !MEDIA[v.dataset.media]) return;
@@ -750,90 +695,11 @@ const vio = new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target;
 loops.forEach(v=>vio.observe(v));
 
 /* ---------- 1 · Hero ---------- */
-const hero=$('#hero'), heroJar=$('#heroJar');
+const hero=$('#hero');
 
-/* ---------- 2 · Tintos ---------- */
-const tintos=$('#tintos'), tintosStage=$('#tintosStage'), tintosBg=$('#tintosBg'), feedItems=$$('#feed li'), tintoN=$('#tintoN'), tintoLbl=$('#tintoLbl'), cups=$$('.cup'), tClose=$('#tintosClose'), tGrid=$('.tintos-grid');
-let shownItems=-1, lastCount=-1;
-function updateTintos(){ const tp=progress(tintos);
-  const n=Math.round(clamp((tp-.04)/.6)*feedItems.length);
-  if (n!==shownItems){ shownItems=n; let c=0; feedItems.forEach((li,i)=>{ const on=i<n; li.classList.toggle('in',on); if(on&&li.hasAttribute('data-cup')) { c++; li.classList.add('cupline'); } });
-    if (c!==lastCount){ lastCount=c; tintoN.textContent=c; tintoLbl.textContent= c===0?'tintos y contando': c===1?'tinto':'tintos'; cups.forEach((k,i)=>k.classList.toggle('on',i<c));
-      if(!reduce){ tintoN.classList.add('pop'); setTimeout(()=>tintoN.classList.remove('pop'),260); } } }
-  // primero se va la lista y después entra el cierre, sin que se monten
-  const gk=clamp((tp-.67)/.09), ck=clamp((tp-.78)/.12); tClose.style.opacity=ck.toFixed(3); tClose.style.transform=`translateY(${((1-ck)*24).toFixed(1)}px)`;
-  tGrid.style.opacity=(1-gk*.96).toFixed(3); tGrid.style.filter=gk>0?`blur(${(gk*6).toFixed(1)}px)`:'';
-  tintosBg.style.setProperty('--ts',(1.08-tp*.08).toFixed(4)); }
-
-/* ---------- 3 · La jornada ---------- */
-const jornada=$('#jornada'), jStage=$('#jStage'), jSky=$('#jSky'), jDawn=$('#jDawn'), dawnImg=$('#jDawn img'), dawnVid=$('#dawnVid'), jLoading=$('#jLoading');
-const jClock=$('#jClock'), jTitle=$('#jTitle'), jTrack=$('#jTrack'), stops=$$('.stop'), jRail=$('#jRail'), sun=$('#sun'), arcTrack=$('#arcTrack'), arcDone=$('#arcDone'), jArc=$('#jArc');
-const { knotsP, knotsH, stops:STOP_H } = JORNADA;
-const TITLES=[[0,'Arranca el día'],[6.3,'La gomita con agua'],[8.4,'La reunión de las 9'],[11.5,'El día sigue'],[13.6,'La tarde'],[16.6,'El entreno o la ciclovía'],[17.85,'La última luz']];
-const hourAt = p => { for(let i=0;i<knotsP.length-1;i++){ if(p<=knotsP[i+1]) return lerp(knotsH[i],knotsH[i+1],(p-knotsP[i])/(knotsP[i+1]-knotsP[i])); } return 18; };
-const cardAt = p => { if(p<=knotsP[1]) return 0; if(p>=knotsP[4]) return 3; for(let i=1;i<4;i++){ if(p<=knotsP[i+1]){ const u=(p-knotsP[i])/(knotsP[i+1]-knotsP[i]); return i-1+smooth(clamp((u-.55)/.35)); /* la tarjeta viaja al final del tramo, para llegar junto con su hora */ } } return 3; };
-const fmtH = h => { const H=Math.floor(h+1e-6), M=Math.floor((h-H)*60+1e-6); const h12=((H+11)%12)+1; return { t:`${h12}:${String(M).padStart(2,'0')}`, ap: H<12?'A. M.':(H===12&&M===0?'M.':'P. M.') }; };
-let jGeo={W:0,H:0,cx:0,rx:0,ry:0,yh:0,pos:[],cw:0,pph:80};
-function layoutJornada(){ const W=jStage.clientWidth, H=jStage.clientHeight, wide=W>=900;
-  const hh=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--zt-header-h'))||(W<=760?56:64))+48;   // header + barra de secciones
-  // en la versión corta la barra de compra queda fija abajo también en la jornada
-  const bb = CORTA ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bb'))||72) - 8 : 0;
-  const jtop = wide ? 150 : Math.min(118, H*.15), jbot = (wide ? 92 : 84) + bb;
-  jStage.style.setProperty('--jtop',jtop+'px'); jStage.style.setProperty('--jbot',jbot+'px');
-  const avail = H - hh - jtop - jbot - 8;
-  let ph = wide ? Math.min(avail, 560) : Math.min(avail, W*.86*1.25);
-  const pw = Math.round(ph*.8);
-  jStage.style.setProperty('--pw',pw+'px'); jStage.style.setProperty('--gap',(wide?Math.round(W*.1):Math.round(W*.08))+'px');
-  // arco del sol
-  const yh=H*(wide?.78:.72), top=hh+(wide?40:26);
-  jGeo={W,H,cx:W/2,rx:W*(wide?.44:.47),ry:yh-top,yh,pos:stops.map(s=>s.offsetLeft+s.offsetWidth/2),pph:wide?96:70};
-  jArc.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const d=`M${jGeo.cx-jGeo.rx} ${yh} A ${jGeo.rx} ${jGeo.ry} 0 0 1 ${jGeo.cx+jGeo.rx} ${yh}`; arcTrack.setAttribute('d',d); arcDone.setAttribute('d',d);
-  // regla de horas
-  jRail.innerHTML=''; const pph=jGeo.pph;
-  const line=document.createElement('i'); line.className='line'; line.style.width=12*pph+'px'; jRail.appendChild(line);
-  for(let h=6; h<=18.001; h+=.5){ const x=(h-6)*pph; const tk=document.createElement('i'); tk.className='tk'+(h%1===0?' h':''); tk.style.left=x+'px'; jRail.appendChild(tk);
-    if(h%1===0){ const lb=document.createElement('span'); lb.className='lb'; lb.style.left=x+'px'; const f=fmtH(h); lb.textContent=f.t.replace(':00','')+(h===6||h===12||h===18?(h===12?' m.':h<12?' a. m.':' p. m.'):''); jRail.appendChild(lb); } }
-  STOP_H.forEach(h=>{ const d=document.createElement('i'); d.className='dot'; d.style.left=(h-6)*pph+'px'; jRail.appendChild(d); });
-  lastJ=-1; }
-let dawnState='', dawnT=0, dawnPrimed=false, dawnReady=false;
-/* El video (≈1,7 MB) se pide cuando el cliente empieza a bajar o toca la página, no al abrirla. */
-let vGo=false; const videoGo=()=>vGo||(vGo=scrollY>40);
-['touchstart','pointerdown','keydown','wheel'].forEach(ev=>addEventListener(ev,()=>{vGo=true;},{passive:true,once:true}));
-function dawnSrc(){ if(!MEDIA.amanecer){ jLoading.style.display='none'; return; } if(!videoGo()) return; const o=portrait()?'v':'h'; if(dawnState===o) return; dawnState=o; dawnReady=false; dawnVid.classList.remove('ready');
-  const src=`video/amanecer-${o}.mp4`;
-  loadBlob(src).then(u=>{ if(dawnState!==o){ URL.revokeObjectURL(u); return; } if(dawnVid._blob) URL.revokeObjectURL(dawnVid._blob); dawnVid._blob=u; dawnVid.src=u; dawnVid.load(); })
-    .catch(()=>{ dawnVid.removeAttribute('src'); jLoading.style.display='none'; }); }
-dawnVid.addEventListener('loadeddata',()=>{ dawnReady=true; dawnVid.classList.add('ready'); });
-function primeDawn(){ if(dawnPrimed || !dawnVid.getAttribute('src')) return; dawnPrimed=true; const p=dawnVid.play(); if(p) p.then(()=>dawnVid.pause()).catch(()=>{ dawnPrimed=false; }); }
-['touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,primeDawn,{passive:true}));
-function scrubDawn(k){ if(!dawnReady || !dawnVid.duration) return; const target=k*(dawnVid.duration-.05); dawnT+=(target-dawnT)*(reduce?1:.22); if(Math.abs(dawnVid.currentTime-dawnT)>1/48 && !dawnVid.seeking) dawnVid.currentTime=dawnT; }
-let lastJ=-1, lastTone='';
-function updateJornada(){ const p=progress(jornada); const h=hourAt(p);
-  dawnSrc();
-  // cielo y amanecer
-  const [st,sb]=jSkyAt(h); jSky.style.background=`linear-gradient(${rgb(st)},${rgb(sb)} 78%)`;
-  const dk=clamp((h-6)/4);                         // el video corre de 6:00 a 10:00
-  scrubDawn(dk);
-  const dawnOp=1-smooth(clamp((h-8.6)/1.6));        // y se va entre 8:36 y 10:12
-  jDawn.style.opacity=dawnOp.toFixed(3); jDawn.style.visibility=dawnOp<.01?'hidden':'';
-  dawnImg.style.setProperty('--db',(.42+dk*.62).toFixed(3)); dawnImg.style.setProperty('--ds',(.75+dk*.35).toFixed(3));
-  jLoading.style.opacity = (!dawnReady && dawnVid.getAttribute('src') && dawnOp>.5) ? .8 : 0;
-  // sol
-  const th=Math.PI*clamp((h-6)/12), sx=jGeo.cx-jGeo.rx*Math.cos(th), sy=jGeo.yh-jGeo.ry*Math.sin(th);
-  sun.style.transform=`translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px) scale(${(1.15-Math.sin(th)*.3).toFixed(3)})`;
-  sun.style.opacity=(.55+.45*clamp((h-6)/1.5)).toFixed(3);
-  arcDone.style.strokeDasharray=`${clamp((h-6)/12).toFixed(4)} 1`;
-  // tono del texto sobre el cielo
-  const lum=(.3*sb[0]+.59*sb[1]+.11*sb[2]+.3*st[0]+.59*st[1]+.11*st[2])/2*(1-dawnOp)+dawnOp*40;
-  const tone=lum>150?'dark':'light'; if(tone!==lastTone){ lastTone=tone; jStage.style.setProperty('--jink',tone==='dark'?'#24140c':'#fff6ec'); }
-  // reloj y título
-  const f=fmtH(h); const key=f.t; if(key!==lastJ){ lastJ=key; jClock.firstChild.nodeValue=f.t; jClock.lastChild.textContent=f.ap; let tt=TITLES[0][1]; for(const [hh,txt] of TITLES) if(h>=hh) tt=txt; if(jTitle.textContent!==tt) jTitle.textContent=tt; }
-  // tarjetas y regla
-  const c=cardAt(p), i0=Math.floor(c), i1=Math.min(3,i0+1), x=lerp(jGeo.pos[i0],jGeo.pos[i1],c-i0);
-  jTrack.style.transform=`translate3d(${(jGeo.W/2-x).toFixed(1)}px,0,0)`;
-  stops.forEach((s,i)=>{ const d=Math.min(1,Math.abs(c-i)); s.style.opacity=(1-d*.6).toFixed(3); s.style.transform=`scale(${(1-d*.1).toFixed(3)})`; s.setAttribute('aria-hidden', d>.5?'true':'false'); });
-  jRail.style.transform=`translate3d(${(-(h-6)*jGeo.pph).toFixed(1)}px,0,0)`; }
+/* ---------- 2 · Tintos, 3 · Cómo se toma y 4 · Ingredientes: entran una vez cuando se ven ---------- */
+const seenIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); seenIO.unobserve(e.target); } }),{threshold:.3});
+[$('#tintos'), $('#dia'), ...$$('.ing')].forEach(el=>{ if(!el) return; if(reduce) el.classList.add('seen'); else seenIO.observe(el); });
 
 /* ---------- 8 · Remate ---------- */
 const remate=$('#remate'), remateStage=$('#remateStage'), remateCopy=$('#remateCopy'), montana=$('#montanaVid');
@@ -845,41 +711,32 @@ function edge(sec, el, top, bot){ const r=sec.getBoundingClientRect();
   if(el._edge===k) return; el._edge=k; el.style.setProperty('--ft',ft.toFixed(1)+'%'); el.style.setProperty('--fb',fb.toFixed(1)+'%'); }
 const near = el => { const r=el.getBoundingClientRect(); return r.top < innerHeight*2 && r.bottom > -innerHeight*.5; };
 const inside = el => { const r=el.getBoundingClientRect(); return r.top < innerHeight*.5 && r.bottom > innerHeight*.5; };
-const ING=$('#ingredientes'), FAQ=$('#faq');
+const DAY=$('#jornada'), FAQ=$('#faq');
 let lastSky='';
 function frame(t){
   const y=scrollY;
   const [st,sb]=skyAt(y); const sk=toHex(st)+toHex(sb); if(sk!==lastSky){ lastSky=sk; sky.style.background=`linear-gradient(${rgb(st)},${rgb(sb)})`; }
-  // hero: la primera luz crece mientras bajas
+  // hero: la foto se acerca un poco mientras bajas
   const hp=clamp(y/innerHeight);
-  if (hp<1){ hero.style.setProperty('--hb',(.62+hp*.3).toFixed(3)); hero.style.setProperty('--hl',(.22+hp*.4).toFixed(3)); hero.style.setProperty('--hs',(1.06-hp*.04).toFixed(4));
-    heroJar.style.transform=`translateY(${(hp*70).toFixed(1)}px) rotate(${(hp*-4).toFixed(2)}deg)`; }
+  if (hp<1) hero.style.setProperty('--hs',(1.04-hp*.04).toFixed(4));
   // partículas: fuertes en lo oscuro, suaves de día
-  const ingTop=ING.getBoundingClientRect().top, faqTop=FAQ.getBoundingClientRect().top;
+  const ingTop=DAY.getBoundingClientRect().top, faqTop=FAQ.getBoundingClientRect().top;
   const dayK = clamp(1-ingTop/innerHeight) * clamp(faqTop/innerHeight);
   drawFloaters(t,y,lerp(1,.35,dayK));
-  if (shown(tintos)) edge(tintos,tintosStage,true,true); edge(jornada,jStage,true,true); if (shown(remate)) edge(remate,remateStage,true,false);
-  if (shown(tintos) && near(tintos)) updateTintos();
-  if (near(jornada)) updateJornada();
-  if (!CORTA) buybar.classList.toggle('show', y>innerHeight*.9 && !inside(tintos) && !inside(jornada) && !inside(remate));
+  if (shown(remate)) edge(remate,remateStage,true,false);
+  if (!CORTA) buybar.classList.toggle('show', y>innerHeight*.9 && !(shown(remate) && inside(remate)));
   if (shown(remate) && near(remate)){ const rp=progress(remate); const k=clamp((rp-.25)/.35); remateCopy.style.opacity=k.toFixed(3); remateCopy.style.transform=`translateY(${((1-k)*26).toFixed(1)}px)`; remateStage.style.setProperty('--ms',(1.08-rp*.08).toFixed(4)); }
   requestAnimationFrame(frame);
 }
-let lastOri=portrait();
-function resize(){ makeFloaters(); floatersFrozen=false; layoutJornada(); buildSky(); lastSky='';
-  const o=portrait(); if(o!==lastOri){ lastOri=o; dawnState=''; dawnPrimed=false; } }
+function resize(){ makeFloaters(); floatersFrozen=false; buildSky(); lastSky=''; }
 addEventListener('resize',resize); resize(); requestAnimationFrame(frame);
-addEventListener('load',()=>{ layoutJornada(); buildSky(); });
-if (document.fonts) document.fonts.ready.then(()=>{ layoutJornada(); buildSky(); });
+addEventListener('load',buildSky);
+if (document.fonts) document.fonts.ready.then(buildSky);
 
-/* ---------- 4 · Ingredientes ---------- */
-$$('.draw').forEach(p=>{ try{ p.style.setProperty('--len',Math.ceil(p.getTotalLength())); }catch(e){} });
-const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('seen'); io.unobserve(e.target); } }),{threshold:.35});
-$$('.ing').forEach(b=>{ io.observe(b);
-  b.addEventListener('click',()=>{ const on=b.classList.toggle('flip'); b.setAttribute('aria-pressed',on); });
-  if (!reduce && matchMedia('(hover:hover)').matches){
-    b.addEventListener('pointermove',e=>{ const r=b.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, yy=(e.clientY-r.top)/r.height-.5; b.style.transform=`perspective(900px) rotateY(${x*12}deg) rotateX(${-yy*12}deg)`; });
-    b.addEventListener('pointerleave',()=>{ b.style.transform=''; }); } });
+/* ---------- 4 · Ingredientes: puntos del carrusel en celular ---------- */
+const ings=$('#ings'), sdots=$$('#swipeDots i');
+ings.addEventListener('scroll',()=>{ const cards=[...ings.children]; const x=ings.scrollLeft+ings.clientWidth*.3;
+  const i=cards.findLastIndex(c=>c.offsetLeft-ings.offsetLeft<=x); sdots.forEach((d,j)=>d.classList.toggle('on',j===Math.max(0,i))); },{passive:true});
 
 /* ---------- 5 · Gomita 2.5D: Fotorrealista táctil, tilt con spring-inertia, glare dinámico y sugar burst ---------- */
 const st3 = $('#stage3d'), squish = $('#squish'), gummyTouch = $('#gummyTouch'), gummyGlare = $('#gummyGlare'), shadow3d = $('#shadow3d'), fxC = $('#sugarFx'), fxX = fxC.getContext('2d');

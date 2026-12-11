@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ZANTIA · Enlaces Oficiales & Tienda Directa</title>
   <meta name="description" content="Acceso directo a las gomitas funcionales Zantia: Dormitas, Turbomitas, Armonitas, Spirubitas y Combo 4+1. Envío gratis y pago contraentrega en toda Colombia.">
-  <link rel="canonical" href="https://zantiacolombia.com/bio/">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://zantia-vista.levelmomentum.com/bio/">
   <!-- Open Graph / Redes Sociales -->
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Zantia Colombia">
-  <meta property="og:url" content="https://zantiacolombia.com/bio/">
+  <meta property="og:url" content="https://zantia-vista.levelmomentum.com/bio/">
   <meta property="og:title" content="Zantia · Enlaces Oficiales de Compra y Asesoría Directa">
   <meta property="og:description" content="Gomitas funcionales Zantia: Dormitas, Turbomitas, Armonitas y Spirubitas. Pago contraentrega nacional en Colombia.">
-  <meta property="og:image" content="https://zantiacolombia.com/img/og-banner-dormitas-1200x630.jpg">
+  <meta property="og:image" content="https://zantia-vista.levelmomentum.com/img/og-banner-dormitas-1200x630.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Zantia · Enlaces Oficiales">
-  <meta name="twitter:image" content="https://zantiacolombia.com/img/og-banner-dormitas-1200x630.jpg">
+  <meta name="twitter:image" content="https://zantia-vista.levelmomentum.com/img/og-banner-dormitas-1200x630.jpg">
   <!-- Favicons Oficiales y PWA -->
   <link rel="icon" type="image/x-icon" href="../favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png?v=4">
@@ -414,5 +414,16 @@
       </div>
     </footer>
   </main>
+  <script>
+    if (!['zantiacolombia.com', 'www.zantiacolombia.com'].includes(location.hostname)) {
+      const waBtn = document.querySelector('.whatsapp-btn');
+      if (waBtn) {
+        waBtn.addEventListener('click', e => {
+          e.preventDefault();
+          alert('Modo portafolio: en producción este botón abre el WhatsApp oficial de ventas de Zantia.');
+        });
+      }
+    }
+  </script>
 </body>
 </html>

@@ -19,8 +19,10 @@ const {
   GOMITAS_POR_FRASCO = 30,
   REGISTRO = '',
   ORIGEN = null,
-  REDES = null
+  REDES = null,
+  esModoDemo = () => false
 } = CFG;
+const MODO_DEMO = typeof esModoDemo === 'function' ? esModoDemo() : false;
 
 /* ---------- Rutas: todo se resuelve desde la raíz del sitio (dos niveles arriba de este archivo) ---------- */
 export const ROOT = new URL('../../', import.meta.url);
@@ -552,7 +554,16 @@ function setView(v, focus = false) {
   if (v === 'cart') { titleEl.textContent = 'Tu pedido'; eyebrowEl.textContent = 'Envío gratis · pagas al recibir'; renderCart(); }
   if (v === 'checkout') { titleEl.textContent = 'Tus datos de entrega'; eyebrowEl.textContent = 'Paso 2 de 2 · contraentrega'; renderCheckout();
     if (view === 'checkout' && !checkoutSent) { checkoutSent = true; try { window.dispatchEvent(new CustomEvent('zt:checkout', { detail: { items: snapshot(), total: total() } })); } catch (e) {} } }
-  if (v === 'done') { titleEl.textContent = quickMode ? 'Tu pedido por WhatsApp' : WHATSAPP_VENTAS ? 'Ya casi' : 'Tu pedido está listo'; eyebrowEl.textContent = 'Confirmación por WhatsApp'; renderDone(); }
+  if (v === 'done') {
+    if (MODO_DEMO) {
+      titleEl.textContent = quickMode ? 'Mensaje de pedido (Demo)' : 'Pedido simulado';
+      eyebrowEl.textContent = 'Modo portafolio · sin envío real';
+    } else {
+      titleEl.textContent = quickMode ? 'Tu pedido por WhatsApp' : WHATSAPP_VENTAS ? 'Ya casi' : 'Tu pedido está listo';
+      eyebrowEl.textContent = 'Confirmación por WhatsApp';
+    }
+    renderDone();
+  }
   panelBody.scrollTop = 0;
   if (focus) { const f = firstFocusable(panelBody) || backBtn; setTimeout(() => f && f.focus({ preventScroll: true }), 30); }
 }
@@ -674,7 +685,8 @@ function renderAgotado() {
       <ul class="zt-empty__list">${disponibles.map(k => { const p = PRODUCTOS[k]; return `<li><a href="${href(p.url)}" style="--c:${p.color}"><i class="zt-dot" aria-hidden="true"></i><span>${esc(p.nombre)}</span><small>${esc(MOMENTOS[k] || p.para || '')}</small></a></li>`; }).join('')}</ul>` : ''}
     </div>`;
   panelFoot.innerHTML = `
-    ${WHATSAPP_VENTAS ? `<a class="zt-btn zt-btn--wa" href="https://wa.me/${WHATSAPP_VENTAS.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ICON.wa} Avísame cuando vuelva</a>` : ''}
+    ${WHATSAPP_VENTAS && !MODO_DEMO ? `<a class="zt-btn zt-btn--wa" href="https://wa.me/${WHATSAPP_VENTAS.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ICON.wa} Avísame cuando vuelva</a>` : ''}
+    ${MODO_DEMO ? `<div class="zt-demo-note" role="status"><p><b>Modo portafolio:</b> en producción este botón abre WhatsApp para avisarte cuando vuelva el producto.</p></div>` : ''}
     <button type="button" class="zt-linkbtn" data-close>Seguir mirando</button>`;
 }
 function bloqueoAgotado() {
@@ -693,6 +705,7 @@ function renderCheckout() {
   if (items.some(lineaAgotada)) return setView('cart');
   const list = snapshot();
   panelBody.innerHTML = `
+    ${MODO_DEMO ? `<div class="zt-demo-note" role="status"><p><b>Modo portafolio:</b> puedes probar el formulario completo. Es una simulación — no se envían datos ni se abre el WhatsApp real de ventas.</p></div>` : ''}
     <div class="zt-recap">
       <div class="zt-recap__head">
         <span class="zt-recap__lbl">Resumen del pedido</span>
@@ -742,8 +755,8 @@ function renderCheckout() {
     </form>`;
   panelFoot.innerHTML = `
     <div class="zt-total"><span>Total a pagar al recibir</span><b>${cop(total())}</b></div>
-    <button type="submit" form="zt-form" class="zt-btn zt-btn--primary">Confirmar pedido contraentrega · ${cop(total())}</button>
-    ${WHATSAPP_VENTAS ? `<div class="zt-checkout-alt"><a class="zt-link-wa" href="https://wa.me/${WHATSAPP_VENTAS.replace(/\D/g, '')}?text=${encodeURIComponent(quickMessage({ sku: items[0]?.sku || 'dormitas', pack: items[0]?.pack ?? 1 }))}" target="_blank" rel="noopener">${ICON.wa} ¿Prefieres pedir directamente por WhatsApp?</a></div>` : ''}
+    <button type="submit" form="zt-form" class="zt-btn zt-btn--primary">${MODO_DEMO ? 'Simular pedido contraentrega' : 'Confirmar pedido contraentrega'} · ${cop(total())}</button>
+    ${WHATSAPP_VENTAS && !MODO_DEMO ? `<div class="zt-checkout-alt"><a class="zt-link-wa" href="https://wa.me/${WHATSAPP_VENTAS.replace(/\D/g, '')}?text=${encodeURIComponent(quickMessage({ sku: items[0]?.sku || 'dormitas', pack: items[0]?.pack ?? 1 }))}" target="_blank" rel="noopener">${ICON.wa} ¿Prefieres pedir directamente por WhatsApp?</a></div>` : ''}
     ${items.some(i => i.sku === 'combo' && !i.gratis) ? '<p class="zt-err zt-err--foot" id="zt-combo-err" role="alert"></p>' : ''}`;
 }
 
@@ -835,8 +848,47 @@ function onSubmit(e) {
 }
 
 function renderDone() {
-  const url = WHATSAPP_VENTAS ? `https://wa.me/${WHATSAPP_VENTAS.replace(/\D/g, '')}?text=${encodeURIComponent(lastMessage)}` : '';
+  const url = WHATSAPP_VENTAS && !MODO_DEMO ? `https://wa.me/${WHATSAPP_VENTAS.replace(/\D/g, '')}?text=${encodeURIComponent(lastMessage)}` : '';
   const list = snapshot();
+  if (MODO_DEMO) {
+    panelBody.innerHTML = `
+      <div class="zt-done">
+        <div class="zt-done__head">
+          <span class="zt-done__ic">${ICON.check}</span>
+          <span class="zt-done__ref">${quickMode ? 'VISTA PREVIA · MODO DEMO' : `PEDIDO SIMULADO · ${orderRef || 'DEMO'}`}</span>
+          <h3 class="zt-done__t">${quickMode ? 'Así se genera el pedido rápido' : '¡Flujo de pedido completado!'}</h3>
+          <p class="zt-done__sub">Esta es una demostración interactiva de portafolio. En producción, este paso abre WhatsApp con el mensaje listo y la referencia del pedido.</p>
+        </div>
+        ${!quickMode && list.length ? `
+        <div class="zt-done__card">
+          <div class="zt-done__row zt-done__row--total">
+            <span>Total simulado:</span>
+            <b>${cop(total())}</b>
+          </div>
+          <div class="zt-done__row">
+            <span>Destinatario:</span>
+            <span>${esc(form.nombre)} · ${esc(form.celular)}</span>
+          </div>
+          <div class="zt-done__row">
+            <span>Dirección:</span>
+            <span>${esc(form.direccion)}${form.barrio ? `, Barrio ${esc(form.barrio)}` : ''}, ${esc(form.ciudad)} (${esc(form.departamento)})</span>
+          </div>
+          <div class="zt-done__items">
+            <span class="zt-done__items-lbl">Productos en el pedido:</span>
+            <ul>${list.map(i => `<li>${i.qty} × ${esc(i.nombre)} <small>(${esc(i.detalle)})</small></li>`).join('')}</ul>
+          </div>
+        </div>` : ''}
+        <div class="zt-demo-note" role="status"><p><b>Sin envío real:</b> no se ha contactado al WhatsApp oficial de Zantia. Abajo puedes inspeccionar el mensaje exacto que recibiría el equipo de ventas.</p></div>
+        <label class="zt-field" for="zt-msg"><span class="zt-label">Mensaje generado para WhatsApp</span>
+          <textarea id="zt-msg" class="zt-msg" readonly rows="8"></textarea></label>
+        <button type="button" class="zt-btn zt-btn--light" data-copy>${ICON.copy} <span>Copiar mensaje de prueba</span></button>
+      </div>`;
+    const ta = panelBody.querySelector('#zt-msg'); if (ta) ta.value = lastMessage;
+    panelFoot.innerHTML = `
+      ${!quickMode ? '<button type="button" class="zt-btn zt-btn--ghost" data-clear>Finalizar demo y vaciar carrito</button>' : ''}
+      <button type="button" class="zt-linkbtn" data-close>Seguir explorando</button>`;
+    return;
+  }
   panelBody.innerHTML = `
     <div class="zt-done">
       <div class="zt-done__head">
@@ -929,7 +981,7 @@ export function quickOrder({ sku, pack = 1, segundo = '' } = {}) {
   if (pack === 1 && segundo && segundo !== sku && agotado(segundo)) { showAgotado(segundo); return; }
   lastMessage = msg;
   try { window.dispatchEvent(new CustomEvent('zt:quick-order', { detail: { sku, pack, segundo } })); } catch (e) {}
-  if (WHATSAPP_VENTAS) {
+  if (WHATSAPP_VENTAS && !MODO_DEMO) {
     window.open(`https://wa.me/${WHATSAPP_VENTAS.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     return;
   }
@@ -990,7 +1042,7 @@ export function renderFooterLinks(el) {
       <a href="${esc(REDES.tiktok.url)}" target="_blank" rel="noopener noreferrer" title="TikTok @zantia.nutricion">TikTok · <b>${esc(REDES.tiktok.seguidores)}</b></a>
       <a href="${esc(REDES.instagram.url)}" target="_blank" rel="noopener noreferrer" title="Instagram @zantia_bienestar">Instagram</a>
       <a href="${esc(REDES.facebook.url)}" target="_blank" rel="noopener noreferrer" title="Facebook Zantia">Facebook</a>
-      <a href="https://wa.me/${esc(WHATSAPP_VENTAS)}" target="_blank" rel="noopener noreferrer" title="WhatsApp Oficial">WhatsApp</a>
+      ${!MODO_DEMO && WHATSAPP_VENTAS ? `<a href="https://wa.me/${esc(WHATSAPP_VENTAS)}" target="_blank" rel="noopener noreferrer" title="WhatsApp Oficial">WhatsApp</a>` : ''}
     </div>` : '';
 
   const origenHtml = ORIGEN ? `

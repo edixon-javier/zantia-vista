@@ -69,3 +69,9 @@ export const REGISTRO = 'Registro sanitario INVIMA NSA-0582-2025';
    Solo se cargan en DOMINIOS_MEDICION: en local y en el artefacto los eventos van a la consola y a window.ztEventos. */
 export const PIXELES = { meta: '885849945985291', tiktok: '' }; // tiktok: pendiente, lo entrega el cliente
 export const DOMINIOS_MEDICION = ['zantiacolombia.com', 'www.zantiacolombia.com'];
+
+/* Modo portafolio / demo: en cualquier dominio distinto a producción (zantiacolombia.com),
+   el checkout simula la confirmación y muestra el mensaje generado sin abrir el WhatsApp real de ventas. */
+export const DOMINIOS_PRODUCCION = ['zantiacolombia.com', 'www.zantiacolombia.com'];
+export const esModoDemo = () =>
+  typeof location !== 'undefined' && !DOMINIOS_PRODUCCION.includes(location.hostname);
