@@ -1,0 +1,167 @@
+/* ZANTIA · hero-gummy.css
+   Estilos para gomitas interactivas ("inclínala · apriétala") en los Heroes. */
+
+.zt-hg-interactive {
+  pointer-events: auto !important;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  perspective: 720px;
+}
+
+.zt-hg-interactive:focus-visible {
+  outline: 2px solid var(--zt-accent, #c9f59a);
+  outline-offset: 6px;
+  border-radius: 22px;
+}
+
+.zt-hg-inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.zt-hg-interactive.is-squishing .zt-hg-inner {
+  animation: ztHgSquish 0.46s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+@keyframes ztHgSquish {
+  0%   { transform: scale(1, 1); }
+  26%  { transform: scale(1.24, 0.74); }
+  54%  { transform: scale(0.88, 1.14); }
+  78%  { transform: scale(1.06, 0.95); }
+  100% { transform: scale(1, 1); }
+}
+
+/* Pista sutil ("apriétala") que desaparece al primer toque */
+.zt-hg-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(8, 12, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #f5f2ec;
+  font-family: var(--f-mono, "DM Mono", monospace);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+  animation: ztHgHintPulse 2.4s ease-in-out infinite;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: 12;
+}
+
+.zt-hg-hint::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: rgba(8, 12, 28, 0.78);
+}
+
+.zt-hg-hint.is-done {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-6px) scale(0.9);
+  animation: none;
+}
+
+@keyframes ztHgHintPulse {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(-4px); }
+}
+
+/* Gomita interactiva montada en el Hero de cada landing de producto */
+.zt-hero-gummy {
+  position: absolute;
+  right: clamp(14px, 4vw, 48px);
+  bottom: clamp(22px, 6svh, 58px);
+  z-index: 9;
+  width: clamp(74px, 8.5vw, 112px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  animation: ztHeroGumFloat 5.6s ease-in-out infinite;
+}
+
+.zt-hero-gummy img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.48));
+  pointer-events: none;
+}
+
+.zt-hero-gummy::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c, #c9f59a) 36%, transparent) 0%, transparent 70%);
+  filter: blur(12px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes ztHeroGumFloat {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50%      { transform: translateY(-10px) rotate(4deg); }
+}
+
+/* Partículas de cristales de azúcar (DOM ligero, sin canvas extra) */
+.zt-hg-grain {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  pointer-events: none;
+  z-index: 999;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 759.98px) {
+  .zt-hero-gummy {
+    right: 14px;
+    bottom: auto;
+    top: calc(var(--zt-header-h, 64px) + 12px);
+    width: 60px;
+  }
+  .zt-hg-hint {
+    font-size: 9px;
+    padding: 3px 8px;
+    bottom: auto;
+    top: calc(100% + 6px);
+  }
+  .zt-hg-hint::after {
+    top: auto;
+    bottom: 100%;
+    border-top-color: transparent;
+    border-bottom-color: rgba(8, 12, 28, 0.78);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zt-hero-gummy,
+  .zt-hg-hint,
+  .zt-hg-interactive.is-squishing .zt-hg-inner {
+    animation: none !important;
+  }
+}

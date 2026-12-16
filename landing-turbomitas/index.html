@@ -32,8 +32,7 @@
 <link rel="stylesheet" href="../shared/components/oferta.css">
 <!-- Versión corta por defecto (hero, jornada, ingredientes, oferta y preguntas). Con ?v=larga: experiencia extendida con historia completa. -->
 <script>if (!/[?&]v=larga\b/.test(location.search)) document.documentElement.dataset.version = 'corta';</script>
-<link rel="preload" as="image" href="img/hero-gomita-h.webp" media="(orientation: landscape)">
-<link rel="preload" as="image" href="img/hero-gomita-m.webp" media="(orientation: portrait)">
+<link rel="preload" as="image" href="img/frasco.webp">
 <style>
 /* Turbomitas v5 · "Arranca". Hero con la gomita y el agua; el tinto número tres; cómo se toma; cuatro orígenes.
    La única escena fija es el remate, con máscara .edge para entrar y salir sin cortes. */
@@ -80,53 +79,41 @@ p{margin:0}
 .btn.ghost:hover{background:rgba(255,255,255,.16);box-shadow:none}
 .light .btn.ghost{background:rgba(255,255,255,.55)}
 
-/* ---------- 1 · HERO: la gomita con agua, antes del primer tinto ---------- */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate;background:#140a05}
-.hero-media{position:absolute;inset:0;z-index:-2}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;transform:scale(var(--hs,1.04));will-change:transform}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
-  linear-gradient(90deg,rgba(20,9,4,.9) 0%,rgba(20,9,4,.72) 30%,rgba(20,9,4,.22) 54%,transparent 70%),
-  linear-gradient(180deg,rgba(20,9,4,.6) 0%,transparent calc(var(--hh) + 70px),transparent 74%,rgba(20,9,4,.5) 100%)}
-.hero-inner{width:100%;max-width:1240px;margin:0 auto;padding-top:calc(var(--hh) + 28px);padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
-.hero-copy{display:grid;gap:18px;justify-items:start;max-width:560px}
-.hero h1{font-size:clamp(64px,11vw,150px);font-weight:340;letter-spacing:-.02em;line-height:.92}
-.hero h1 em{font-style:italic;color:var(--orange)}
-.hero .sub{font-size:clamp(16px,1.9vw,20px);color:var(--ink-soft);max-width:36ch}
-.ctas{display:flex;flex-wrap:wrap;gap:10px}
-.trust{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--ink-soft);font-size:13px}
+/* ---------- 1 · HERO: atmósfera de amanecer + frasco protagonista (estilo Dormitas) ---------- */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;isolation:isolate;padding-block:calc(var(--hh) + 24px) 44px;background:radial-gradient(80% 56% at 50% 58%,rgba(232,82,26,.22),rgba(255,190,59,.08) 44%,transparent 74%),linear-gradient(180deg,#09060c 0%,#170b08 58%,#1a0f08 100%)}
+.hero-inner{width:100%;max-width:900px;margin:0 auto;display:grid;gap:18px;justify-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);font-weight:340;letter-spacing:-.02em;line-height:.98}
+.hero h1 em{font-style:italic;color:var(--amber);font-weight:300}
+.hero .sub{font-size:clamp(16px,2vw,19px);color:var(--ink-soft);max-width:38ch}
+.jar-wrap{position:relative;width:min(420px,78vw,42svh);margin-top:4px;will-change:transform}
+.jar-wrap img{width:100%;height:auto;filter:drop-shadow(0 38px 54px rgba(0,0,0,.62));animation:bob 6s ease-in-out infinite}
+.jar-glow{position:absolute;inset:8% 4% 0;background:radial-gradient(closest-side,rgba(255,166,64,.40),rgba(232,82,26,.16) 56%,transparent 74%);filter:blur(30px);z-index:-1}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-1deg)}}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero .zo-offer,.hero .zo-cta,.hero .zo-trust-badges{justify-content:center}
+.hero .zo-note{max-width:40ch}
+.trust{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;color:var(--ink-soft);font-size:13px}
 .trust span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:middle}
-.notif{position:absolute;z-index:1;top:calc(var(--hh) + 24px);left:max(18px,calc((100% - 1240px)/2 + 18px));display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;width:min(330px,100%);padding:12px 16px;border-radius:20px;background:rgba(30,22,18,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -16px rgba(0,0,0,.7);animation:buzz 3.2s .6s infinite}
-.notif .ic{grid-row:span 2;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,var(--amber),var(--orange))}
-.notif .ic svg{width:22px;height:22px}
-.notif b{font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
-.notif b small{font:400 12px var(--f-mono);color:var(--ink-dim);letter-spacing:.04em}
-.notif span{font-size:13px;color:var(--ink-soft)}
-@keyframes buzz{0%,22%,100%{transform:translate(0,0) rotate(0)}2%,6%,10%,14%,18%{transform:translate(-3px,0) rotate(-1.2deg)}4%,8%,12%,16%,20%{transform:translate(3px,0) rotate(1.2deg)}}
-.clock558{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;color:var(--amber)}
-.clock558 i{font-style:normal;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
 .scroll-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;font-size:10px}
 .scroll-hint i{width:1px;height:30px;background:linear-gradient(var(--ink),transparent);animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-/* En celular la foto va arriba, sin texto encima (el frasco y la gomita se ven completos), y el texto debajo */
-@media (orientation:portrait){
-  .hero{--mh:clamp(250px,calc(100svh - 440px),56svh);display:block;min-height:0;padding:0}
-  .hero-media{position:relative;inset:auto;height:var(--mh);overflow:hidden}
-  .hero-media img{object-position:50% 100%}
-  .hero::before{background:linear-gradient(rgba(20,9,4,.55),transparent calc(var(--zt-header-h, 56px) + 20px),transparent calc(var(--mh) - 56px),#140a05 var(--mh)) top/100% 100% no-repeat}
-  .hero-inner{padding:10px max(18px,env(safe-area-inset-left,0px)) calc(30px + env(safe-area-inset-bottom,0px))}
-  .hero-copy{gap:12px;max-width:none}
-  .hero h1{font-size:clamp(54px,16vw,76px)}
-  .hero .sub{font-size:15.5px}
-  .notif{display:none} /* en celular taparía la mano con la gomita; la hora queda arriba del título */
+@media (min-width:761px){
+  .hero{padding-block:calc(var(--zt-header-h, 64px) + 28px) 36px}
+  .hero-inner{gap:12px}
+  .hero h1{font-size:clamp(40px,5.4vw,74px)}
+  .jar-wrap{width:min(330px,50vw,30svh);margin-top:0}
+  .hero .scroll-hint{display:none}
+}
+@media (max-width:760px){
+  .hero{padding-block:calc(var(--zt-header-h, 56px) + 18px) 40px}
+  .hero-inner{gap:14px}
+  .hero h1{font-size:clamp(38px,10.6vw,52px)}
+  .hero .sub{font-size:15px}
+  .jar-wrap{width:min(290px,64vw,29svh);margin-top:0}
   .scroll-hint{display:none}
   .ctas .btn{padding:13px 20px;font-size:15px}
 }
-@media (orientation:portrait) and (max-height:700px){
-  .hero{--mh:clamp(200px,calc(100svh - 400px),46svh)}
-  .hero h1{font-size:52px}
-  .hero .sub{font-size:14.5px}
-}
+@media (prefers-reduced-motion:reduce){.jar-wrap img{animation:none !important}}
 
 /* BORDES SUAVES DE LAS ESCENAS FIJAS (el remate) */
 .edge{--ft:45%;--fb:0%;-webkit-mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent);mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent)}
@@ -348,48 +335,41 @@ footer .proto{font:400 10.5px var(--f-mono);letter-spacing:.1em;color:#8f6f5a}
 <canvas id="floaters" aria-hidden="true"></canvas>
 
 <main>
-  <!-- 1 · HERO 5:58 -->
+  <!-- 1 · HERO -->
   <section class="hero gutter" id="hero">
-    <picture class="hero-media">
-      <source media="(orientation: portrait)" srcset="img/hero-gomita-m.webp" width="900" height="900">
-      <img src="img/hero-gomita-h.webp" alt="Amanece en la cocina: una mano sostiene una gomita Turbomitas sobre un vaso de agua, junto al frasco abierto; atrás, la greca y el pocillo esperan" width="1920" height="1072" fetchpriority="high">
-    </picture>
-    <div class="notif" role="img" aria-label="Notificación de la alarma: 5:58, arranca">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0a03" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 1.5M5 4 2.8 6M19 4l2.2 2"/></svg></span>
-      <b>Alarma <small>5:58</small></b>
-      <span>Arranca. El día ya viene.</span>
-    </div>
     <div class="hero-inner">
-      <div class="hero-copy">
-        <span class="clock558" aria-hidden="true">5<i>:</i>58 A. M.</span>
-        <h1>Arranca<em>.</em></h1>
-        <p class="sub">Una gomita con agua antes del primer tinto. Cúrcuma, jengibre, cafeína de café y colágeno para acompañar tu arranque.</p>
-        <!-- Oferta en Hero para versión larga -->
-        <div data-larga>
-          <p class="zo-offer"><b>Desde $99.000</b><span>envío gratis</span><span>pagas al recibir</span></p>
-          <div class="ctas zo-cta" id="zoHeroCta">
-            <button class="btn" type="button" data-quick="hero">Pedir el Dúo · $149.000</button>
-            <a class="btn ghost" href="#packs" data-nav="packs">Ver los packs</a>
-          </div>
-          <p class="zo-note">Pack Dúo: 2 frascos + 10 gomitas de regalo, para 70 jornadas. Pagas al recibir.</p>
+      <span class="mono">Cúrcuma · Jengibre · Café verde · Colágeno</span>
+      <h1>Arranca tu día <em>en una goma.</em></h1>
+      <p class="sub">Una gomita con agua antes del primer tinto. Cúrcuma, jengibre, cafeína de café y colágeno para acompañar tu arranque.</p>
+      <div class="jar-wrap" id="heroJar">
+        <div class="jar-glow" aria-hidden="true"></div>
+        <img src="img/frasco.webp" alt="Frasco de Turbomitas con gomitas amarillas" width="772" height="567" fetchpriority="high">
+      </div>
+      <!-- Oferta en Hero para versión larga -->
+      <div data-larga>
+        <p class="zo-offer"><b>Desde $99.000</b><span>envío gratis</span><span>pagas al recibir</span></p>
+        <div class="ctas zo-cta" id="zoHeroCta">
+          <button class="btn" type="button" data-quick="hero">Pedir el Dúo · $149.000</button>
+          <a class="btn ghost" href="#packs" data-nav="packs">Ver los packs</a>
         </div>
+        <p class="zo-note">Pack Dúo: 2 frascos + 10 gomitas de regalo, para 70 jornadas. Pagas al recibir.</p>
+      </div>
 
-        <!-- Selector de Packs en Hero para versión corta (?v=corta) -->
-        <div data-corta class="zo-hero-packs-wrap" id="zoHeroCtaCorta">
-          <div class="zo-trust-badges">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Registro INVIMA NSA-0582-2025</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Pagas en efectivo al recibir</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Envío gratis a Colombia</span>
-          </div>
-          <div class="zo-hero-packs" role="radiogroup" aria-label="Elige tu pack de Turbomitas" data-zo-hero-packs></div>
-          <div class="zo-hero-actions">
-            <button class="btn" type="button" data-zo-hero-buy>Pedir Pack Dúo contraentrega · $149.000</button>
-            <a class="zo-wa-link" href="#" data-zo-hero-wa>¿Dudas sobre la cafeína o el arranque? Escríbenos por WhatsApp</a>
-          </div>
+      <!-- Selector de Packs en Hero para versión corta -->
+      <div data-corta class="zo-hero-packs-wrap" id="zoHeroCtaCorta">
+        <div class="zo-trust-badges">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Registro INVIMA NSA-0582-2025</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Pagas en efectivo al recibir</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Envío gratis a Colombia</span>
+        </div>
+        <div class="zo-hero-packs" role="radiogroup" aria-label="Elige tu pack de Turbomitas" data-zo-hero-packs></div>
+        <div class="zo-hero-actions">
+          <button class="btn" type="button" data-zo-hero-buy>Pedir Pack Dúo contraentrega · $149.000</button>
+          <a class="zo-wa-link" href="#" data-zo-hero-wa>¿Dudas sobre la cafeína o el arranque? Escríbenos por WhatsApp</a>
         </div>
       </div>
     </div>
-        <div class="scroll-hint mono" aria-hidden="true">baja<i></i></div>
+    <div class="scroll-hint mono" aria-hidden="true">baja<i></i></div>
   </section>
 
   <!-- 2 · EL TINTO NÚMERO TRES -->
@@ -478,7 +458,7 @@ footer .proto{font:400 10.5px var(--f-mono);letter-spacing:.1em;color:#8f6f5a}
   </section>
 
   <!-- 5 · LA GOMITA 3D -->
-  <section data-larga class="block gutter light" id="gomita">
+  <section class="block gutter light" id="gomita">
     <div class="wrap gummy-zone">
       <div class="stage3d" id="stage3d" role="img" aria-label="Gomita Turbomitas en 3D: inclínala con el dedo para ver sus cristales de azúcar y cúrcuma, tócala para apretarla">
         <canvas id="sugarFx" aria-hidden="true" width="540" height="460"></canvas>
@@ -493,7 +473,7 @@ footer .proto{font:400 10.5px var(--f-mono);letter-spacing:.1em;color:#8f6f5a}
       </div>
       <div>
         <div class="head" style="margin-bottom:20px"><span class="mono">Así es</span><h2>Un cubito amarillo, <em>con su espiral.</em></h2><p>Cubierta de azúcar por fuera, suave por dentro.</p></div>
-        <div class="mano"><video class="loop" data-media="mano" data-src="video/mano.mp4" poster="img/mano.webp" muted loop playsinline preload="none" aria-label="Una mano toma una gomita amarilla del frasco abierto"></video></div>
+        <div data-larga class="mano"><video class="loop" data-media="mano" data-src="video/mano.mp4" poster="img/mano.webp" muted loop playsinline preload="none" aria-label="Una mano toma una gomita amarilla del frasco abierto"></video></div>
         <div class="facts">
           <div class="fact"><b>35</b><span>gomitas en el Pack Inicio: 30 más 5 de regalo</span></div>
           <div class="fact"><b>1–2</b><span>al despertar o antes de entrenar</span></div>

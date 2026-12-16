@@ -16,6 +16,7 @@
    Usa los packs de shared/config.js y quickOrder del shell (WhatsApp, o el mensaje para copiar mientras no haya número). */
 
 import { PACKS, cop, quickOrder, directCheckout, cart, PRODUCTOS, ORDER, MOMENTOS, agotado, href } from './site-shell.js';
+import { mountLandingHeroGummy } from './hero-gummy.js';
 
 export const WA_ICON = '<svg class="zo-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2.5a9.43 9.43 0 0 0-8.1 14.27L2.5 21.5l4.86-1.4a9.44 9.44 0 1 0 4.68-17.6Zm0 17.2a7.77 7.77 0 0 1-3.96-1.08l-.28-.17-2.88.83.85-2.8-.19-.3a7.78 7.78 0 1 1 6.46 3.52Zm4.27-5.82c-.23-.12-1.38-.68-1.6-.76-.21-.08-.37-.12-.52.12-.16.23-.6.76-.74.91-.13.16-.27.18-.5.06a6.37 6.37 0 0 1-3.16-2.76c-.24-.41.24-.38.68-1.27.08-.15.04-.29-.02-.4-.06-.12-.52-1.26-.72-1.73-.19-.45-.38-.39-.52-.4h-.45a.86.86 0 0 0-.62.3 2.6 2.6 0 0 0-.81 1.93 4.5 4.5 0 0 0 .95 2.4 10.33 10.33 0 0 0 3.95 3.49c1.47.63 2.04.69 2.78.58.45-.07 1.38-.56 1.58-1.11.2-.55.2-1.02.13-1.11-.05-.1-.21-.16-.44-.27Z"/></svg>';
 
@@ -31,6 +32,9 @@ export function mountOferta({ sku, unidad = ['día', 'días'], inicial = 1, onSe
   let selectedSegundo = '';
   const isCorta = typeof document !== 'undefined' && document.documentElement.dataset.version === 'corta';
   const getSegundo = () => (sel === 1 ? selectedSegundo : '');
+
+  // Gomita interactiva ("inclínala · apriétala") en el Hero de cada landing de producto
+  mountLandingHeroGummy({ sku });
 
   // íconos de WhatsApp en los botones o enlaces que lo piden explícitamente
   $$('[data-zo-wa]').forEach(el => {

@@ -331,7 +331,6 @@ function navLinks(active) {
     return `<li><a class="zt-nav__link" data-zt-nav="${k}" href="${href(p.url)}" style="--c:${p.color}"${cur}>` +
       `<i class="zt-dot" aria-hidden="true"></i>` +
       `<span class="zt-nav__name">${esc(p.nombre)}</span>` +
-      `<small class="zt-nav__momento">${esc(momento)}</small>` +
       `<span class="zt-nav__bar" aria-hidden="true"></span>` +
     `</a></li>`;
   }).join('') + `<li><a class="zt-nav__link zt-nav__combo" data-zt-nav="combo" href="${href(COMBO.url)}"${active === 'combo' ? ' aria-current="page"' : ''}><span class="zt-combo-dots" aria-hidden="true">${ORDER.map(k => `<i style="--c:${PRODUCTOS[k].color}"></i>`).join('')}</span><span>Combo 4+1</span></a></li>`;

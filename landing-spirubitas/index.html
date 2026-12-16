@@ -42,6 +42,9 @@
   --deep:#06170f; --spiru:#0b2a1f; --spiru-2:#14532d; --leaf:#7fe0a4;
   --beet:#e91e8c; --beet-2:#ff5aa9; --gold:#f2b632;
   --panel:rgba(255,255,255,.055); --line:rgba(255,255,255,.14);
+  --zo-accent:var(--beet); --zo-accent-ink:#ffffff; --zo-card:rgba(255,255,255,.06); --zo-line:rgba(255,255,255,.16);
+  --zo-ink:var(--ink); --zo-soft:var(--ink-soft); --zo-dim:var(--ink-dim); --zo-hi:var(--leaf);
+  --zo-bar:rgba(6,23,15,.92); --zo-glow:rgba(127,224,164,.22);
   --f-display:"Fraunces", Georgia, serif;
   --f-body:"Manrope", "Segoe UI", system-ui, sans-serif;
   --f-mono:"DM Mono", ui-monospace, Consolas, monospace;
@@ -75,44 +78,47 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 /* BORDES SUAVES de las escenas fijas (--ft arriba, --fb abajo, los mueve el JS) */
 .edge{--ft:45%;--fb:0%;-webkit-mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent);mask-image:linear-gradient(transparent,#000 var(--ft),#000 calc(100% - var(--fb)),transparent)}
 
-/* 1 · HERO: licuadora vacía, gomita, luz de media mañana */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;padding-inline:max(18px,4vw,env(safe-area-inset-left,0px))}
-.hero-media{position:absolute;inset:0;will-change:transform}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,23,15,.82),rgba(6,23,15,.35) 48%,rgba(6,23,15,0) 70%),linear-gradient(rgba(6,23,15,.55),transparent calc(var(--hh) + 80px),transparent 60%,rgba(6,23,15,.9))}
-.hero-copy{position:relative;z-index:2;display:grid;gap:20px;justify-items:start;max-width:640px;padding-top:calc(var(--hh) + 40px);padding-bottom:max(56px,9svh)}
-.hero h1{font-size:clamp(46px,7.4vw,104px);font-weight:350;letter-spacing:-.01em}
-.hero h1 em{display:block;font-style:italic;font-weight:300;color:var(--leaf)}
-.hero .sub{font-size:clamp(16px,1.7vw,19px);color:var(--ink-soft);max-width:38ch}
+/* 1 · HERO: atmósfera verde bosque profundo + frasco protagonista (estilo Dormitas) */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;isolation:isolate;padding-block:calc(var(--hh) + 24px) 44px;background:radial-gradient(78% 54% at 50% 58%,rgba(64,145,108,.30),rgba(166,232,120,.10) 45%,transparent 74%),linear-gradient(180deg,#061810 0%,#0b2a1f 58%,#071b13 100%)}
+.hero-inner{position:relative;z-index:2;display:grid;gap:18px;justify-items:center;max-width:900px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(44px,6.4vw,88px);font-weight:350;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;font-weight:300;color:var(--leaf)}
+.hero .sub{font-size:clamp(16px,1.8vw,19px);color:var(--ink-soft);max-width:38ch}
 .hero .sub b{color:var(--ink);font-weight:600}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero .ask{font-family:var(--f-display);font-style:italic;font-size:clamp(18px,1.9vw,22px);color:var(--ink-soft)}
+.jar-wrap{position:relative;width:min(400px,78vw,40svh);margin-top:4px;will-change:transform}
+.jar-wrap img{width:100%;height:auto;filter:drop-shadow(0 38px 54px rgba(0,0,0,.58));animation:bob 6s ease-in-out infinite}
+.jar-glow{position:absolute;inset:8% 4% 0;background:radial-gradient(closest-side,rgba(116,198,157,.38),rgba(233,30,140,.12) 58%,transparent 74%);filter:blur(30px);z-index:-1}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-1deg)}}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.hero .offer,.hero .zo-trust-badges{justify-content:center}
 .offer{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-size:15px;color:var(--ink-soft)}
 .offer b{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,2.6vw,30px);color:var(--ink);line-height:1}
 .offer span+span::before{content:"·";margin-right:14px;color:var(--ink-dim)}
 @media (max-width:760px){.offer b{flex-basis:100%;margin-bottom:4px}}
 .btn svg{width:20px;height:20px;flex:none}
 .cta-note{font-size:13px;color:var(--ink-dim);margin-top:-6px}
-.trust{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink-soft);font-size:13px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;color:var(--ink-soft);font-size:13px}
 .trust span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--beet);margin-right:8px;vertical-align:middle}
-.clock-chip{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;border-radius:999px;background:rgba(6,23,15,.45);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink)}
-.clock-chip svg{width:18px;height:18px;flex:none}
-/* En celular la foto va arriba, sin texto encima (el producto se ve completo), y el texto debajo */
-@media (orientation:portrait){
-  .hero{display:block;min-height:0;padding:0}
-  .hero-media{position:relative;height:clamp(220px,calc(100svh - 490px),46svh);overflow:hidden}
-  .hero-media img{object-position:50% 72%}
-  .hero::after{background:linear-gradient(rgba(6,23,15,.6),transparent calc(var(--zt-header-h, 56px) + 30px),transparent calc(clamp(220px,calc(100svh - 490px),46svh) - 90px),var(--deep) clamp(220px,calc(100svh - 490px),46svh)) top/100% 100% no-repeat}
-  .hero-copy{gap:12px;padding:14px max(18px,env(safe-area-inset-left,0px)) max(24px,3svh);max-width:none}
-  .hero h1{font-size:clamp(36px,10.4vw,46px)}
-  .hero .ask{font-size:16px}
-  .hero .sub{font-size:15px}
-  .hero-cta .btn{flex:1 1 auto}
-}
-.scroll-hint{position:absolute;z-index:2;right:max(18px,4vw);bottom:28px;display:grid;justify-items:center;gap:6px}
+.scroll-hint{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:24px;display:grid;justify-items:center;gap:6px}
 .scroll-hint i{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:drip 2s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:760px){.scroll-hint{display:none}}
+@media (min-width:761px){
+  .hero{padding-block:calc(var(--zt-header-h, 64px) + 28px) 36px}
+  .hero-inner{gap:12px}
+  .hero h1{font-size:clamp(38px,5.2vw,72px)}
+  .jar-wrap{width:min(330px,50vw,30svh);margin-top:0}
+  .hero .scroll-hint{display:none}
+}
+@media (max-width:760px){
+  .hero{padding-block:calc(var(--zt-header-h, 56px) + 18px) 40px}
+  .hero-inner{gap:14px}
+  .hero h1{font-size:clamp(36px,10.2vw,48px)}
+  .hero .sub{font-size:15px}
+  .jar-wrap{width:min(280px,64vw,28svh);margin-top:0}
+  .hero-cta .btn{flex:1 1 auto}
+  .scroll-hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){.jar-wrap img{animation:none !important}}
 
 /* 2 · EL PLATO QUE NO FUE: fotos reales por capas (la misma toma de Flow editada en cadena, alineada al píxel) */
 .plato{height:340vh;position:relative}
@@ -373,16 +379,14 @@ html[data-version="corta"] .batido{height:240vh}
 <main>
   <!-- 1 · HERO -->
   <section class="hero gutter" id="hero">
-    <div class="hero-media" id="heroMedia">
-      <picture>
-        <source media="(orientation: portrait)" srcset="img/hero-gomitas-m.webp" width="800" height="735">
-        <img src="img/hero-gomitas-h.webp" alt="Una licuadora desenchufada llena de gomitas Spirubitas en vez de batido, junto al frasco, espinaca, remolacha y cúrcuma sobre el mesón" width="1920" height="1072" fetchpriority="high">
-      </picture>
-    </div>
-    <div class="hero-copy">
-      <p class="ask">¿La ensalada siempre queda a un lado del plato?</p>
+    <div class="hero-inner">
+      <span class="mono">Espirulina · Remolacha · Cúrcuma</span>
       <h1>Tu verde del día, <em>sin licuadora.</em></h1>
       <p class="sub">Espirulina, remolacha y cúrcuma en <b>una gomita con azúcar</b>. Sin pelar, licuar ni lavar nada.</p>
+      <div class="jar-wrap" id="heroJar">
+        <div class="jar-glow" aria-hidden="true"></div>
+        <img src="img/frasco.webp" alt="Frasco de Spirubitas con gomitas verde oscuro" width="602" height="508" fetchpriority="high">
+      </div>
       <!-- Oferta en Hero para versión larga -->
       <div data-larga>
         <p class="offer"><b>Desde $99.000</b><span>envío gratis</span><span>pagas al recibir</span></p>
@@ -393,7 +397,7 @@ html[data-version="corta"] .batido{height:240vh}
         <p class="cta-note">Pack Dúo: 2 frascos + 10 gomitas de regalo. Pagas al recibir.</p>
       </div>
 
-      <!-- Selector de Packs en Hero para versión corta (?v=corta) -->
+      <!-- Selector de Packs en Hero para versión corta -->
       <div data-corta class="zo-hero-packs-wrap" id="zoHeroCtaCorta">
         <div class="zo-trust-badges">
           <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4.5 4.5L19 7.5"/></svg> Registro INVIMA NSA-0582-2025</span>
@@ -512,7 +516,7 @@ html[data-version="corta"] .batido{height:240vh}
   </section>
 
   <!-- 5 · LA GOMITA -->
-  <section data-larga class="block gutter" id="gomita" style="padding-top:0">
+  <section class="block gutter" id="gomita" style="padding-top:0">
     <div class="wrap gummy-zone">
       <div class="stage3d" id="stage3d" role="img" aria-label="Gomita Spirubitas: inclínala con el dedo para ver sus cristales de azúcar, tócala para apretarla">
         <canvas id="sugarFx" aria-hidden="true"></canvas>
@@ -788,7 +792,7 @@ function edge(sec, el, top, bot) { const r = sec.getBoundingClientRect();
 function frame(t) {
   const y = scrollY;
   const s = skyAt(y); sky.style.background = `linear-gradient(${s.top},${s.bot})`; sun.style.opacity = (s.s * .9).toFixed(3);
-  const hp = clamp(y / innerHeight); heroMedia.style.transform = `translateY(${(hp * innerHeight * .25).toFixed(1)}px) scale(${(1.04 + hp * .08).toFixed(3)})`;
+  if (heroMedia) { const hp = clamp(y / innerHeight); heroMedia.style.transform = `translateY(${(hp * innerHeight * .25).toFixed(1)}px) scale(${(1.04 + hp * .08).toFixed(3)})`; }
   const fr = finalSec.getBoundingClientRect(); drawFloaters(t, y, clamp(fr.top / innerHeight));
 
   if (shown(plato)) edge(plato, platoStage, true, true);
